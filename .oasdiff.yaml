@@ -1,0 +1,5 @@
+# Checks src/openapi/*.json for changes that would break existing clients.
+# Warnings count: removing a query parameter is one, and callers would silently get other data.
+fail-on: WARN
+err-ignore: harness/api-breaking-changes.md
+warn-ignore: harness/api-breaking-changes.md

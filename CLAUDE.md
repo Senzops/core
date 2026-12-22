@@ -16,7 +16,7 @@ API, telemetry ingest and background workers. Express 4, Mongoose, BullMQ on Red
 - `src/server/index.ts`: every route, in an order that matters (public routers mount before the authenticated one)
 - `src/worker/index.ts`: cron jobs and queue consumers, a separate process
 - `src/controllers/<domain>/`: `main` is CRUD, `ingest` is writes, `stats` is reads
-- `src/openapi/`: the API docs. `describe.ts` holds the public routes, dashboard routes are read from the code. Tests compare both with the real routes
+- `src/openapi/`: the API docs. `describe.ts` holds the public routes, dashboard routes are read from the code. Tests compare both with the real routes. CI fails on a breaking change unless `harness/api-breaking-changes.md` approves it
 - `src/mcp/tools.ts`: MCP tools call the same controllers with a fake request, so a changed response changes MCP too
 - `docs/architecture.md`: how data flows, and what lives only in memory
 

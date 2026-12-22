@@ -1,0 +1,38 @@
+# Fails when a push would break clients of the API. To approve a deliberate break, see harness/api-breaking-changes.md
+# Runs are never cancelled: the next push only compares itself with this one.
+name: api
+on:
+  pull_request:
+  push:
+    branches: [dev]
+permissions:
+  contents: read
+jobs:
+  breaking-changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        spec: [public, dashboard]
+    env:
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      SPEC: src/openapi/${{ matrix.spec }}.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: base
+        run: |
+          if git cat-file -e "$BASE:$SPEC"; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Not checked: $SPEC does not exist in $BASE"
+          fi
+      - if: steps.base.outputs.found
+        uses: oasdiff/oasdiff-action/breaking@3fe3c9d05cf99c7b9e85983096bba7cfada9d1d9 # v0.2.8
+        with:
+          base: ${{ env.BASE }}:${{ env.SPEC }}
+          revision: HEAD:${{ env.SPEC }}
+          review: false # Uploads nothing to oasdiff.com
+          github-token: ''
