@@ -2,6 +2,12 @@
  {
   "request": "POST /api/queue/register",
   "route": "POST /api/queue/register",
+  "sent": {
+   "name": "alice queue",
+   "system": "bullmq",
+   "mode": "collector",
+   "interval": 1
+  },
   "status": 201,
   "body": {
    "message": "Queue Collector Registered",
@@ -16,6 +22,29 @@
  {
   "request": "POST /api/ingest/queue",
   "route": "POST /api/ingest/queue",
+  "sent": {
+   "samples": [
+    {
+     "queueName": "alice-emails",
+     "depth": {
+      "waiting": 5,
+      "active": 1,
+      "delayed": 2
+     },
+     "pending": 8,
+     "dlqDepth": 1,
+     "completed": 100,
+     "oldestWaitingAgeMs": 3000,
+     "consumerCount": 2,
+     "completedRate": 1.5,
+     "failedRate": 0.1,
+     "processedTotal": 100
+    }
+   ],
+   "version": "7.2",
+   "discovered": 1,
+   "truncated": false
+  },
   "status": 202,
   "body": {
    "status": "accepted",
@@ -55,6 +84,9 @@
  {
   "request": "POST /api/task/register",
   "route": "POST /api/task/register",
+  "sent": {
+   "name": "alice jobs"
+  },
   "status": 201,
   "body": {
    "message": "Task Service Registered",
@@ -66,6 +98,79 @@
  {
   "request": "POST /api/ingest/task",
   "route": "POST /api/ingest/task",
+  "sent": {
+   "runs": [
+    {
+     "runId": "run-1",
+     "taskName": "send-invoices",
+     "taskType": "queue",
+     "status": "success",
+     "duration": 900,
+     "queueDelay": 15,
+     "attempts": 1,
+     "triggerTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "metadata": {
+      "queueName": "alice-emails"
+     },
+     "resourceMetrics": {
+      "memoryDeltaBytes": 1000,
+      "cpuUserUs": 200,
+      "cpuSystemUs": 100
+     },
+     "timestamp": "2026-03-10T11:40:00.000Z",
+     "spans": [
+      {
+       "spanId": "3333333333333333",
+       "name": "render",
+       "type": "function",
+       "startTime": 0,
+       "duration": 400
+      }
+     ]
+    },
+    {
+     "runId": "run-2",
+     "taskName": "send-invoices",
+     "taskType": "queue",
+     "status": "failed",
+     "duration": 100,
+     "queueDelay": 15,
+     "attempts": 3,
+     "triggerTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "metadata": {
+      "queueName": "alice-emails"
+     },
+     "resourceMetrics": {
+      "memoryDeltaBytes": 1000,
+      "cpuUserUs": 200,
+      "cpuSystemUs": 100
+     },
+     "timestamp": "2026-03-10T12:05:00.000Z",
+     "isDeadLetter": true
+    }
+   ],
+   "errors": [
+    {
+     "errorClass": "MailError",
+     "message": "alice mailbox full",
+     "stackTrace": "MailError: alice mailbox full\n    at send (/app/mail.js:9:1)",
+     "runId": "run-2",
+     "timestamp": "2026-03-10T12:05:00.000Z"
+    }
+   ],
+   "logs": [
+    {
+     "level": "warn",
+     "message": "alice retried",
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     },
+     "timestamp": "2026-03-10T12:05:00.000Z",
+     "runId": "run-2"
+    }
+   ]
+  },
   "status": 202,
   "body": {
    "status": "accepted",
@@ -76,6 +181,10 @@
  {
   "request": "POST /api/queue/register",
   "route": "POST /api/queue/register",
+  "sent": {
+   "name": "alice",
+   "system": "bullmq"
+  },
   "status": 400,
   "body": {
    "error": "A connection is required for agentless mode."
@@ -84,6 +193,14 @@
  {
   "request": "POST /api/queue/register",
   "route": "POST /api/queue/register",
+  "sent": {
+   "name": "alice direct",
+   "system": "bullmq",
+   "connection": {
+    "uri": "<varies>",
+    "prefix": "{bull}"
+   }
+  },
   "status": 201,
   "body": {
    "message": "Queue Source Connected & Registered",
@@ -388,6 +505,9 @@
  {
   "request": "PUT /api/queue/<id1>",
   "route": "PUT /api/queue/:id",
+  "sent": {
+   "name": "alice queue 2"
+  },
   "status": 200,
   "body": {
    "message": "Queue Source Updated",
@@ -421,6 +541,9 @@
  {
   "request": "PUT /api/queue/<id6>",
   "route": "PUT /api/queue/:id",
+  "sent": {
+   "name": "alice queue 2"
+  },
   "status": 404,
   "body": {
    "error": "Queue source not found"

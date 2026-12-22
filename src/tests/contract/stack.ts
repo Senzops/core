@@ -92,7 +92,7 @@ export const start = async (log: fs.WriteStream): Promise<Stack> => {
       if (url.includes('accounts:lookup')) return send({ users: body.localId.map((localId: string) => ({ localId, validSince: '0' })) });
       if (url.includes('accounts:update')) return send({ localId: body.localId });
       if (!url.includes('identitytoolkit')) stack.outgoing.push({ method: req.method!, url, body });
-      send({ id: 'outside-1' });
+      send({ id: 'outside-1', checkout_url: 'https://pay.example.com/checkout' });
     });
   });
   await new Promise<void>((resolve) => { outside!.listen(0, '127.0.0.1', resolve); });

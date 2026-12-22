@@ -119,6 +119,90 @@
  {
   "request": "POST /api/data/import/config/preview?strategy=skip",
   "route": "POST /api/data/import/config/preview",
+  "sent": {
+   "version": "1.0",
+   "platform": "senzops",
+   "exportedAt": "2026-03-10T12:30:00.000Z",
+   "scope": "user",
+   "checksum": "sha256:<hash2>",
+   "data": {
+    "apmServices": [
+     {
+      "_exportId": "apm_0",
+      "name": "alice api",
+      "framework": "express"
+     }
+    ],
+    "rumServices": [
+     {
+      "_exportId": "rum_0",
+      "name": "alice shop",
+      "domains": [
+       "alice.example.com"
+      ],
+      "samplingRate": 1
+     }
+    ],
+    "taskServices": [
+     {
+      "_exportId": "task_0",
+      "name": "alice jobs"
+     }
+    ],
+    "databaseServices": [
+     {
+      "_exportId": "db_0",
+      "name": "alice db",
+      "type": "mongodb",
+      "interval": 5
+     }
+    ],
+    "websites": [
+     {
+      "_exportId": "web_0",
+      "name": "alice site",
+      "domain": "alice.example.com"
+     }
+    ],
+    "servers": [
+     {
+      "_exportId": "vps_0",
+      "name": "alice server",
+      "metadata": {
+       "os": "Ubuntu 24.04",
+       "hostname": "alice-host"
+      },
+      "activeIntegrations": {
+       "nginx": true,
+       "traefik": false,
+       "terminal": false
+      }
+     }
+    ],
+    "monitors": [
+     {
+      "_exportId": "mon_0",
+      "name": "alice site check",
+      "url": "https://alice.example.com/",
+      "interval": 5,
+      "method": "GET",
+      "headers": {
+       "x-check": "1"
+      },
+      "body": "",
+      "expectedStatus": 0
+     }
+    ],
+    "alertDestinations": [],
+    "alertPolicies": [],
+    "alertConditions": [],
+    "alertSilences": [],
+    "views": [],
+    "viewWidgets": [],
+    "mcpKeys": [],
+    "hasLogApiKey": true
+   }
+  },
   "status": 200,
   "body": {
    "valid": true,
@@ -143,26 +227,26 @@
     "mcpKeys": 0
    },
    "conflicts": {
-    "websites": [
-     "alice site"
-    ],
-    "apmServices": [
-     "alice api"
-    ],
     "databaseServices": [
      "alice db"
-    ],
-    "servers": [
-     "alice server"
     ],
     "monitors": [
      "alice site check"
     ],
-    "taskServices": [
-     "alice jobs"
+    "websites": [
+     "alice site"
+    ],
+    "servers": [
+     "alice server"
+    ],
+    "apmServices": [
+     "alice api"
     ],
     "rumServices": [
      "alice shop"
+    ],
+    "taskServices": [
+     "alice jobs"
     ]
    },
    "quota": {
@@ -194,6 +278,90 @@
  {
   "request": "POST /api/data/import/config?strategy=skip",
   "route": "POST /api/data/import/config",
+  "sent": {
+   "version": "1.0",
+   "platform": "senzops",
+   "exportedAt": "2026-03-10T12:30:00.000Z",
+   "scope": "user",
+   "checksum": "sha256:<hash2>",
+   "data": {
+    "apmServices": [
+     {
+      "_exportId": "apm_0",
+      "name": "alice api",
+      "framework": "express"
+     }
+    ],
+    "rumServices": [
+     {
+      "_exportId": "rum_0",
+      "name": "alice shop",
+      "domains": [
+       "alice.example.com"
+      ],
+      "samplingRate": 1
+     }
+    ],
+    "taskServices": [
+     {
+      "_exportId": "task_0",
+      "name": "alice jobs"
+     }
+    ],
+    "databaseServices": [
+     {
+      "_exportId": "db_0",
+      "name": "alice db",
+      "type": "mongodb",
+      "interval": 5
+     }
+    ],
+    "websites": [
+     {
+      "_exportId": "web_0",
+      "name": "alice site",
+      "domain": "alice.example.com"
+     }
+    ],
+    "servers": [
+     {
+      "_exportId": "vps_0",
+      "name": "alice server",
+      "metadata": {
+       "os": "Ubuntu 24.04",
+       "hostname": "alice-host"
+      },
+      "activeIntegrations": {
+       "nginx": true,
+       "traefik": false,
+       "terminal": false
+      }
+     }
+    ],
+    "monitors": [
+     {
+      "_exportId": "mon_0",
+      "name": "alice site check",
+      "url": "https://alice.example.com/",
+      "interval": 5,
+      "method": "GET",
+      "headers": {
+       "x-check": "1"
+      },
+      "body": "",
+      "expectedStatus": 0
+     }
+    ],
+    "alertDestinations": [],
+    "alertPolicies": [],
+    "alertConditions": [],
+    "alertSilences": [],
+    "views": [],
+    "viewWidgets": [],
+    "mcpKeys": [],
+    "hasLogApiKey": true
+   }
+  },
   "status": 201,
   "body": {
    "message": "Configuration imported successfully.",
@@ -259,6 +427,90 @@
  {
   "request": "POST /api/data/import/config",
   "route": "POST /api/data/import/config",
+  "sent": {
+   "version": "1.0",
+   "platform": "senzops",
+   "exportedAt": "2026-03-10T12:30:00.000Z",
+   "scope": "user",
+   "checksum": "wrong",
+   "data": {
+    "apmServices": [
+     {
+      "_exportId": "apm_0",
+      "name": "alice api",
+      "framework": "express"
+     }
+    ],
+    "rumServices": [
+     {
+      "_exportId": "rum_0",
+      "name": "alice shop",
+      "domains": [
+       "alice.example.com"
+      ],
+      "samplingRate": 1
+     }
+    ],
+    "taskServices": [
+     {
+      "_exportId": "task_0",
+      "name": "alice jobs"
+     }
+    ],
+    "databaseServices": [
+     {
+      "_exportId": "db_0",
+      "name": "alice db",
+      "type": "mongodb",
+      "interval": 5
+     }
+    ],
+    "websites": [
+     {
+      "_exportId": "web_0",
+      "name": "alice site",
+      "domain": "alice.example.com"
+     }
+    ],
+    "servers": [
+     {
+      "_exportId": "vps_0",
+      "name": "alice server",
+      "metadata": {
+       "os": "Ubuntu 24.04",
+       "hostname": "alice-host"
+      },
+      "activeIntegrations": {
+       "nginx": true,
+       "traefik": false,
+       "terminal": false
+      }
+     }
+    ],
+    "monitors": [
+     {
+      "_exportId": "mon_0",
+      "name": "alice site check",
+      "url": "https://alice.example.com/",
+      "interval": 5,
+      "method": "GET",
+      "headers": {
+       "x-check": "1"
+      },
+      "body": "",
+      "expectedStatus": 0
+     }
+    ],
+    "alertDestinations": [],
+    "alertPolicies": [],
+    "alertConditions": [],
+    "alertSilences": [],
+    "views": [],
+    "viewWidgets": [],
+    "mcpKeys": [],
+    "hasLogApiKey": true
+   }
+  },
   "status": 400,
   "body": {
    "error": "Integrity check failed.",
@@ -290,6 +542,36 @@
  {
   "request": "POST /api/data/export/telemetry",
   "route": "POST /api/data/export/telemetry",
+  "sent": {
+   "types": [
+    "apm-traces",
+    "apm-metrics",
+    "rum-traces",
+    "rum-metrics",
+    "task-runs",
+    "task-metrics",
+    "task-signatures",
+    "db-metrics",
+    "queue-metrics",
+    "web-events",
+    "web-event-data",
+    "web-metrics",
+    "vps-runs",
+    "monitor-runs",
+    "logs",
+    "error-groups",
+    "error-events",
+    "runtime-metrics",
+    "ai-traces",
+    "ai-generations",
+    "ai-metrics",
+    "ai-scores"
+   ],
+   "timeRange": {
+    "start": "2026-03-10T09:30:00.000Z",
+    "end": "2026-03-10T12:31:00.000Z"
+   }
+  },
   "status": 200,
   "type": "application/x-ndjson",
   "body": [
@@ -498,8 +780,8 @@
     "_type": "apm-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "serviceId": "<id1>",
     "timestamp": "2026-03-10T11:50:00.000Z",
+    "serviceId": "<id1>",
     "browsers": {
      "Unknown": 1
     },
@@ -532,8 +814,8 @@
     "_type": "apm-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "serviceId": "<id1>",
     "timestamp": "2026-03-10T11:52:00.000Z",
+    "serviceId": "<id1>",
     "browsers": {
      "Unknown": 2
     },
@@ -566,8 +848,8 @@
     "_type": "apm-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "serviceId": "<id1>",
     "timestamp": "2026-03-10T11:55:00.000Z",
+    "serviceId": "<id1>",
     "browsers": {
      "Unknown": 1
     },
@@ -600,8 +882,8 @@
     "_type": "apm-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "serviceId": "<id1>",
     "timestamp": "2026-03-10T12:10:00.000Z",
+    "serviceId": "<id1>",
     "browsers": {
      "Unknown": 2
     },
@@ -748,8 +1030,8 @@
     "_type": "rum-metrics",
     "_serviceName": "alice shop",
     "_serviceId": "<id2>",
-    "serviceId": "<id2>",
     "timestamp": "2026-03-10T11:45:00.000Z",
+    "serviceId": "<id2>",
     "browsers": {
      "Mobile Safari": 1
     },
@@ -921,8 +1203,8 @@
     "_serviceName": "alice jobs",
     "_serviceId": "<id3>",
     "timestamp": "2026-03-10T11:40:00.000Z",
-    "serviceId": "<id3>",
     "taskName": "send-invoices",
+    "serviceId": "<id3>",
     "attemptsSum": 1,
     "durationMax": 900,
     "durationMin": 900,
@@ -937,8 +1219,8 @@
     "_serviceName": "alice jobs",
     "_serviceId": "<id3>",
     "timestamp": "2026-03-10T12:05:00.000Z",
-    "serviceId": "<id3>",
     "taskName": "send-invoices",
+    "serviceId": "<id3>",
     "attemptsSum": 3,
     "durationMax": 100,
     "durationMin": 100,
@@ -952,8 +1234,8 @@
     "_type": "task-signatures",
     "_serviceName": "alice jobs",
     "_serviceId": "<id3>",
-    "serviceId": "<id3>",
     "taskName": "send-invoices",
+    "serviceId": "<id3>",
     "taskType": "queue",
     "lastRunAt": "2026-03-10T12:05:00.000Z",
     "lastStatus": "failed",
@@ -1991,8 +2273,8 @@
     "_type": "runtime-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "serviceId": "<id1>",
     "timestamp": "2026-03-10T11:45:00.000Z",
+    "serviceId": "<id1>",
     "activeHandles": 5,
     "activeRequests": 1,
     "arrayBuffersBytes": 100000,
@@ -2019,8 +2301,8 @@
     "_type": "runtime-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "serviceId": "<id1>",
     "timestamp": "2026-03-10T12:00:00.000Z",
+    "serviceId": "<id1>",
     "activeHandles": 5,
     "activeRequests": 1,
     "arrayBuffersBytes": 100000,
@@ -2047,8 +2329,8 @@
     "_type": "ai-traces",
     "_serviceName": "alice assistant",
     "_serviceId": "<id4>",
-    "sourceId": "<id4>",
     "traceId": "cccccccccccccccccccccccccccccccc",
+    "sourceId": "<id4>",
     "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "createdAt": "2026-03-10T12:30:00.000Z",
     "expiresAt": "2026-04-09T12:00:00.000Z",
@@ -2255,6 +2537,36 @@
  {
   "request": "POST /api/data/export/telemetry",
   "route": "POST /api/data/export/telemetry",
+  "sent": {
+   "types": [
+    "apm-traces",
+    "apm-metrics",
+    "rum-traces",
+    "rum-metrics",
+    "task-runs",
+    "task-metrics",
+    "task-signatures",
+    "db-metrics",
+    "queue-metrics",
+    "web-events",
+    "web-event-data",
+    "web-metrics",
+    "vps-runs",
+    "monitor-runs",
+    "logs",
+    "error-groups",
+    "error-events",
+    "runtime-metrics",
+    "ai-traces",
+    "ai-generations",
+    "ai-metrics",
+    "ai-scores"
+   ],
+   "timeRange": {
+    "start": "2026-03-10T09:30:00.000Z",
+    "end": "2026-03-10T12:31:00.000Z"
+   }
+  },
   "status": 200,
   "type": "application/x-ndjson",
   "body": [
@@ -2303,6 +2615,15 @@
  {
   "request": "POST /api/data/export/telemetry",
   "route": "POST /api/data/export/telemetry",
+  "sent": {
+   "types": [
+    "users"
+   ],
+   "timeRange": {
+    "start": "2026-03-10T09:30:00.000Z",
+    "end": "2026-03-10T12:31:00.000Z"
+   }
+  },
   "status": 400,
   "body": {
    "error": "Validation failed.",
@@ -2320,6 +2641,31 @@
  {
   "request": "POST /api/data/import/telemetry",
   "route": "POST /api/data/import/telemetry",
+  "sent": {
+   "serviceMapping": {},
+   "records": [
+    {
+     "_type": "logs",
+     "level": "info",
+     "message": "alice imported",
+     "attributes": {},
+     "timestamp": "2026-03-10T11:30:00.000Z"
+    },
+    {
+     "_type": "apm-traces",
+     "_serviceId": "<id1>",
+     "_serviceName": "alice api",
+     "traceId": "88888888888888888888888888888888",
+     "method": "GET",
+     "route": "/imported",
+     "path": "/imported",
+     "status": 200,
+     "duration": 5,
+     "spans": [],
+     "timestamp": "2026-03-10T11:30:00.000Z"
+    }
+   ]
+  },
   "status": 201,
   "body": {
    "message": "Telemetry import completed.",

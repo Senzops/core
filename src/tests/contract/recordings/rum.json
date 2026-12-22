@@ -2,6 +2,10 @@
  {
   "request": "POST /api/rum/register",
   "route": "POST /api/rum/register",
+  "sent": {
+   "name": "alice shop",
+   "domains": "alice.example.com"
+  },
   "status": 201,
   "body": {
    "message": "RUM Service Created",
@@ -16,6 +20,119 @@
  {
   "request": "POST /api/ingest/rum",
   "route": "POST /api/ingest/rum",
+  "sent": {
+   "traces": [
+    {
+     "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "sessionId": "rum-session-1",
+     "traceType": "initial_load",
+     "url": "https://alice.example.com/",
+     "path": "/",
+     "vitals": {
+      "lcp": 2100,
+      "inp": 120,
+      "cls": 0.05,
+      "fcp": 900
+     },
+     "timings": {
+      "dns": 5,
+      "tcp": 10,
+      "ssl": 12,
+      "ttfb": 150,
+      "domInteractive": 700,
+      "domComplete": 1500
+     },
+     "frustration": {
+      "rageClicks": 1,
+      "deadClicks": 0,
+      "errorCount": 1
+     },
+     "connectionType": "4g",
+     "deviceMemory": 8,
+     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+     "spans": [
+      {
+       "spanId": "4444444444444444",
+       "name": "GET /api/cart",
+       "type": "fetch",
+       "method": "GET",
+       "status": 200,
+       "size": 512,
+       "startTime": 100,
+       "duration": 80,
+       "meta": {}
+      }
+     ],
+     "duration": 1500,
+     "timestamp": "2026-03-10T11:45:00.000Z"
+    },
+    {
+     "traceId": "ffffffffffffffffffffffffffffffff",
+     "sessionId": "rum-session-1",
+     "traceType": "route_change",
+     "url": "https://alice.example.com/cart",
+     "path": "/cart",
+     "vitals": {
+      "lcp": 3900,
+      "inp": 120,
+      "cls": 0.05,
+      "fcp": 900
+     },
+     "timings": {
+      "dns": 5,
+      "tcp": 10,
+      "ssl": 12,
+      "ttfb": 150,
+      "domInteractive": 700,
+      "domComplete": 1500
+     },
+     "frustration": {
+      "rageClicks": 1,
+      "deadClicks": 0,
+      "errorCount": 1
+     },
+     "connectionType": "4g",
+     "deviceMemory": 8,
+     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+     "spans": [
+      {
+       "spanId": "4444444444444444",
+       "name": "GET /api/cart",
+       "type": "fetch",
+       "method": "GET",
+       "status": 200,
+       "size": 512,
+       "startTime": 100,
+       "duration": 80,
+       "meta": {}
+      }
+     ],
+     "duration": 1500,
+     "timestamp": "2026-03-10T11:50:00.000Z"
+    }
+   ],
+   "errors": [
+    {
+     "errorClass": "ReferenceError",
+     "message": "alice is not defined",
+     "stackTrace": "ReferenceError: alice is not defined\n    at buy (https://alice.example.com/app.js:1:1)",
+     "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "timestamp": "2026-03-10T11:46:00.000Z"
+    }
+   ],
+   "logs": [
+    {
+     "level": "info",
+     "message": "alice clicked",
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     },
+     "timestamp": "2026-03-10T11:47:00.000Z",
+     "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   ]
+  },
   "status": 202,
   "body": {
    "status": "accepted",
@@ -27,6 +144,9 @@
  {
   "request": "POST /api/rum/register",
   "route": "POST /api/rum/register",
+  "sent": {
+   "name": "alice"
+  },
   "status": 400,
   "body": {
    "error": "Name and Domains are required."
@@ -35,6 +155,9 @@
  {
   "request": "POST /api/ingest/rum",
   "route": "POST /api/ingest/rum",
+  "sent": {
+   "traces": []
+  },
   "status": 401,
   "body": {
    "error": "Missing or invalid API Key or Web ID for telemetry ingestion."
@@ -2128,6 +2251,24 @@
  {
   "request": "POST /api/ingest/rum/sourcemap",
   "route": "POST /api/ingest/rum/sourcemap",
+  "sent": {
+   "release": "1.0",
+   "fileName": "app.js",
+   "sourceMap": {
+    "version": 3,
+    "file": "app.js",
+    "sources": [
+     "buy.ts"
+    ],
+    "sourcesContent": [
+     "alice()"
+    ],
+    "names": [
+     "buy"
+    ],
+    "mappings": "AAAAA"
+   }
+  },
   "status": 201,
   "body": {
    "message": "Source map uploaded",
@@ -2161,6 +2302,10 @@
  {
   "request": "POST /api/rum/<id1>/symbolicate",
   "route": "POST /api/rum/:id/symbolicate",
+  "sent": {
+   "release": "1.0",
+   "stackTrace": "Error: x\n    at buy (https://alice.example.com/app.js:1:1)"
+  },
   "status": 200,
   "body": {
    "frames": [
@@ -2226,6 +2371,10 @@
  {
   "request": "PUT /api/rum/<id1>",
   "route": "PUT /api/rum/:id",
+  "sent": {
+   "name": "alice shop 2",
+   "samplingRate": 0.5
+  },
   "status": 200,
   "body": {
    "message": "RUM Service Updated",
@@ -2254,6 +2403,10 @@
  {
   "request": "PUT /api/rum/<id6>",
   "route": "PUT /api/rum/:id",
+  "sent": {
+   "name": "alice shop 2",
+   "samplingRate": 0.5
+  },
   "status": 404,
   "body": {
    "error": "RUM Service not found"

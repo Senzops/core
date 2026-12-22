@@ -6,7 +6,10 @@ import { NOW, until, type Stack } from './stack';
 export interface Exchange {
   request: string;
   route: string;
+  /** The JSON body that was sent. */
+  sent?: unknown;
   status: number;
+  /** The content type, unless it is JSON. */
   type?: string;
   body: unknown;
   /** What a user of another workspace got for the same request. */
@@ -161,7 +164,9 @@ export class Client {
       if (anonymous !== 401) this.problems.push(`${method} ${path}: answered ${anonymous} without a login`);
     }
     this.exchanges.push({
-      request: `${method} ${this.normalise(path)}${options.note ? ` (${options.note})` : ''}`, route: answer.route, status: answer.status,
+      request: `${method} ${this.normalise(path)}${options.note ? ` (${options.note})` : ''}`, route: answer.route,
+      ...(options.body && typeof options.body !== 'string' ? { sent: mask(JSON.parse(this.normalise(JSON.stringify(options.body))), ['uri', 'code', 'serviceAccount']) } : {}),
+      status: answer.status,
       ...(answer.type === 'application/json' ? {} : { type: answer.type }),
       body: answer.recorded(),
       ...(outsider && { outsider }), ...(anonymous && { anonymous }),

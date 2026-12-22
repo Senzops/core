@@ -2,6 +2,12 @@
  {
   "request": "POST /api/database/register",
   "route": "POST /api/database/register",
+  "sent": {
+   "name": "alice db",
+   "type": "mongodb",
+   "uri": "<varies>",
+   "interval": 5
+  },
   "status": 201,
   "body": {
    "message": "Database Connected & Registered",
@@ -999,6 +1005,9 @@
  {
   "request": "PUT /api/database/<id1>",
   "route": "PUT /api/database/:id",
+  "sent": {
+   "name": "alice db 2"
+  },
   "status": 200,
   "body": {
    "message": "Database Updated",
@@ -1075,6 +1084,9 @@
  {
   "request": "PUT /api/database/<id6>",
   "route": "PUT /api/database/:id",
+  "sent": {
+   "name": "alice db 2"
+  },
   "status": 404,
   "body": {
    "error": "Database not found"

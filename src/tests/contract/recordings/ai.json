@@ -2,6 +2,15 @@
  {
   "request": "POST /api/ai/observability/register",
   "route": "POST /api/ai/observability/register",
+  "sent": {
+   "name": "alice assistant",
+   "settings": {
+    "captureContent": true,
+    "maskingRules": [
+     "ssn"
+    ]
+   }
+  },
   "status": 201,
   "body": {
    "message": "AI source created",
@@ -13,6 +22,111 @@
  {
   "request": "POST /api/ingest/ai",
   "route": "POST /api/ingest/ai",
+  "sent": {
+   "aiTraces": [
+    {
+     "traceId": "cccccccccccccccccccccccccccccccc",
+     "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "sessionId": "chat-1",
+     "userId": "customer-1",
+     "name": "alice question",
+     "tags": [
+      "support"
+     ],
+     "latencyMs": 1200,
+     "timestamp": "2026-03-10T12:00:00.000Z"
+    }
+   ],
+   "aiGenerations": [
+    {
+     "traceId": "cccccccccccccccccccccccccccccccc",
+     "generationId": "generation-1",
+     "type": "generation",
+     "name": "generation step",
+     "provider": "openai",
+     "operation": "chat",
+     "requestModel": "gpt-4o-mini",
+     "responseModel": "gpt-4o-mini",
+     "tokensIn": 1000,
+     "tokensOut": 200,
+     "startTime": 10,
+     "latencyMs": 800,
+     "timeToFirstTokenMs": 200,
+     "streaming": true,
+     "finishReason": "stop",
+     "timestamp": "2026-03-10T12:00:00.000Z",
+     "input": [
+      {
+       "role": "user",
+       "content": "hello"
+      }
+     ],
+     "output": "hi",
+     "agent": {
+      "name": "support",
+      "step": 1
+     }
+    },
+    {
+     "traceId": "cccccccccccccccccccccccccccccccc",
+     "generationId": "generation-2",
+     "type": "tool",
+     "name": "tool step",
+     "provider": "openai",
+     "operation": "chat",
+     "requestModel": "gpt-4o-mini",
+     "responseModel": "gpt-4o-mini",
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "startTime": 10,
+     "latencyMs": 800,
+     "timeToFirstTokenMs": 200,
+     "streaming": true,
+     "finishReason": "stop",
+     "timestamp": "2026-03-10T12:00:00.000Z",
+     "parentGenerationId": "generation-1",
+     "tool": {
+      "name": "lookup",
+      "args": {
+       "ssn": "1"
+      },
+      "result": "ok"
+     },
+     "depth": 1
+    },
+    {
+     "traceId": "cccccccccccccccccccccccccccccccc",
+     "generationId": "generation-3",
+     "type": "generation",
+     "name": "generation step",
+     "provider": "openai",
+     "operation": "chat",
+     "requestModel": "gpt-4o-mini",
+     "responseModel": "gpt-4o-mini",
+     "tokensIn": 1000,
+     "tokensOut": 200,
+     "startTime": 10,
+     "latencyMs": 800,
+     "timeToFirstTokenMs": 200,
+     "streaming": true,
+     "finishReason": "stop",
+     "timestamp": "2026-03-10T12:00:00.000Z",
+     "status": "error",
+     "statusCode": 429,
+     "errorType": "RateLimit",
+     "errorMessage": "alice was too fast"
+    }
+   ],
+   "aiScores": [
+    {
+     "traceId": "cccccccccccccccccccccccccccccccc",
+     "generationId": "generation-1",
+     "name": "helpful",
+     "value": 0.9,
+     "timestamp": "2026-03-10T12:01:00.000Z"
+    }
+   ]
+  },
   "status": 202,
   "body": {
    "status": "accepted",
@@ -765,8 +879,8 @@
    "traces": [
     {
      "_id": "<id2>",
-     "traceId": "cccccccccccccccccccccccccccccccc",
      "sourceId": "<id1>",
+     "traceId": "cccccccccccccccccccccccccccccccc",
      "__v": 0,
      "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
      "createdAt": "2026-03-10T12:30:00.000Z",
@@ -1524,8 +1638,8 @@
    "traces": [
     {
      "_id": "<id2>",
-     "traceId": "cccccccccccccccccccccccccccccccc",
      "sourceId": "<id1>",
+     "traceId": "cccccccccccccccccccccccccccccccc",
      "__v": 0,
      "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
      "createdAt": "2026-03-10T12:30:00.000Z",
@@ -1595,6 +1709,12 @@
  {
   "request": "POST /api/ai/observability/<id1>/score",
   "route": "POST /api/ai/observability/:id/score",
+  "sent": {
+   "traceId": "cccccccccccccccccccccccccccccccc",
+   "name": "correct",
+   "dataType": "boolean",
+   "value": 1
+  },
   "status": 201,
   "body": {
    "message": "Score recorded",
@@ -1629,8 +1749,8 @@
   "body": {
    "trace": {
     "_id": "<id2>",
-    "traceId": "cccccccccccccccccccccccccccccccc",
     "sourceId": "<id1>",
+    "traceId": "cccccccccccccccccccccccccccccccc",
     "__v": 0,
     "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "createdAt": "2026-03-10T12:30:00.000Z",
@@ -1842,6 +1962,12 @@
  {
   "request": "PUT /api/ai/observability/<id1>",
   "route": "PUT /api/ai/observability/:id",
+  "sent": {
+   "name": "alice assistant 2",
+   "settings": {
+    "sampleRate": 0.5
+   }
+  },
   "status": 200,
   "body": {
    "message": "AI source updated",
@@ -1874,6 +2000,12 @@
  {
   "request": "PUT /api/ai/observability/<id8>",
   "route": "PUT /api/ai/observability/:id",
+  "sent": {
+   "name": "alice assistant 2",
+   "settings": {
+    "sampleRate": 0.5
+   }
+  },
   "status": 404,
   "body": {
    "error": "AI source not found"

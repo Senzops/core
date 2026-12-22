@@ -13,6 +13,9 @@
  {
   "request": "POST /api/vps/register",
   "route": "POST /api/vps/register",
+  "sent": {
+   "name": "alice server"
+  },
   "status": 201,
   "body": {
    "message": "VPS Registered",
@@ -24,6 +27,80 @@
  {
   "request": "POST /api/ingest/stats",
   "route": "POST /api/ingest/stats",
+  "sent": {
+   "metrics": {
+    "os": {
+     "platform": "linux",
+     "distro": "Ubuntu",
+     "release": "24.04",
+     "hostname": "alice-host",
+     "arch": "x64"
+    },
+    "cpu": {
+     "usagePercent": 20,
+     "cores": 4
+    },
+    "memory": {
+     "total": 8000000000,
+     "used": 4000000000,
+     "usagePercent": 50
+    },
+    "disk": [
+     {
+      "total": 100000000000,
+      "used": 40000000000,
+      "usagePercent": 40,
+      "name": "/dev/sda1"
+     }
+    ],
+    "hardware": {
+     "temperature": 55,
+     "powerDraw": 30
+    },
+    "gpus": [
+     {
+      "id": "0",
+      "model": "T4",
+      "utilization": 10,
+      "temperature": 40,
+      "powerDraw": 20,
+      "vramUsed": 1,
+      "vramTotal": 16
+     }
+    ],
+    "network": {
+     "bytesRecvSec": 1000,
+     "bytesSentSec": 500,
+     "latencyMs": null
+    },
+    "processes": {
+     "total": 100,
+     "running": 2,
+     "blocked": 0,
+     "sleeping": 98
+    },
+    "docker": [
+     {
+      "name": "alice-container",
+      "state": "running",
+      "cpuPercent": 3,
+      "memoryUsage": 100000000
+     }
+    ],
+    "nginx": {
+     "activeConnections": 5,
+     "accepts": 10,
+     "handled": 10,
+     "requests": 20,
+     "reading": 0,
+     "writing": 1,
+     "waiting": 4,
+     "reqPerSec": 2
+    },
+    "uptimeSeconds": 86400,
+    "timestamp": "2026-03-10T11:40:00.000Z"
+   }
+  },
   "status": 200,
   "body": {
    "status": "ok"
@@ -32,6 +109,80 @@
  {
   "request": "POST /api/ingest/stats",
   "route": "POST /api/ingest/stats",
+  "sent": {
+   "metrics": {
+    "os": {
+     "platform": "linux",
+     "distro": "Ubuntu",
+     "release": "24.04",
+     "hostname": "alice-host",
+     "arch": "x64"
+    },
+    "cpu": {
+     "usagePercent": 40,
+     "cores": 4
+    },
+    "memory": {
+     "total": 8000000000,
+     "used": 4000000000,
+     "usagePercent": 50
+    },
+    "disk": [
+     {
+      "total": 100000000000,
+      "used": 40000000000,
+      "usagePercent": 40,
+      "name": "/dev/sda1"
+     }
+    ],
+    "hardware": {
+     "temperature": 55,
+     "powerDraw": 30
+    },
+    "gpus": [
+     {
+      "id": "0",
+      "model": "T4",
+      "utilization": 10,
+      "temperature": 40,
+      "powerDraw": 20,
+      "vramUsed": 1,
+      "vramTotal": 16
+     }
+    ],
+    "network": {
+     "bytesRecvSec": 1000,
+     "bytesSentSec": 500,
+     "latencyMs": null
+    },
+    "processes": {
+     "total": 100,
+     "running": 2,
+     "blocked": 0,
+     "sleeping": 98
+    },
+    "docker": [
+     {
+      "name": "alice-container",
+      "state": "running",
+      "cpuPercent": 3,
+      "memoryUsage": 100000000
+     }
+    ],
+    "nginx": {
+     "activeConnections": 5,
+     "accepts": 10,
+     "handled": 10,
+     "requests": 20,
+     "reading": 0,
+     "writing": 1,
+     "waiting": 4,
+     "reqPerSec": 2
+    },
+    "uptimeSeconds": 86400,
+    "timestamp": "2026-03-10T12:00:00.000Z"
+   }
+  },
   "status": 200,
   "body": {
    "status": "ok"
@@ -40,6 +191,9 @@
  {
   "request": "POST /api/vps/register",
   "route": "POST /vps/register",
+  "sent": {
+   "name": ""
+  },
   "status": 500,
   "body": {
    "error": "Internal Server Error",
@@ -50,6 +204,80 @@
  {
   "request": "POST /api/ingest/stats",
   "route": "POST /api/ingest/stats",
+  "sent": {
+   "metrics": {
+    "os": {
+     "platform": "linux",
+     "distro": "Ubuntu",
+     "release": "24.04",
+     "hostname": "alice-host",
+     "arch": "x64"
+    },
+    "cpu": {
+     "usagePercent": 1,
+     "cores": 4
+    },
+    "memory": {
+     "total": 8000000000,
+     "used": 4000000000,
+     "usagePercent": 50
+    },
+    "disk": [
+     {
+      "total": 100000000000,
+      "used": 40000000000,
+      "usagePercent": 40,
+      "name": "/dev/sda1"
+     }
+    ],
+    "hardware": {
+     "temperature": 55,
+     "powerDraw": 30
+    },
+    "gpus": [
+     {
+      "id": "0",
+      "model": "T4",
+      "utilization": 10,
+      "temperature": 40,
+      "powerDraw": 20,
+      "vramUsed": 1,
+      "vramTotal": 16
+     }
+    ],
+    "network": {
+     "bytesRecvSec": 1000,
+     "bytesSentSec": 500,
+     "latencyMs": null
+    },
+    "processes": {
+     "total": 100,
+     "running": 2,
+     "blocked": 0,
+     "sleeping": 98
+    },
+    "docker": [
+     {
+      "name": "alice-container",
+      "state": "running",
+      "cpuPercent": 3,
+      "memoryUsage": 100000000
+     }
+    ],
+    "nginx": {
+     "activeConnections": 5,
+     "accepts": 10,
+     "handled": 10,
+     "requests": 20,
+     "reading": 0,
+     "writing": 1,
+     "waiting": 4,
+     "reqPerSec": 2
+    },
+    "uptimeSeconds": 86400,
+    "timestamp": "2026-03-10T12:10:00.000Z"
+   }
+  },
   "status": 401,
   "body": {
    "error": "Invalid Credentials"
@@ -58,6 +286,9 @@
  {
   "request": "POST /api/ingest/stats",
   "route": "POST /stats",
+  "sent": {
+   "cpu": 1
+  },
   "status": 500,
   "body": {
    "error": "Internal Server Error",
@@ -3668,6 +3899,9 @@
  {
   "request": "PUT /api/vps/<id1>",
   "route": "PUT /api/vps/:id",
+  "sent": {
+   "name": "alice server 2"
+  },
   "status": 200,
   "body": {
    "message": "VPS Updated",
@@ -3703,6 +3937,9 @@
  {
   "request": "PUT /api/vps/<id3>",
   "route": "PUT /api/vps/:id",
+  "sent": {
+   "name": "alice server 2"
+  },
   "status": 404,
   "body": {
    "error": "VPS not found"

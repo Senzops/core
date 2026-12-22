@@ -2,6 +2,15 @@
  {
   "request": "POST /api/web/<id5>/funnels",
   "route": "POST /api/web/:id/funnels",
+  "sent": {
+   "name": "alice signup",
+   "steps": [
+    {
+     "type": "page",
+     "value": "/"
+    }
+   ]
+  },
   "status": 201,
   "body": {
    "message": "Funnel created",
@@ -33,6 +42,9 @@
  {
   "request": "POST /api/monitor-board",
   "route": "POST /api/monitor-board",
+  "sent": {
+   "name": "alice board"
+  },
   "status": 201,
   "body": {
    "board": {
@@ -50,6 +62,17 @@
  {
   "request": "PUT /api/monitor-board/<id13>",
   "route": "PUT /api/monitor-board/:id",
+  "sent": {
+   "layout": [
+    {
+     "i": "<id7>",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "h": 2
+    }
+   ]
+  },
   "status": 200,
   "body": {
    "board": {
@@ -81,6 +104,9 @@
  {
   "request": "POST /api/views",
   "route": "POST /api/views",
+  "sent": {
+   "name": "alice view"
+  },
   "status": 201,
   "body": {
    "view": {
@@ -98,6 +124,16 @@
  {
   "request": "POST /api/views/widgets",
   "route": "POST /api/views/widgets",
+  "sent": {
+   "viewId": "<id14>",
+   "name": "alice errors",
+   "target": "apm",
+   "query": {
+    "status": 500
+   },
+   "visualization": "table",
+   "config": {}
+  },
   "status": 201,
   "body": {
    "widget": {
@@ -133,6 +169,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "apm",
+   "scopeId": "<id1>",
+   "label": "public apm",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -2471,6 +2513,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "rum",
+   "scopeId": "<id2>",
+   "label": "public rum",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -3662,6 +3710,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "uptime",
+   "scopeId": "<id7>",
+   "label": "public uptime",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -3833,6 +3887,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "monitorboard",
+   "scopeId": "<id13>",
+   "label": "public monitorboard",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -4030,6 +4090,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "database",
+   "scopeId": "<id8>",
+   "label": "public database",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -4883,6 +4949,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "queue",
+   "scopeId": "<id9>",
+   "label": "public queue",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -5004,6 +5076,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "firebase",
+   "scopeId": "<id10>",
+   "label": "public firebase",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -5203,6 +5281,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "ai",
+   "scopeId": "<id4>",
+   "label": "public ai",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -6210,6 +6294,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "task",
+   "scopeId": "<id3>",
+   "label": "public task",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -7358,6 +7448,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "web",
+   "scopeId": "<id5>",
+   "label": "public web",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -8333,6 +8429,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "vps",
+   "scopeId": "<id6>",
+   "label": "public vps",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -11349,6 +11451,12 @@
  {
   "request": "POST /api/shares",
   "route": "POST /api/shares",
+  "sent": {
+   "scopeType": "savedview",
+   "scopeId": "<id14>",
+   "label": "public savedview",
+   "defaultRange": "1h"
+  },
   "status": 201,
   "body": {
    "share": {
@@ -11774,6 +11882,10 @@
  {
   "request": "PATCH /api/shares/<id17>",
   "route": "PATCH /api/shares/:id",
+  "sent": {
+   "label": "alice link",
+   "timeRangeMode": "flexible"
+  },
   "status": 200,
   "body": {
    "share": {

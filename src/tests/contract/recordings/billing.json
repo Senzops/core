@@ -59,6 +59,10 @@
  {
   "request": "POST /api/apm/register",
   "route": "POST /api/apm/register",
+  "sent": {
+   "name": "alice api",
+   "framework": "express"
+  },
   "status": 201,
   "body": {
    "message": "Service Created",
@@ -70,6 +74,199 @@
  {
   "request": "POST /api/ingest/apm",
   "route": "POST /api/ingest/apm",
+  "sent": {
+   "traces": [
+    {
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 200,
+     "duration": 120,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:50:00.000Z",
+     "spans": [
+      {
+       "spanId": "1111111111111111",
+       "name": "SELECT orders",
+       "type": "db",
+       "startTime": 5,
+       "duration": 60,
+       "status": 200,
+       "meta": {
+        "system": "postgresql",
+        "statement": "SELECT 1"
+       }
+      },
+      {
+       "spanId": "2222222222222222",
+       "parentSpanId": "1111111111111111",
+       "name": "GET stripe",
+       "type": "http",
+       "startTime": 70,
+       "duration": 30,
+       "status": 200,
+       "meta": {}
+      }
+     ]
+    },
+    {
+     "traceId": "dddddddddddddddddddddddddddddddd",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 500,
+     "duration": 300,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "error": {
+      "name": "TypeError",
+      "message": "alice failed",
+      "stack": "TypeError: alice failed\n    at pay (/app/pay.js:3:7)"
+     }
+    },
+    {
+     "traceId": "00000000000000000000000000000000",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 200,
+     "duration": 60,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:52:00.000Z"
+    },
+    {
+     "traceId": "11111111111111111111111111111111",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 200,
+     "duration": 80,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:52:00.000Z"
+    },
+    {
+     "traceId": "22222222222222222222222222222222",
+     "method": "GET",
+     "route": "/health",
+     "path": "/health",
+     "status": 200,
+     "duration": 2,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T12:10:00.000Z"
+    },
+    {
+     "traceId": "33333333333333333333333333333333",
+     "method": "GET",
+     "route": "/health",
+     "path": "/health",
+     "status": 200,
+     "duration": 3,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T12:10:00.000Z"
+    }
+   ],
+   "errors": [
+    {
+     "errorClass": "TypeError",
+     "message": "alice failed",
+     "stackTrace": "TypeError: alice failed\n    at pay (/app/pay.js:3:7)",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "context": {
+      "user": 7
+     },
+     "timestamp": "2026-03-10T11:55:00.000Z"
+    }
+   ],
+   "logs": [
+    {
+     "level": "error",
+     "message": "alice could not pay",
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     },
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ],
+   "runtimeMetrics": [
+    {
+     "timestamp": "2026-03-10T11:45:00.000Z",
+     "metrics": {
+      "eventLoop": {
+       "lagMs": 3,
+       "lagP50Ms": 2,
+       "lagP99Ms": 9,
+       "utilizationPercent": 20
+      },
+      "gc": {
+       "totalDurationMs": 5,
+       "totalCount": 3,
+       "majorCount": 1,
+       "minorCount": 2,
+       "incrementalCount": 0,
+       "weakCallbackCount": 0
+      },
+      "memory": {
+       "heapUsedBytes": 50000000,
+       "heapTotalBytes": 100000000,
+       "externalBytes": 1000000,
+       "arrayBuffersBytes": 100000,
+       "rssBytes": 200000000,
+       "heapUsedPercent": 50
+      },
+      "process": {
+       "activeHandles": 5,
+       "activeRequests": 1,
+       "cpuUserUs": 1000,
+       "cpuSystemUs": 500,
+       "uptimeSeconds": 3600
+      }
+     }
+    },
+    {
+     "timestamp": "2026-03-10T12:00:00.000Z",
+     "metrics": {
+      "eventLoop": {
+       "lagMs": 3,
+       "lagP50Ms": 2,
+       "lagP99Ms": 9,
+       "utilizationPercent": 20
+      },
+      "gc": {
+       "totalDurationMs": 5,
+       "totalCount": 3,
+       "majorCount": 1,
+       "minorCount": 2,
+       "incrementalCount": 0,
+       "weakCallbackCount": 0
+      },
+      "memory": {
+       "heapUsedBytes": 50000000,
+       "heapTotalBytes": 100000000,
+       "externalBytes": 1000000,
+       "arrayBuffersBytes": 100000,
+       "rssBytes": 200000000,
+       "heapUsedPercent": 50
+      },
+      "process": {
+       "activeHandles": 5,
+       "activeRequests": 1,
+       "cpuUserUs": 1000,
+       "cpuSystemUs": 500,
+       "uptimeSeconds": 3600
+      }
+     }
+    }
+   ]
+  },
   "status": 202,
   "body": {
    "status": "accepted",
@@ -198,6 +395,7 @@
  {
   "request": "POST /api/billing/cancel",
   "route": "POST /api/billing/cancel",
+  "sent": {},
   "status": 400,
   "body": {
    "error": "No active paid subscription to cancel."
@@ -207,8 +405,13 @@
  {
   "request": "POST /api/billing/checkout-session",
   "route": "POST /api/billing/checkout-session",
+  "sent": {
+   "productId": "pdt_0NfOCqR7Jh4KxjWipmxdi"
+  },
   "status": 200,
-  "body": {},
+  "body": {
+   "checkoutUrl": "https://pay.example.com/checkout"
+  },
   "anonymous": 401
  },
  {
@@ -292,6 +495,9 @@
  {
   "request": "POST /api/billing/checkout-session",
   "route": "POST /api/billing/checkout-session",
+  "sent": {
+   "productId": "pdt_0NfOCqR7Jh4KxjWipmxdi"
+  },
   "status": 409,
   "body": {
    "error": "You already have an active subscription. Use the plan change option in your profile to switch plans.",
@@ -301,6 +507,9 @@
  {
   "request": "POST /api/billing/change-plan",
   "route": "POST /api/billing/change-plan",
+  "sent": {
+   "productId": "pdt_0NfOCpyjpqRvf5QvCdVqn"
+  },
   "status": 200,
   "body": {
    "message": "Plan change to Business (monthly) initiated successfully.",
@@ -607,6 +816,7 @@
  {
   "request": "POST /api/ingest/apm",
   "route": "POST /api/ingest/apm",
+  "sent": [],
   "status": 402,
   "body": {
    "error": "Subscription is past due or canceled. Please update your billing details."

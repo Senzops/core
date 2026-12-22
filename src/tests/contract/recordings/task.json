@@ -2,6 +2,9 @@
  {
   "request": "POST /api/task/register",
   "route": "POST /api/task/register",
+  "sent": {
+   "name": "alice jobs"
+  },
   "status": 201,
   "body": {
    "message": "Task Service Registered",
@@ -13,6 +16,79 @@
  {
   "request": "POST /api/ingest/task",
   "route": "POST /api/ingest/task",
+  "sent": {
+   "runs": [
+    {
+     "runId": "run-1",
+     "taskName": "send-invoices",
+     "taskType": "queue",
+     "status": "success",
+     "duration": 900,
+     "queueDelay": 15,
+     "attempts": 1,
+     "triggerTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "metadata": {
+      "queueName": "alice-emails"
+     },
+     "resourceMetrics": {
+      "memoryDeltaBytes": 1000,
+      "cpuUserUs": 200,
+      "cpuSystemUs": 100
+     },
+     "timestamp": "2026-03-10T11:40:00.000Z",
+     "spans": [
+      {
+       "spanId": "3333333333333333",
+       "name": "render",
+       "type": "function",
+       "startTime": 0,
+       "duration": 400
+      }
+     ]
+    },
+    {
+     "runId": "run-2",
+     "taskName": "send-invoices",
+     "taskType": "queue",
+     "status": "failed",
+     "duration": 100,
+     "queueDelay": 15,
+     "attempts": 3,
+     "triggerTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "metadata": {
+      "queueName": "alice-emails"
+     },
+     "resourceMetrics": {
+      "memoryDeltaBytes": 1000,
+      "cpuUserUs": 200,
+      "cpuSystemUs": 100
+     },
+     "timestamp": "2026-03-10T12:05:00.000Z",
+     "isDeadLetter": true
+    }
+   ],
+   "errors": [
+    {
+     "errorClass": "MailError",
+     "message": "alice mailbox full",
+     "stackTrace": "MailError: alice mailbox full\n    at send (/app/mail.js:9:1)",
+     "runId": "run-2",
+     "timestamp": "2026-03-10T12:05:00.000Z"
+    }
+   ],
+   "logs": [
+    {
+     "level": "warn",
+     "message": "alice retried",
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     },
+     "timestamp": "2026-03-10T12:05:00.000Z",
+     "runId": "run-2"
+    }
+   ]
+  },
   "status": 202,
   "body": {
    "status": "accepted",
@@ -23,6 +99,7 @@
  {
   "request": "POST /api/task/register",
   "route": "POST /api/task/register",
+  "sent": {},
   "status": 400,
   "body": {
    "error": "Service name is required"
@@ -1253,6 +1330,9 @@
  {
   "request": "PUT /api/task/<id1>",
   "route": "PUT /api/task/:id",
+  "sent": {
+   "name": "alice jobs 2"
+  },
   "status": 200,
   "body": {
    "message": "Task Service Updated",
@@ -1278,6 +1358,9 @@
  {
   "request": "PUT /api/task/<id8>",
   "route": "PUT /api/task/:id",
+  "sent": {
+   "name": "alice jobs 2"
+  },
   "status": 404,
   "body": {
    "error": "Service not found"

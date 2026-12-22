@@ -6,7 +6,7 @@ import express from 'express';
 import dashboardSpec from '../openapi/dashboard.json';
 import publicSpec from '../openapi/public.json';
 import { DIMENSIONS, PUBLIC_ROUTES } from '../openapi/describe';
-import { buildDashboardSpec, buildPublicSpec, listDashboardRoutes, listRoutes, loadApp, NO_BODY_YET } from '../openapi/generate';
+import { buildDashboardSpec, buildPublicSpec, listDashboardRoutes, listRoutes, loadApp } from '../openapi/generate';
 
 const PUBLIC_PREFIXES = ['/api/ingest/', '/api/otlp/', '/api/v1/'];
 const isPublic = (route: string) => PUBLIC_PREFIXES.some((prefix) => route.split(' ')[1].startsWith(prefix));
@@ -223,11 +223,13 @@ test('an invitation can be read before signing in', async () => {
   assert.equal((await fetch(`${url}?token=abc`)).status, 404);
 });
 
-test('no new dashboard route goes without a described body', () => {
-  const operations = Object.values(dashboardSpec.paths).flatMap((path) => Object.values(path) as any[]);
-  const missing = operations.filter((operation) => operation.description === NO_BODY_YET).length;
-  // Check the body with an exported Zod schema and it is described. Lower this number when it shrinks.
-  assert.ok(missing <= 33, `${missing} routes read a body that is not described`);
+test('every dashboard route describes its body and its successful answer', () => {
+  for (const { key, url, handler } of listDashboardRoutes(app)) {
+    const operation = (dashboardSpec.paths as any)[url.replace(/:(\w+)/g, '{$1}')][key.split(' ')[0].toLowerCase()];
+    // Record it with a request in src/tests/contract/suites
+    assert.ok(Object.keys(operation.responses).some((status) => Number(status) < 300), `${key} has no described answer`);
+    if (/req\.body|rawBody/.test(handler.toString())) assert.ok(operation.requestBody, `${key} reads a body that is not described`);
+  }
 });
 
 test('the dashboard spec lists the query parameters the handlers read', () => {

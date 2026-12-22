@@ -2,6 +2,14 @@
  {
   "request": "POST /api/uptime/register",
   "route": "POST /api/uptime/register",
+  "sent": {
+   "name": "alice site check",
+   "url": "https://alice.example.com/",
+   "interval": "5",
+   "headers": {
+    "x-check": "1"
+   }
+  },
   "status": 201,
   "body": {
    "ownerId": "alice-uptime",
@@ -52,6 +60,11 @@
  {
   "request": "POST /api/uptime/register",
   "route": "POST /uptime/register",
+  "sent": {
+   "name": "alice",
+   "url": "no url",
+   "interval": "5"
+  },
   "status": 500,
   "body": {
    "error": "Internal Server Error",
@@ -387,6 +400,9 @@
  {
   "request": "POST /api/monitor-board",
   "route": "POST /api/monitor-board",
+  "sent": {
+   "name": "alice board"
+  },
   "status": 201,
   "body": {
    "board": {
@@ -404,6 +420,17 @@
  {
   "request": "PUT /api/monitor-board/<id7>",
   "route": "PUT /api/monitor-board/:id",
+  "sent": {
+   "layout": [
+    {
+     "i": "<id1>",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "h": 2
+    }
+   ]
+  },
   "status": 200,
   "body": {
    "board": {
@@ -690,6 +717,10 @@
  {
   "request": "PUT /api/uptime/<id1>",
   "route": "PUT /api/uptime/:id",
+  "sent": {
+   "name": "alice site check 2",
+   "interval": "10"
+  },
   "status": 200,
   "body": {
    "message": "Monitor Updated",
@@ -753,6 +784,10 @@
  {
   "request": "PUT /api/uptime/<id8>",
   "route": "PUT /api/uptime/:id",
+  "sent": {
+   "name": "alice site check 2",
+   "interval": "10"
+  },
   "status": 404,
   "body": {
    "error": "Monitor not found"

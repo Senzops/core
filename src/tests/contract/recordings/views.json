@@ -2,6 +2,10 @@
  {
   "request": "POST /api/apm/register",
   "route": "POST /api/apm/register",
+  "sent": {
+   "name": "alice api",
+   "framework": "express"
+  },
   "status": 201,
   "body": {
    "message": "Service Created",
@@ -13,6 +17,199 @@
  {
   "request": "POST /api/ingest/apm",
   "route": "POST /api/ingest/apm",
+  "sent": {
+   "traces": [
+    {
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 200,
+     "duration": 120,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:50:00.000Z",
+     "spans": [
+      {
+       "spanId": "1111111111111111",
+       "name": "SELECT orders",
+       "type": "db",
+       "startTime": 5,
+       "duration": 60,
+       "status": 200,
+       "meta": {
+        "system": "postgresql",
+        "statement": "SELECT 1"
+       }
+      },
+      {
+       "spanId": "2222222222222222",
+       "parentSpanId": "1111111111111111",
+       "name": "GET stripe",
+       "type": "http",
+       "startTime": 70,
+       "duration": 30,
+       "status": 200,
+       "meta": {}
+      }
+     ]
+    },
+    {
+     "traceId": "dddddddddddddddddddddddddddddddd",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 500,
+     "duration": 300,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "error": {
+      "name": "TypeError",
+      "message": "alice failed",
+      "stack": "TypeError: alice failed\n    at pay (/app/pay.js:3:7)"
+     }
+    },
+    {
+     "traceId": "00000000000000000000000000000000",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 200,
+     "duration": 60,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:52:00.000Z"
+    },
+    {
+     "traceId": "11111111111111111111111111111111",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 200,
+     "duration": 80,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:52:00.000Z"
+    },
+    {
+     "traceId": "22222222222222222222222222222222",
+     "method": "GET",
+     "route": "/health",
+     "path": "/health",
+     "status": 200,
+     "duration": 2,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T12:10:00.000Z"
+    },
+    {
+     "traceId": "33333333333333333333333333333333",
+     "method": "GET",
+     "route": "/health",
+     "path": "/health",
+     "status": 200,
+     "duration": 3,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T12:10:00.000Z"
+    }
+   ],
+   "errors": [
+    {
+     "errorClass": "TypeError",
+     "message": "alice failed",
+     "stackTrace": "TypeError: alice failed\n    at pay (/app/pay.js:3:7)",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "context": {
+      "user": 7
+     },
+     "timestamp": "2026-03-10T11:55:00.000Z"
+    }
+   ],
+   "logs": [
+    {
+     "level": "error",
+     "message": "alice could not pay",
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     },
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ],
+   "runtimeMetrics": [
+    {
+     "timestamp": "2026-03-10T11:45:00.000Z",
+     "metrics": {
+      "eventLoop": {
+       "lagMs": 3,
+       "lagP50Ms": 2,
+       "lagP99Ms": 9,
+       "utilizationPercent": 20
+      },
+      "gc": {
+       "totalDurationMs": 5,
+       "totalCount": 3,
+       "majorCount": 1,
+       "minorCount": 2,
+       "incrementalCount": 0,
+       "weakCallbackCount": 0
+      },
+      "memory": {
+       "heapUsedBytes": 50000000,
+       "heapTotalBytes": 100000000,
+       "externalBytes": 1000000,
+       "arrayBuffersBytes": 100000,
+       "rssBytes": 200000000,
+       "heapUsedPercent": 50
+      },
+      "process": {
+       "activeHandles": 5,
+       "activeRequests": 1,
+       "cpuUserUs": 1000,
+       "cpuSystemUs": 500,
+       "uptimeSeconds": 3600
+      }
+     }
+    },
+    {
+     "timestamp": "2026-03-10T12:00:00.000Z",
+     "metrics": {
+      "eventLoop": {
+       "lagMs": 3,
+       "lagP50Ms": 2,
+       "lagP99Ms": 9,
+       "utilizationPercent": 20
+      },
+      "gc": {
+       "totalDurationMs": 5,
+       "totalCount": 3,
+       "majorCount": 1,
+       "minorCount": 2,
+       "incrementalCount": 0,
+       "weakCallbackCount": 0
+      },
+      "memory": {
+       "heapUsedBytes": 50000000,
+       "heapTotalBytes": 100000000,
+       "externalBytes": 1000000,
+       "arrayBuffersBytes": 100000,
+       "rssBytes": 200000000,
+       "heapUsedPercent": 50
+      },
+      "process": {
+       "activeHandles": 5,
+       "activeRequests": 1,
+       "cpuUserUs": 1000,
+       "cpuSystemUs": 500,
+       "uptimeSeconds": 3600
+      }
+     }
+    }
+   ]
+  },
   "status": 202,
   "body": {
    "status": "accepted",
@@ -25,6 +222,9 @@
  {
   "request": "POST /api/logs/keys",
   "route": "POST /api/logs/keys",
+  "sent": {
+   "name": "alice log key"
+  },
   "status": 201,
   "body": {
    "key": "sz_log_<key2>",
@@ -45,6 +245,44 @@
  {
   "request": "POST /api/ingest/logs",
   "route": "POST /api/ingest/logs",
+  "sent": [
+   {
+    "level": "info",
+    "message": "alice started",
+    "attributes": {
+     "region": "eu",
+     "attempt": 2
+    },
+    "timestamp": "2026-03-10T11:40:00.000Z"
+   },
+   {
+    "level": "error",
+    "message": "alice crashed",
+    "attributes": {
+     "region": "eu",
+     "attempt": 2
+    },
+    "timestamp": "2026-03-10T11:45:00.000Z"
+   },
+   {
+    "level": "error",
+    "message": "alice gave up",
+    "attributes": {
+     "region": "eu",
+     "attempt": 2
+    },
+    "timestamp": "2026-03-10T11:44:00.000Z"
+   },
+   {
+    "level": "info",
+    "message": "alice restarted",
+    "attributes": {
+     "region": "eu",
+     "attempt": 2
+    },
+    "timestamp": "2026-03-10T11:46:00.000Z"
+   }
+  ],
   "status": 202,
   "body": {
    "status": "accepted",
@@ -55,6 +293,10 @@
  {
   "request": "POST /api/views",
   "route": "POST /api/views",
+  "sent": {
+   "name": "alice view",
+   "description": "Orders"
+  },
   "status": 201,
   "body": {
    "view": {
@@ -73,6 +315,31 @@
  {
   "request": "POST /api/views/widgets",
   "route": "POST /api/views/widgets",
+  "sent": {
+   "viewId": "<id3>",
+   "name": "alice routes",
+   "target": "apm",
+   "query": [
+    {
+     "$group": {
+      "_id": "$route",
+      "count": {
+       "$sum": 1
+      },
+      "slowest": {
+       "$max": "$duration"
+      }
+     }
+    },
+    {
+     "$sort": {
+      "_id": 1
+     }
+    }
+   ],
+   "visualization": "bar",
+   "config": {}
+  },
   "status": 201,
   "body": {
    "widget": {
@@ -123,6 +390,31 @@
  {
   "request": "POST /api/views/widgets",
   "route": "POST /api/views/widgets",
+  "sent": {
+   "viewId": "<id3>",
+   "name": "alice routes",
+   "target": "apm",
+   "query": [
+    {
+     "$group": {
+      "_id": "$route",
+      "count": {
+       "$sum": 1
+      },
+      "slowest": {
+       "$max": "$duration"
+      }
+     }
+    },
+    {
+     "$sort": {
+      "_id": 1
+     }
+    }
+   ],
+   "visualization": "bar",
+   "config": {}
+  },
   "status": 403,
   "body": {
    "error": "Invalid View ID"
@@ -131,6 +423,28 @@
  {
   "request": "POST /api/views/execute",
   "route": "POST /api/views/execute",
+  "sent": {
+   "target": "apm",
+   "query": [
+    {
+     "$group": {
+      "_id": "$route",
+      "count": {
+       "$sum": 1
+      },
+      "slowest": {
+       "$max": "$duration"
+      }
+     }
+    },
+    {
+     "$sort": {
+      "_id": 1
+     }
+    }
+   ],
+   "range": "1h"
+  },
   "status": 200,
   "body": {
    "data": [
@@ -151,6 +465,13 @@
  {
   "request": "POST /api/views/execute",
   "route": "POST /api/views/execute",
+  "sent": {
+   "target": "apm",
+   "query": {
+    "status": 500
+   },
+   "range": "1h"
+  },
   "status": 200,
   "body": {
    "data": [
@@ -193,6 +514,25 @@
  {
   "request": "POST /api/views/execute",
   "route": "POST /api/views/execute",
+  "sent": {
+   "target": "logs",
+   "query": [
+    {
+     "$group": {
+      "_id": "$level",
+      "count": {
+       "$sum": 1
+      }
+     }
+    },
+    {
+     "$sort": {
+      "_id": 1
+     }
+    }
+   ],
+   "range": "1h"
+  },
   "status": 200,
   "body": {
    "data": [
@@ -210,6 +550,20 @@
  {
   "request": "POST /api/views/execute",
   "route": "POST /api/views/execute",
+  "sent": {
+   "target": "apm",
+   "query": [
+    {
+     "$lookup": {
+      "from": "users",
+      "localField": "_id",
+      "foreignField": "_id",
+      "as": "x"
+     }
+    }
+   ],
+   "range": "1h"
+  },
   "status": 400,
   "body": {
    "error": "Pipeline stage not allowed: $lookup"
@@ -218,6 +572,9 @@
  {
   "request": "PUT /api/views/widgets/<id4>",
   "route": "PUT /api/views/widgets/:id",
+  "sent": {
+   "name": "alice routes 2"
+  },
   "status": 200,
   "body": {
    "widget": {
@@ -290,6 +647,18 @@
  {
   "request": "PUT /api/views/<id3>",
   "route": "PUT /api/views/:id",
+  "sent": {
+   "name": "alice view 2",
+   "layout": [
+    {
+     "i": "<id4>",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "h": 4
+    }
+   ]
+  },
   "status": 200,
   "body": {
    "view": {

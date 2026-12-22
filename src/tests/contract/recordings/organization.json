@@ -2,6 +2,10 @@
  {
   "request": "POST /api/org",
   "route": "POST /api/org",
+  "sent": {
+   "name": "alice team",
+   "slug": "alice-team"
+  },
   "status": 201,
   "body": {
    "organization": {
@@ -21,6 +25,10 @@
  {
   "request": "POST /api/org",
   "route": "POST /api/org",
+  "sent": {
+   "name": "other",
+   "slug": "alice-team"
+  },
   "status": 409,
   "body": {
    "error": "This slug is already taken. Please choose another."
@@ -29,6 +37,9 @@
  {
   "request": "PUT /api/org/<id1>",
   "route": "PUT /api/org/:orgId",
+  "sent": {
+   "name": "alice team 2"
+  },
   "status": 200,
   "body": {
    "organization": {
@@ -121,6 +132,10 @@
  {
   "request": "POST /api/org/<id1>/invitations",
   "route": "POST /api/org/:orgId/invitations",
+  "sent": {
+   "email": "carol-organization@example.com",
+   "role": "admin"
+  },
   "status": 201,
   "body": {
    "message": "Invitation sent successfully."
@@ -189,6 +204,9 @@
  {
   "request": "POST /api/org/invitations/accept",
   "route": "POST /api/org/invitations/accept",
+  "sent": {
+   "token": "<token1>"
+  },
   "status": 403,
   "body": {
    "error": "This invitation was sent to a different email address."
@@ -197,6 +215,9 @@
  {
   "request": "POST /api/org/invitations/accept",
   "route": "POST /api/org/invitations/accept",
+  "sent": {
+   "token": "<token1>"
+  },
   "status": 200,
   "body": {
    "message": "Invitation accepted successfully.",
@@ -216,6 +237,10 @@
  {
   "request": "POST /api/org/<id1>/invitations",
   "route": "POST /api/org/:orgId/invitations",
+  "sent": {
+   "email": "dave-organization@example.com",
+   "role": "viewer"
+  },
   "status": 201,
   "body": {
    "message": "Invitation sent successfully."
@@ -230,6 +255,9 @@
  {
   "request": "POST /api/org/invitations/accept",
   "route": "POST /api/org/invitations/accept",
+  "sent": {
+   "token": "<token2>"
+  },
   "status": 200,
   "body": {
    "message": "Invitation accepted successfully.",
@@ -249,6 +277,10 @@
  {
   "request": "POST /api/org/<id1>/invitations",
   "route": "POST /api/org/:orgId/invitations",
+  "sent": {
+   "email": "erin-organization@example.com",
+   "role": "member"
+  },
   "status": 201,
   "body": {
    "message": "Invitation sent successfully."
@@ -329,6 +361,9 @@
  {
   "request": "POST /api/vps/register",
   "route": "POST /api/vps/register",
+  "sent": {
+   "name": "alice shared server"
+  },
   "status": 201,
   "body": {
    "message": "VPS Registered",
@@ -370,6 +405,9 @@
  {
   "request": "PUT /api/vps/<id6>",
   "route": "",
+  "sent": {
+   "name": "x"
+  },
   "status": 403,
   "body": {
    "error": "Permission denied.",
@@ -432,6 +470,9 @@
  {
   "request": "PUT /api/org/<id1>/members/<id9>",
   "route": "PUT /api/org/:orgId/members/:memberId",
+  "sent": {
+   "role": "member"
+  },
   "status": 200,
   "body": {
    "member": {
@@ -458,6 +499,9 @@
  {
   "request": "PUT /api/org/<id1>/members/<id8>",
   "route": "PUT /api/org/:orgId/members/:memberId",
+  "sent": {
+   "role": "viewer"
+  },
   "status": 403,
   "body": {
    "error": "Insufficient permissions to manage members."
@@ -481,6 +525,9 @@
  {
   "request": "DELETE /api/org/<id1>",
   "route": "DELETE /api/org/:orgId",
+  "sent": {
+   "confirmSlug": "wrong"
+  },
   "status": 400,
   "body": {
    "error": "Confirmation slug does not match."
@@ -511,6 +558,10 @@
  {
   "request": "DELETE /api/org/<id1>",
   "route": "DELETE /api/org/:orgId",
+  "sent": {
+   "confirmSlug": "alice-team",
+   "slug": "alice-team"
+  },
   "status": 200,
   "body": {
    "message": "Organization deleted successfully."

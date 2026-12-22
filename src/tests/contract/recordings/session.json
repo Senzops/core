@@ -2,6 +2,7 @@
  {
   "request": "POST /api/user/sync",
   "route": "",
+  "sent": {},
   "status": 403,
   "body": {
    "error": "Verification required. Please confirm the code sent to your email.",
@@ -37,6 +38,7 @@
  {
   "request": "POST /api/auth/otp/send",
   "route": "POST /api/auth/otp/send",
+  "sent": {},
   "status": 200,
   "body": {
    "message": "Verification code sent.",
@@ -51,6 +53,7 @@
  {
   "request": "POST /api/auth/otp/send",
   "route": "POST /api/auth/otp/send",
+  "sent": {},
   "status": 200,
   "body": {
    "message": "A verification code is already on its way.",
@@ -88,6 +91,9 @@
  {
   "request": "POST /api/auth/otp/verify",
   "route": "POST /api/auth/otp/verify",
+  "sent": {
+   "code": "<varies>"
+  },
   "status": 400,
   "body": {
    "error": "Invalid verification code format.",
@@ -97,6 +103,9 @@
  {
   "request": "POST /api/auth/otp/verify",
   "route": "POST /api/auth/otp/verify",
+  "sent": {
+   "code": "<varies>"
+  },
   "status": 401,
   "body": {
    "error": "Incorrect verification code.",
@@ -107,6 +116,9 @@
  {
   "request": "POST /api/auth/otp/verify",
   "route": "POST /api/auth/otp/verify",
+  "sent": {
+   "code": "<varies>"
+  },
   "status": 200,
   "body": {
    "verified": true,
@@ -127,6 +139,7 @@
  {
   "request": "POST /api/user/sync",
   "route": "POST /api/user/sync",
+  "sent": {},
   "status": 200,
   "body": {
    "synced": true
@@ -141,6 +154,7 @@
  {
   "request": "POST /api/auth/revoke-sessions",
   "route": "POST /api/auth/revoke-sessions",
+  "sent": {},
   "status": 200,
   "body": {
    "revoked": true
@@ -171,6 +185,9 @@
  {
   "request": "POST /api/vps/register",
   "route": "",
+  "sent": {
+   "name": "x"
+  },
   "status": 403,
   "body": {
    "error": "Demo mode is Read-Only."
@@ -179,6 +196,9 @@
  {
   "request": "POST /api/vps/register",
   "route": "POST /api/vps/register",
+  "sent": {
+   "name": "alice server"
+  },
   "status": 201,
   "body": {
    "message": "VPS Registered",
@@ -190,6 +210,80 @@
  {
   "request": "POST /api/ingest/stats",
   "route": "POST /api/ingest/stats",
+  "sent": {
+   "metrics": {
+    "os": {
+     "platform": "linux",
+     "distro": "Ubuntu",
+     "release": "24.04",
+     "hostname": "alice-host",
+     "arch": "x64"
+    },
+    "cpu": {
+     "usagePercent": 20,
+     "cores": 4
+    },
+    "memory": {
+     "total": 8000000000,
+     "used": 4000000000,
+     "usagePercent": 50
+    },
+    "disk": [
+     {
+      "total": 100000000000,
+      "used": 40000000000,
+      "usagePercent": 40,
+      "name": "/dev/sda1"
+     }
+    ],
+    "hardware": {
+     "temperature": 55,
+     "powerDraw": 30
+    },
+    "gpus": [
+     {
+      "id": "0",
+      "model": "T4",
+      "utilization": 10,
+      "temperature": 40,
+      "powerDraw": 20,
+      "vramUsed": 1,
+      "vramTotal": 16
+     }
+    ],
+    "network": {
+     "bytesRecvSec": 1000,
+     "bytesSentSec": 500,
+     "latencyMs": null
+    },
+    "processes": {
+     "total": 100,
+     "running": 2,
+     "blocked": 0,
+     "sleeping": 98
+    },
+    "docker": [
+     {
+      "name": "alice-container",
+      "state": "running",
+      "cpuPercent": 3,
+      "memoryUsage": 100000000
+     }
+    ],
+    "nginx": {
+     "activeConnections": 5,
+     "accepts": 10,
+     "handled": 10,
+     "requests": 20,
+     "reading": 0,
+     "writing": 1,
+     "waiting": 4,
+     "reqPerSec": 2
+    },
+    "uptimeSeconds": 86400,
+    "timestamp": "2026-03-10T11:40:00.000Z"
+   }
+  },
   "status": 200,
   "body": {
    "status": "ok"
@@ -198,6 +292,80 @@
  {
   "request": "POST /api/ingest/stats",
   "route": "POST /api/ingest/stats",
+  "sent": {
+   "metrics": {
+    "os": {
+     "platform": "linux",
+     "distro": "Ubuntu",
+     "release": "24.04",
+     "hostname": "alice-host",
+     "arch": "x64"
+    },
+    "cpu": {
+     "usagePercent": 40,
+     "cores": 4
+    },
+    "memory": {
+     "total": 8000000000,
+     "used": 4000000000,
+     "usagePercent": 50
+    },
+    "disk": [
+     {
+      "total": 100000000000,
+      "used": 40000000000,
+      "usagePercent": 40,
+      "name": "/dev/sda1"
+     }
+    ],
+    "hardware": {
+     "temperature": 55,
+     "powerDraw": 30
+    },
+    "gpus": [
+     {
+      "id": "0",
+      "model": "T4",
+      "utilization": 10,
+      "temperature": 40,
+      "powerDraw": 20,
+      "vramUsed": 1,
+      "vramTotal": 16
+     }
+    ],
+    "network": {
+     "bytesRecvSec": 1000,
+     "bytesSentSec": 500,
+     "latencyMs": null
+    },
+    "processes": {
+     "total": 100,
+     "running": 2,
+     "blocked": 0,
+     "sleeping": 98
+    },
+    "docker": [
+     {
+      "name": "alice-container",
+      "state": "running",
+      "cpuPercent": 3,
+      "memoryUsage": 100000000
+     }
+    ],
+    "nginx": {
+     "activeConnections": 5,
+     "accepts": 10,
+     "handled": 10,
+     "requests": 20,
+     "reading": 0,
+     "writing": 1,
+     "waiting": 4,
+     "reqPerSec": 2
+    },
+    "uptimeSeconds": 86400,
+    "timestamp": "2026-03-10T12:00:00.000Z"
+   }
+  },
   "status": 200,
   "body": {
    "status": "ok"
@@ -206,6 +374,9 @@
  {
   "request": "DELETE /api/user/account",
   "route": "DELETE /api/user/account",
+  "sent": {
+   "confirmEmail": "wrong@example.com"
+  },
   "status": 400,
   "body": {
    "error": "Confirmation email does not match."
@@ -215,6 +386,9 @@
  {
   "request": "DELETE /api/user/account",
   "route": "DELETE /api/user/account",
+  "sent": {
+   "confirmEmail": "alice-session@example.com"
+  },
   "status": 200,
   "body": {
    "message": "Account and configuration plane successfully deleted."

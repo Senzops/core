@@ -2,6 +2,10 @@
  {
   "request": "POST /api/apm/register",
   "route": "POST /api/apm/register",
+  "sent": {
+   "name": "alice api",
+   "framework": "express"
+  },
   "status": 201,
   "body": {
    "message": "Service Created",
@@ -13,6 +17,199 @@
  {
   "request": "POST /api/ingest/apm",
   "route": "POST /api/ingest/apm",
+  "sent": {
+   "traces": [
+    {
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 200,
+     "duration": 120,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:50:00.000Z",
+     "spans": [
+      {
+       "spanId": "1111111111111111",
+       "name": "SELECT orders",
+       "type": "db",
+       "startTime": 5,
+       "duration": 60,
+       "status": 200,
+       "meta": {
+        "system": "postgresql",
+        "statement": "SELECT 1"
+       }
+      },
+      {
+       "spanId": "2222222222222222",
+       "parentSpanId": "1111111111111111",
+       "name": "GET stripe",
+       "type": "http",
+       "startTime": 70,
+       "duration": 30,
+       "status": 200,
+       "meta": {}
+      }
+     ]
+    },
+    {
+     "traceId": "dddddddddddddddddddddddddddddddd",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 500,
+     "duration": 300,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "error": {
+      "name": "TypeError",
+      "message": "alice failed",
+      "stack": "TypeError: alice failed\n    at pay (/app/pay.js:3:7)"
+     }
+    },
+    {
+     "traceId": "00000000000000000000000000000000",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 200,
+     "duration": 60,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:52:00.000Z"
+    },
+    {
+     "traceId": "11111111111111111111111111111111",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 200,
+     "duration": 80,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T11:52:00.000Z"
+    },
+    {
+     "traceId": "22222222222222222222222222222222",
+     "method": "GET",
+     "route": "/health",
+     "path": "/health",
+     "status": 200,
+     "duration": 2,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T12:10:00.000Z"
+    },
+    {
+     "traceId": "33333333333333333333333333333333",
+     "method": "GET",
+     "route": "/health",
+     "path": "/health",
+     "status": 200,
+     "duration": 3,
+     "ip": "8.8.8.8",
+     "userAgent": "curl/8.0",
+     "timestamp": "2026-03-10T12:10:00.000Z"
+    }
+   ],
+   "errors": [
+    {
+     "errorClass": "TypeError",
+     "message": "alice failed",
+     "stackTrace": "TypeError: alice failed\n    at pay (/app/pay.js:3:7)",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "context": {
+      "user": 7
+     },
+     "timestamp": "2026-03-10T11:55:00.000Z"
+    }
+   ],
+   "logs": [
+    {
+     "level": "error",
+     "message": "alice could not pay",
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     },
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ],
+   "runtimeMetrics": [
+    {
+     "timestamp": "2026-03-10T11:45:00.000Z",
+     "metrics": {
+      "eventLoop": {
+       "lagMs": 3,
+       "lagP50Ms": 2,
+       "lagP99Ms": 9,
+       "utilizationPercent": 20
+      },
+      "gc": {
+       "totalDurationMs": 5,
+       "totalCount": 3,
+       "majorCount": 1,
+       "minorCount": 2,
+       "incrementalCount": 0,
+       "weakCallbackCount": 0
+      },
+      "memory": {
+       "heapUsedBytes": 50000000,
+       "heapTotalBytes": 100000000,
+       "externalBytes": 1000000,
+       "arrayBuffersBytes": 100000,
+       "rssBytes": 200000000,
+       "heapUsedPercent": 50
+      },
+      "process": {
+       "activeHandles": 5,
+       "activeRequests": 1,
+       "cpuUserUs": 1000,
+       "cpuSystemUs": 500,
+       "uptimeSeconds": 3600
+      }
+     }
+    },
+    {
+     "timestamp": "2026-03-10T12:00:00.000Z",
+     "metrics": {
+      "eventLoop": {
+       "lagMs": 3,
+       "lagP50Ms": 2,
+       "lagP99Ms": 9,
+       "utilizationPercent": 20
+      },
+      "gc": {
+       "totalDurationMs": 5,
+       "totalCount": 3,
+       "majorCount": 1,
+       "minorCount": 2,
+       "incrementalCount": 0,
+       "weakCallbackCount": 0
+      },
+      "memory": {
+       "heapUsedBytes": 50000000,
+       "heapTotalBytes": 100000000,
+       "externalBytes": 1000000,
+       "arrayBuffersBytes": 100000,
+       "rssBytes": 200000000,
+       "heapUsedPercent": 50
+      },
+      "process": {
+       "activeHandles": 5,
+       "activeRequests": 1,
+       "cpuUserUs": 1000,
+       "cpuSystemUs": 500,
+       "uptimeSeconds": 3600
+      }
+     }
+    }
+   ]
+  },
   "status": 202,
   "body": {
    "status": "accepted",
@@ -25,6 +222,13 @@
  {
   "request": "POST /api/alerts/destinations",
   "route": "POST /api/alerts/destinations",
+  "sent": {
+   "name": "alice hook",
+   "type": "webhook",
+   "config": {
+    "webhookUrl": "https://hooks.example.com/1"
+   }
+  },
   "status": 201,
   "body": {
    "destination": {
@@ -45,6 +249,13 @@
  {
   "request": "POST /api/alerts/destinations",
   "route": "POST /api/alerts/destinations",
+  "sent": {
+   "name": "alice",
+   "type": "webhook",
+   "config": {
+    "webhookUrl": "http://169.254.169.254/"
+   }
+  },
   "status": 400,
   "body": {
    "error": "The webhook URL must not point to a private address"
@@ -53,6 +264,9 @@
  {
   "request": "PUT /api/alerts/destinations/<id2>",
   "route": "PUT /api/alerts/destinations/:id",
+  "sent": {
+   "name": "alice hook 2"
+  },
   "status": 200,
   "body": {
    "destination": {
@@ -107,6 +321,13 @@
  {
   "request": "POST /api/alerts/policies",
   "route": "POST /api/alerts/policies",
+  "sent": {
+   "name": "alice policy",
+   "description": "Orders",
+   "destinations": [
+    "<id2>"
+   ]
+  },
   "status": 201,
   "body": {
    "policy": {
@@ -127,6 +348,12 @@
  {
   "request": "POST /api/alerts/policies",
   "route": "POST /api/alerts/policies",
+  "sent": {
+   "name": "stolen",
+   "destinations": [
+    "<id2>"
+   ]
+  },
   "status": 400,
   "body": {
    "error": "Unknown alert destination"
@@ -135,6 +362,9 @@
  {
   "request": "PUT /api/alerts/policies/<id3>",
   "route": "PUT /api/alerts/policies/:id",
+  "sent": {
+   "name": "alice policy 2"
+  },
   "status": 200,
   "body": {
    "policy": {
@@ -161,6 +391,26 @@
  {
   "request": "POST /api/alerts/conditions",
   "route": "POST /api/alerts/conditions",
+  "sent": {
+   "policyId": "<id3>",
+   "name": "alice errors",
+   "target": "apm",
+   "query": {
+    "status": {
+     "$gte": 500
+    }
+   },
+   "threshold": {
+    "operator": "gt",
+    "value": 0,
+    "windowMins": 60
+   },
+   "severity": "high",
+   "frequency": "once",
+   "labels": [
+    "shop"
+   ]
+  },
   "status": 201,
   "body": {
    "condition": {
@@ -197,6 +447,26 @@
  {
   "request": "POST /api/alerts/conditions",
   "route": "POST /api/alerts/conditions",
+  "sent": {
+   "policyId": "<id3>",
+   "name": "alice errors",
+   "target": "apm",
+   "query": {
+    "status": {
+     "$gte": 500
+    }
+   },
+   "threshold": {
+    "operator": "gt",
+    "value": 0,
+    "windowMins": 60
+   },
+   "severity": "high",
+   "frequency": "once",
+   "labels": [
+    "shop"
+   ]
+  },
   "status": 403,
   "body": {
    "error": "Invalid Policy ID"
@@ -205,6 +475,24 @@
  {
   "request": "POST /api/alerts/conditions",
   "route": "POST /api/alerts/conditions",
+  "sent": {
+   "policyId": "<id3>",
+   "name": "alice errors",
+   "target": "apm",
+   "query": {
+    "$where": "sleep(1)"
+   },
+   "threshold": {
+    "operator": "gt",
+    "value": 0,
+    "windowMins": 60
+   },
+   "severity": "high",
+   "frequency": "once",
+   "labels": [
+    "shop"
+   ]
+  },
   "status": 400,
   "body": {
    "error": "Unsafe operators detected in query: $where"
@@ -213,6 +501,19 @@
  {
   "request": "POST /api/alerts/conditions/test",
   "route": "POST /api/alerts/conditions/test",
+  "sent": {
+   "target": "apm",
+   "query": {
+    "status": {
+     "$gte": 500
+    }
+   },
+   "threshold": {
+    "operator": "gt",
+    "value": 0,
+    "windowMins": 60
+   }
+  },
   "status": 200,
   "body": {
    "count": 1,
@@ -226,6 +527,9 @@
  {
   "request": "PUT /api/alerts/conditions/<id4>",
   "route": "PUT /api/alerts/conditions/:id",
+  "sent": {
+   "name": "alice errors 2"
+  },
   "status": 200,
   "body": {
    "condition": {
@@ -268,6 +572,9 @@
  {
   "request": "POST /api/alerts/conditions/<id4>/mute",
   "route": "POST /api/alerts/conditions/:id/mute",
+  "sent": {
+   "durationMins": 30
+  },
   "status": 200,
   "body": {
    "condition": {
@@ -759,6 +1066,9 @@
  {
   "request": "PATCH /api/alerts/incidents/<id5>/severity",
   "route": "PATCH /api/alerts/incidents/:id/severity",
+  "sent": {
+   "severity": "critical"
+  },
   "status": 200,
   "body": {
    "incident": {
@@ -827,6 +1137,9 @@
  {
   "request": "PATCH /api/alerts/incidents/<id5>/assign",
   "route": "PATCH /api/alerts/incidents/:id/assign",
+  "sent": {
+   "assigneeId": "alice-alerts"
+  },
   "status": 200,
   "body": {
    "incident": {
@@ -903,6 +1216,9 @@
  {
   "request": "POST /api/alerts/incidents/<id5>/notes",
   "route": "POST /api/alerts/incidents/:id/notes",
+  "sent": {
+   "content": "alice is looking"
+  },
   "status": 200,
   "body": {
    "incident": {
@@ -986,6 +1302,9 @@
  {
   "request": "PATCH /api/alerts/incidents/<id5>/status",
   "route": "PATCH /api/alerts/incidents/:id/status",
+  "sent": {
+   "status": "acknowledged"
+  },
   "status": 200,
   "body": {
    "incident": {
@@ -1077,6 +1396,9 @@
  {
   "request": "PATCH /api/alerts/incidents/<id5>/status",
   "route": "PATCH /api/alerts/incidents/:id/status",
+  "sent": {
+   "status": "wrong"
+  },
   "status": 400,
   "body": {
    "error": "Status must be acknowledged or resolved"
@@ -1111,6 +1433,13 @@
  {
   "request": "POST /api/alerts/incidents/bulk",
   "route": "POST /api/alerts/incidents/bulk",
+  "sent": {
+   "incidentIds": [
+    "<id5>",
+    "<id7>"
+   ],
+   "action": "resolve"
+  },
   "status": 200,
   "body": {
    "success": true,
@@ -1277,6 +1606,17 @@
  {
   "request": "POST /api/alerts/silences",
   "route": "POST /api/alerts/silences",
+  "sent": {
+   "name": "alice deploy",
+   "reason": "Release",
+   "startsAt": "2026-03-10T12:20:00.000Z",
+   "endsAt": "2026-03-10T13:30:00.000Z",
+   "scope": {
+    "policyIds": [
+     "<id3>"
+    ]
+   }
+  },
   "status": 201,
   "body": {
    "silence": {

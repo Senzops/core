@@ -2,6 +2,26 @@
  {
   "request": "POST /api/ai/conversations",
   "route": "POST /api/ai/conversations",
+  "sent": {
+   "title": "alice question",
+   "provider": "gemini",
+   "model": "test",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What broke?"
+    },
+    {
+     "role": "assistant",
+     "content": "The disk is full",
+     "provider": "gemini",
+     "model": "test",
+     "trace": {
+      "steps": 1
+     }
+    }
+   ]
+  },
   "status": 201,
   "body": {
    "message": "Conversation created",
@@ -95,6 +115,9 @@
  {
   "request": "PATCH /api/ai/conversations/<id1>",
   "route": "PATCH /api/ai/conversations/:id",
+  "sent": {
+   "title": "alice question 2"
+  },
   "status": 200,
   "body": {
    "message": "Conversation updated",
@@ -119,6 +142,14 @@
  {
   "request": "POST /api/ai/conversations/<id1>/messages",
   "route": "POST /api/ai/conversations/:id/messages",
+  "sent": {
+   "messages": [
+    {
+     "role": "user",
+     "content": "Thanks"
+    }
+   ]
+  },
   "status": 200,
   "body": {
    "message": "Messages appended",
@@ -142,6 +173,14 @@
  {
   "request": "POST /api/ai/conversations/<id1>/messages",
   "route": "POST /ai/conversations/:id/messages",
+  "sent": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "x"
+    }
+   ]
+  },
   "status": 500,
   "body": {
    "error": "Internal Server Error",

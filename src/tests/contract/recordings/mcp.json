@@ -2,6 +2,9 @@
  {
   "request": "POST /api/mcp/keys",
   "route": "POST /api/mcp/keys",
+  "sent": {
+   "name": "alice agent"
+  },
   "status": 201,
   "body": {
    "_id": "<id12>",
@@ -15,6 +18,19 @@
  {
   "request": "POST /api/mcp (initialize)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {},
+    "clientInfo": {
+     "name": "contract",
+     "version": "1"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -49,6 +65,12 @@
  {
   "request": "POST /api/mcp (tools/list)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/list",
+   "params": {}
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -970,8 +992,8 @@
     },
     {
      "_id": "<id15>",
-     "ownerId": "alice-mcp",
      "fingerprint": "<hash3>",
+     "ownerId": "alice-mcp",
      "__v": 0,
      "errorClass": "ReferenceError",
      "expiresAt": "2026-04-09T11:46:00.000Z",
@@ -1628,6 +1650,10 @@
  {
   "request": "POST /api/alerts/policies",
   "route": "POST /api/alerts/policies",
+  "sent": {
+   "name": "alice policy",
+   "destinations": []
+  },
   "status": 201,
   "body": {
    "policy": {
@@ -1645,6 +1671,19 @@
  {
   "request": "POST /api/alerts/conditions",
   "route": "POST /api/alerts/conditions",
+  "sent": {
+   "policyId": "<id17>",
+   "name": "alice errors",
+   "target": "apm",
+   "query": {
+    "status": 500
+   },
+   "threshold": {
+    "operator": "gt",
+    "value": 0,
+    "windowMins": 60
+   }
+  },
   "status": 201,
   "body": {
    "condition": {
@@ -1677,6 +1716,9 @@
  {
   "request": "POST /api/views",
   "route": "POST /api/views",
+  "sent": {
+   "name": "alice view"
+  },
   "status": 201,
   "body": {
    "view": {
@@ -1694,6 +1736,16 @@
  {
   "request": "POST /api/views/widgets",
   "route": "POST /api/views/widgets",
+  "sent": {
+   "viewId": "<id19>",
+   "name": "alice errors",
+   "target": "apm",
+   "query": {
+    "status": 500
+   },
+   "visualization": "table",
+   "config": {}
+  },
   "status": 201,
   "body": {
    "widget": {
@@ -1736,6 +1788,15 @@
  {
   "request": "POST /api/mcp (apm_list_services)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "apm_list_services",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -1765,6 +1826,18 @@
  {
   "request": "POST /api/mcp (apm_get_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "apm_get_stats",
+    "arguments": {
+     "id": "<id1>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -3580,6 +3653,17 @@
  {
   "request": "POST /api/mcp (apm_get_invocations)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "apm_get_invocations",
+    "arguments": {
+     "id": "<id1>"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -3689,6 +3773,18 @@
  {
   "request": "POST /api/mcp (apm_get_trace_detail)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "apm_get_trace_detail",
+    "arguments": {
+     "id": "<id1>",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -3800,6 +3896,18 @@
  {
   "request": "POST /api/mcp (apm_get_runtime_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "apm_get_runtime_stats",
+    "arguments": {
+     "id": "<id1>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -6291,6 +6399,15 @@
  {
   "request": "POST /api/mcp (rum_list_services)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "rum_list_services",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -6323,6 +6440,18 @@
  {
   "request": "POST /api/mcp (rum_get_dashboard)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "rum_get_dashboard",
+    "arguments": {
+     "id": "<id2>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -8180,6 +8309,18 @@
  {
   "request": "POST /api/mcp (rum_get_trace_detail)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "rum_get_trace_detail",
+    "arguments": {
+     "id": "<id2>",
+     "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -8315,6 +8456,15 @@
  {
   "request": "POST /api/mcp (task_list_services)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "task_list_services",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -8344,6 +8494,18 @@
  {
   "request": "POST /api/mcp (task_get_dashboard)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "task_get_dashboard",
+    "arguments": {
+     "id": "<id3>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -9437,6 +9599,19 @@
  {
   "request": "POST /api/mcp (task_get_entity_detail)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "task_get_entity_detail",
+    "arguments": {
+     "id": "<id3>",
+     "range": "1h",
+     "taskName": "send-invoices"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -10458,6 +10633,18 @@
  {
   "request": "POST /api/mcp (task_get_run_detail)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "task_get_run_detail",
+    "arguments": {
+     "id": "<id3>",
+     "runId": "run-1"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -10547,6 +10734,17 @@
  {
   "request": "POST /api/mcp (logs_query)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "logs_query",
+    "arguments": {
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -10972,6 +11170,17 @@
  {
   "request": "POST /api/mcp (logs_get_by_id)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "logs_get_by_id",
+    "arguments": {
+     "id": "<id16>"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -11041,6 +11250,18 @@
  {
   "request": "POST /api/mcp (logs_get_by_trace)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "logs_get_by_trace",
+    "arguments": {
+     "id": "<id1>",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -11108,6 +11329,15 @@
  {
   "request": "POST /api/mcp (error_get_global)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "error_get_global",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -11157,8 +11387,8 @@
         },
         {
          "_id": "<id15>",
-         "ownerId": "alice-mcp",
          "fingerprint": "<hash3>",
+         "ownerId": "alice-mcp",
          "__v": 0,
          "errorClass": "ReferenceError",
          "expiresAt": "2026-04-09T11:46:00.000Z",
@@ -11341,8 +11571,8 @@
       },
       {
        "_id": "<id15>",
-       "ownerId": "alice-mcp",
        "fingerprint": "<hash3>",
+       "ownerId": "alice-mcp",
        "__v": 0,
        "errorClass": "ReferenceError",
        "expiresAt": "2026-04-09T11:46:00.000Z",
@@ -11489,6 +11719,18 @@
  {
   "request": "POST /api/mcp (error_get_group_detail)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "error_get_group_detail",
+    "arguments": {
+     "range": "1h",
+     "groupId": "<id13>"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -12080,6 +12322,18 @@
  {
   "request": "POST /api/mcp (error_get_trace_errors)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "error_get_trace_errors",
+    "arguments": {
+     "id": "<id1>",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -12133,6 +12387,15 @@
  {
   "request": "POST /api/mcp (web_list_websites)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "web_list_websites",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -12161,6 +12424,18 @@
  {
   "request": "POST /api/mcp (web_get_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "web_get_stats",
+    "arguments": {
+     "id": "<id5>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -13368,6 +13643,15 @@
  {
   "request": "POST /api/mcp (uptime_list_monitors)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "uptime_list_monitors",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -13435,6 +13719,18 @@
  {
   "request": "POST /api/mcp (uptime_get_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "uptime_get_stats",
+    "arguments": {
+     "id": "<id7>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -13670,6 +13966,15 @@
  {
   "request": "POST /api/mcp (vps_list)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "vps_list",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -13709,6 +14014,18 @@
  {
   "request": "POST /api/mcp (vps_get_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "vps_get_stats",
+    "arguments": {
+     "id": "<id6>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -19634,6 +19951,15 @@
  {
   "request": "POST /api/mcp (firebase_list)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "firebase_list",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -19665,6 +19991,18 @@
  {
   "request": "POST /api/mcp (firebase_get_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "firebase_get_stats",
+    "arguments": {
+     "id": "<id10>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -19956,6 +20294,15 @@
  {
   "request": "POST /api/mcp (database_list)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "database_list",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -20036,6 +20383,18 @@
  {
   "request": "POST /api/mcp (database_get_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "database_get_stats",
+    "arguments": {
+     "id": "<id8>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21129,6 +21488,18 @@
  {
   "request": "POST /api/mcp (database_query_insights)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "database_query_insights",
+    "arguments": {
+     "id": "<id8>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21252,6 +21623,18 @@
  {
   "request": "POST /api/mcp (database_index_advisor)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "database_index_advisor",
+    "arguments": {
+     "id": "<id8>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21381,6 +21764,17 @@
  {
   "request": "POST /api/mcp (database_current_operations)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "database_current_operations",
+    "arguments": {
+     "id": "<id8>"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21408,6 +21802,15 @@
  {
   "request": "POST /api/mcp (queue_list)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "queue_list",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21445,6 +21848,18 @@
  {
   "request": "POST /api/mcp (queue_get_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "queue_get_stats",
+    "arguments": {
+     "id": "<id9>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21580,6 +21995,19 @@
  {
   "request": "POST /api/mcp (queue_get_entity_detail)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "queue_get_entity_detail",
+    "arguments": {
+     "id": "<id9>",
+     "range": "1h",
+     "queueName": "alice-emails"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21709,6 +22137,19 @@
  {
   "request": "POST /api/mcp (queue_get_executions)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "queue_get_executions",
+    "arguments": {
+     "id": "<id9>",
+     "range": "1h",
+     "queue": "alice-emails"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21806,6 +22247,15 @@
  {
   "request": "POST /api/mcp (alerts_list_destinations)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "alerts_list_destinations",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21829,6 +22279,15 @@
  {
   "request": "POST /api/mcp (alerts_list_policies)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "alerts_list_policies",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -21878,6 +22337,17 @@
  {
   "request": "POST /api/mcp (alerts_get_policy_details)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "alerts_get_policy_details",
+    "arguments": {
+     "id": "<id17>"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -22077,6 +22547,15 @@
  {
   "request": "POST /api/mcp (alerts_list_incidents)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "alerts_list_incidents",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -22224,6 +22703,17 @@
  {
   "request": "POST /api/mcp (alerts_get_incident_detail)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "alerts_get_incident_detail",
+    "arguments": {
+     "id": "<id53>"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -22377,6 +22867,15 @@
  {
   "request": "POST /api/mcp (alerts_list_silences)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "alerts_list_silences",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -22400,6 +22899,15 @@
  {
   "request": "POST /api/mcp (views_list_dashboards)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "views_list_dashboards",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -22463,6 +22971,17 @@
  {
   "request": "POST /api/mcp (views_get_dashboard)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "views_get_dashboard",
+    "arguments": {
+     "id": "<id19>"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -22558,6 +23077,18 @@
  {
   "request": "POST /api/mcp (views_get_widget_data)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "views_get_widget_data",
+    "arguments": {
+     "id": "<id20>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -22649,6 +23180,15 @@
  {
   "request": "POST /api/mcp (ai_list_sources)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "ai_list_sources",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -22685,6 +23225,18 @@
  {
   "request": "POST /api/mcp (ai_get_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "ai_get_stats",
+    "arguments": {
+     "id": "<id4>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -23948,6 +24500,18 @@
  {
   "request": "POST /api/mcp (ai_get_consumers)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "ai_get_consumers",
+    "arguments": {
+     "id": "<id4>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -24009,6 +24573,18 @@
  {
   "request": "POST /api/mcp (ai_get_traces)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "ai_get_traces",
+    "arguments": {
+     "id": "<id4>",
+     "range": "1h"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -24020,8 +24596,8 @@
        "traces": [
         {
          "_id": "<id55>",
-         "sourceId": "<id4>",
          "traceId": "cccccccccccccccccccccccccccccccc",
+         "sourceId": "<id4>",
          "__v": 0,
          "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
          "createdAt": "2026-03-10T12:30:00.000Z",
@@ -24054,8 +24630,8 @@
      "traces": [
       {
        "_id": "<id55>",
-       "sourceId": "<id4>",
        "traceId": "cccccccccccccccccccccccccccccccc",
+       "sourceId": "<id4>",
        "__v": 0,
        "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
        "createdAt": "2026-03-10T12:30:00.000Z",
@@ -24090,6 +24666,18 @@
  {
   "request": "POST /api/mcp (ai_get_trace_detail)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "ai_get_trace_detail",
+    "arguments": {
+     "id": "<id4>",
+     "traceId": "cccccccccccccccccccccccccccccccc"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -24100,8 +24688,8 @@
       "text": {
        "trace": {
         "_id": "<id55>",
-        "sourceId": "<id4>",
         "traceId": "cccccccccccccccccccccccccccccccc",
+        "sourceId": "<id4>",
         "__v": 0,
         "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "createdAt": "2026-03-10T12:30:00.000Z",
@@ -24263,8 +24851,8 @@
     "structuredContent": {
      "trace": {
       "_id": "<id55>",
-      "sourceId": "<id4>",
       "traceId": "cccccccccccccccccccccccccccccccc",
+      "sourceId": "<id4>",
       "__v": 0,
       "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "createdAt": "2026-03-10T12:30:00.000Z",
@@ -24429,6 +25017,15 @@
  {
   "request": "POST /api/mcp (schema_get_dynamic)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "schema_get_dynamic",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -30086,6 +30683,15 @@
  {
   "request": "POST /api/mcp (billing_get_storage_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "billing_get_storage_stats",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -30157,6 +30763,15 @@
  {
   "request": "POST /api/mcp (billing_get_subscription)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "billing_get_subscription",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -30228,6 +30843,15 @@
  {
   "request": "POST /api/mcp (billing_get_transactions)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "billing_get_transactions",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -30271,6 +30895,17 @@
  {
   "request": "POST /api/mcp (billing_get_transaction_receipt)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "billing_get_transaction_receipt",
+    "arguments": {
+     "transactionId": "payment-mcp"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -30294,6 +30929,15 @@
  {
   "request": "POST /api/mcp (billing_get_active_plans)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "billing_get_active_plans",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -30415,6 +31059,15 @@
  {
   "request": "POST /api/mcp (platform_get_capabilities)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "platform_get_capabilities",
+    "arguments": {}
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -30486,6 +31139,17 @@
  {
   "request": "POST /api/mcp (apm_get_stats)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "apm_get_stats",
+    "arguments": {
+     "id": "<id61>"
+    }
+   }
+  },
   "status": 200,
   "type": "text/event-stream",
   "body": {
@@ -30505,6 +31169,12 @@
  {
   "request": "POST /api/mcp (tools/list)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/list",
+   "params": {}
+  },
   "status": 403,
   "body": {
    "error": "Invalid or revoked MCP API Key"
@@ -30698,6 +31368,12 @@
  {
   "request": "POST /api/mcp (tools/list)",
   "route": "POST /api/mcp/",
+  "sent": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/list",
+   "params": {}
+  },
   "status": 403,
   "body": {
    "error": "Invalid or revoked MCP API Key"

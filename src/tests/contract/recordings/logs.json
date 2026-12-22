@@ -2,6 +2,9 @@
  {
   "request": "POST /api/logs/keys",
   "route": "POST /api/logs/keys",
+  "sent": {
+   "name": "alice log key"
+  },
   "status": 201,
   "body": {
    "key": "sz_log_<key1>",
@@ -22,6 +25,44 @@
  {
   "request": "POST /api/ingest/logs",
   "route": "POST /api/ingest/logs",
+  "sent": [
+   {
+    "level": "info",
+    "message": "alice started",
+    "attributes": {
+     "region": "eu",
+     "attempt": 2
+    },
+    "timestamp": "2026-03-10T11:40:00.000Z"
+   },
+   {
+    "level": "error",
+    "message": "alice crashed",
+    "attributes": {
+     "region": "eu",
+     "attempt": 2
+    },
+    "timestamp": "2026-03-10T11:45:00.000Z"
+   },
+   {
+    "level": "error",
+    "message": "alice gave up",
+    "attributes": {
+     "region": "eu",
+     "attempt": 2
+    },
+    "timestamp": "2026-03-10T11:44:00.000Z"
+   },
+   {
+    "level": "info",
+    "message": "alice restarted",
+    "attributes": {
+     "region": "eu",
+     "attempt": 2
+    },
+    "timestamp": "2026-03-10T11:46:00.000Z"
+   }
+  ],
   "status": 202,
   "body": {
    "status": "accepted",
@@ -32,6 +73,15 @@
  {
   "request": "POST /api/ingest/logs",
   "route": "POST /api/ingest/logs",
+  "sent": {
+   "level": "debug",
+   "message": "alice single line",
+   "attributes": {
+    "region": "eu",
+    "attempt": 2
+   },
+   "timestamp": "2026-03-10T12:10:00.000Z"
+  },
   "status": 202,
   "body": {
    "status": "accepted",
@@ -52,6 +102,7 @@
  {
   "request": "POST /api/ingest/logs",
   "route": "POST /api/ingest/logs",
+  "sent": [],
   "status": 401,
   "body": {
    "error": "Missing or invalid API Key or Web ID for telemetry ingestion."
@@ -918,6 +969,17 @@
  {
   "request": "POST /api/ingest/logs",
   "route": "POST /api/ingest/logs",
+  "sent": [
+   {
+    "level": "info",
+    "message": "alice",
+    "attributes": {
+     "region": "eu",
+     "attempt": 2
+    },
+    "timestamp": "2026-03-10T12:29:00.000Z"
+   }
+  ],
   "status": 401,
   "body": {
    "error": "Missing or invalid API Key or Web ID for telemetry ingestion."

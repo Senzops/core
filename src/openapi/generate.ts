@@ -11,6 +11,7 @@ import * as validation from '../utils/validation';
 import {
   DASHBOARD_TAGS, PUBLIC_ROUTES, QUERY_HELPERS, SECURITY_SCHEMES, UNDOCUMENTED, UNDOCUMENTED_PREFIXES, type Reply, type RouteDoc,
 } from './describe';
+import { describeBody, describeResponses, loadExchanges } from './recorded';
 
 /** Loads the real server without a database, network or the developer's .env. */
 export const loadApp = async (): Promise<any> => {
@@ -144,6 +145,16 @@ const findSchema = (handler: Function, source: 'body' | 'query'): ZodTypeAny | u
   return schema as ZodTypeAny;
 };
 
+/** The body fields a handler reads without a schema, found in its code. */
+const findBodyNames = (handler: Function): string[] => {
+  const code = handler.toString();
+  const names = [...code.matchAll(/req\.body\??\.(\w+)/g)].map((match) => match[1]);
+  for (const [, fields] of code.matchAll(/\{([^{}]*)\}\s*=\s*req\.body\b/g)) {
+    names.push(...fields.split(',').map((field) => field.trim().match(/^\w+/)?.[0] ?? '').filter(Boolean));
+  }
+  return [...new Set(names)];
+};
+
 /** The query parameters a handler reads without a schema, found in its code. */
 const findQueryNames = (handler: Function): string[] => {
   const code = handler.toString();
@@ -168,7 +179,7 @@ const toSummary = (name: string) => {
   return text[0].toUpperCase() + text.slice(1);
 };
 
-export const NO_BODY_YET = 'Body not documented yet.';
+export const HAND_CHECKED_BODY = 'The body has no schema: the fields are read from the code, and which of them are required is not listed.';
 
 export const listDashboardRoutes = (app: any) => listRoutes(app).filter(({ key, url }) => (
   !(key in PUBLIC_ROUTES) && !(key in UNDOCUMENTED)
@@ -177,16 +188,19 @@ export const listDashboardRoutes = (app: any) => listRoutes(app).filter(({ key, 
 
 export const buildDashboardSpec = (app: any) => {
   const paths: Record<string, Record<string, unknown>> = {};
+  const exchanges = loadExchanges();
   for (const { key, url, handler, needsLogin } of listDashboardRoutes(app)) {
     const method = key.split(' ')[0].toLowerCase();
+    const recorded = exchanges.filter(({ route }) => route === key);
     const body = findSchema(handler, 'body');
+    const bodyNames = body ? [] : findBodyNames(handler);
     const querySchema = findSchema(handler, 'query');
     const query = querySchema && toJsonSchema(querySchema);
     const segment = url.split('/')[2];
     (paths[url.replace(/:(\w+)/g, '{$1}')] ??= {})[method] = {
       tags: [DASHBOARD_TAGS[segment] ?? segment],
       summary: toSummary(handler.name),
-      description: !body && /req\.body|rawBody/.test(handler.toString()) ? NO_BODY_YET : undefined,
+      description: bodyNames.length ? HAND_CHECKED_BODY : undefined,
       security: needsLogin ? [{ login: [] }] : [],
       parameters: [
         ...[...url.matchAll(/:(\w+)/g)].map(([, name]) => ({ name, in: 'path', required: true, schema: { type: 'string' } })),
@@ -196,8 +210,9 @@ export const buildDashboardSpec = (app: any) => {
         ...findQueryNames(handler).filter((name) => !(name in (query?.properties ?? {})))
           .map((name) => ({ name, in: 'query', required: false, schema: { type: 'string' } })),
       ],
-      requestBody: body && { required: !body.safeParse({}).success, content: { 'application/json': { schema: toJsonSchema(body) } } },
-      responses: { default: { description: 'Shape not documented yet.' } },
+      requestBody: body ? { required: !body.safeParse({}).success, content: { 'application/json': { schema: toJsonSchema(body) } } }
+        : bodyNames.length ? { content: { 'application/json': { schema: describeBody(bodyNames, recorded) } } } : undefined,
+      responses: { ...describeResponses(recorded), ...(needsLogin && { 401: { description: 'Not signed in.' } }) },
     };
   }
   return JSON.parse(JSON.stringify({
