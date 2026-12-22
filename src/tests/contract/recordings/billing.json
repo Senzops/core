@@ -352,7 +352,7 @@
     "provider": "none",
     "billingInterval": "monthly",
     "startedAt": "2026-03-10T12:30:00.000Z",
-    "currentMonthBytes": 0,
+    "currentMonthBytes": 3126,
     "quotaResetAt": "2026-04-10T12:30:00.000Z",
     "billingCycleReset": "2026-04-10T12:30:00.000Z",
     "createdAt": "2026-03-10T12:30:00.000Z",

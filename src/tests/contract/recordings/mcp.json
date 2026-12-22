@@ -10,7 +10,7 @@
    "_id": "<id12>",
    "name": "alice agent",
    "key": "sz_mcp_<key8>",
-   "prefix": "<string>",
+   "prefix": "<string of 14>",
    "createdAt": "2026-03-10T12:30:00.000Z"
   },
   "anonymous": 401
@@ -31190,7 +31190,7 @@
      "_id": "<id12>",
      "ownerId": "alice-mcp",
      "name": "alice agent",
-     "prefix": "<string>",
+     "prefix": "<string of 14>",
      "createdBy": "alice-mcp",
      "status": "active",
      "createdAt": "2026-03-10T12:30:00.000Z",

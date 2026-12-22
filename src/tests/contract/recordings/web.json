@@ -2334,7 +2334,7 @@
   "body": {
    "message": "API key created",
    "key": "szw_<key1>",
-   "prefix": "<string>",
+   "prefix": "<string of 12>",
    "name": "alice reports"
   },
   "outsider": {
@@ -2514,7 +2514,7 @@
    {
     "_id": "<id6>",
     "name": "alice reports",
-    "prefix": "<string>",
+    "prefix": "<string of 12>",
     "status": "active",
     "createdAt": "2026-03-10T12:30:00.000Z",
     "lastUsedAt": "2026-03-10T12:30:00.000Z"

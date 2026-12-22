@@ -21545,10 +21545,10 @@
                           "_id": {
                             "type": "string"
                           },
-                          "ownerId": {
+                          "fingerprint": {
                             "type": "string"
                           },
-                          "fingerprint": {
+                          "ownerId": {
                             "type": "string"
                           },
                           "__v": {
@@ -21737,10 +21737,10 @@
                         "_id": {
                           "type": "string"
                         },
-                        "ownerId": {
+                        "fingerprint": {
                           "type": "string"
                         },
-                        "fingerprint": {
+                        "ownerId": {
                           "type": "string"
                         },
                         "__v": {
@@ -21931,10 +21931,10 @@
                         "_id": {
                           "type": "string"
                         },
-                        "ownerId": {
+                        "fingerprint": {
                           "type": "string"
                         },
-                        "fingerprint": {
+                        "ownerId": {
                           "type": "string"
                         },
                         "__v": {
@@ -33228,7 +33228,13 @@
                     "conflicts": {
                       "type": "object",
                       "properties": {
-                        "servers": {
+                        "websites": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "databaseServices": {
                           "type": "array",
                           "items": {
                             "type": "string"
@@ -33240,19 +33246,13 @@
                             "type": "string"
                           }
                         },
-                        "websites": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "taskServices": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
                         "apmServices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "servers": {
                           "type": "array",
                           "items": {
                             "type": "string"
@@ -33264,7 +33264,7 @@
                             "type": "string"
                           }
                         },
-                        "databaseServices": {
+                        "taskServices": {
                           "type": "array",
                           "items": {
                             "type": "string"

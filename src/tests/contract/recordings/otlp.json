@@ -359,8 +359,8 @@
   "status": 200,
   "body": {
    "_id": "<id2>",
-   "traceId": "77777777777777777777777777777777",
    "serviceId": "<id1>",
+   "traceId": "77777777777777777777777777777777",
    "__v": 0,
    "browser": "Unknown",
    "city": "Unknown",

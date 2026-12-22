@@ -79,7 +79,8 @@ export const billing = async (t: Client) => {
   await t.get('/api/billing/plans', { as: 'none' });
   const { apiKey } = await makeApm(t);
   await t.get('/api/billing/storage-stats', { until: ({ totalBytes }) => totalBytes !== 0 });
-  await t.get('/api/billing/subscription');
+  // The server saves the usage every 10 seconds
+  await t.get('/api/billing/subscription', { until: (body) => /"currentMonthBytes":[1-9]/.test(JSON.stringify(body)) });
   await t.post('/api/billing/cancel', {}, { expect: 400 });
   await t.post('/api/billing/checkout-session', { productId: PRO });
   await t.payment('subscription.active', paid(PRO));

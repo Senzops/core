@@ -227,26 +227,26 @@
     "mcpKeys": 0
    },
    "conflicts": {
-    "servers": [
-     "alice server"
+    "websites": [
+     "alice site"
+    ],
+    "databaseServices": [
+     "alice db"
     ],
     "monitors": [
      "alice site check"
     ],
-    "websites": [
-     "alice site"
-    ],
-    "taskServices": [
-     "alice jobs"
-    ],
     "apmServices": [
      "alice api"
+    ],
+    "servers": [
+     "alice server"
     ],
     "rumServices": [
      "alice shop"
     ],
-    "databaseServices": [
-     "alice db"
+    "taskServices": [
+     "alice jobs"
     ]
    },
    "quota": {
@@ -780,8 +780,8 @@
     "_type": "apm-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "timestamp": "2026-03-10T11:50:00.000Z",
     "serviceId": "<id1>",
+    "timestamp": "2026-03-10T11:50:00.000Z",
     "browsers": {
      "Unknown": 1
     },
@@ -814,8 +814,8 @@
     "_type": "apm-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "timestamp": "2026-03-10T11:52:00.000Z",
     "serviceId": "<id1>",
+    "timestamp": "2026-03-10T11:52:00.000Z",
     "browsers": {
      "Unknown": 2
     },
@@ -848,8 +848,8 @@
     "_type": "apm-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "timestamp": "2026-03-10T11:55:00.000Z",
     "serviceId": "<id1>",
+    "timestamp": "2026-03-10T11:55:00.000Z",
     "browsers": {
      "Unknown": 1
     },
@@ -882,8 +882,8 @@
     "_type": "apm-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "timestamp": "2026-03-10T12:10:00.000Z",
     "serviceId": "<id1>",
+    "timestamp": "2026-03-10T12:10:00.000Z",
     "browsers": {
      "Unknown": 2
     },
@@ -1030,8 +1030,8 @@
     "_type": "rum-metrics",
     "_serviceName": "alice shop",
     "_serviceId": "<id2>",
-    "timestamp": "2026-03-10T11:45:00.000Z",
     "serviceId": "<id2>",
+    "timestamp": "2026-03-10T11:45:00.000Z",
     "browsers": {
      "Mobile Safari": 1
     },
@@ -1202,8 +1202,8 @@
     "_type": "task-metrics",
     "_serviceName": "alice jobs",
     "_serviceId": "<id3>",
-    "serviceId": "<id3>",
     "taskName": "send-invoices",
+    "serviceId": "<id3>",
     "timestamp": "2026-03-10T11:40:00.000Z",
     "attemptsSum": 1,
     "durationMax": 900,
@@ -1218,8 +1218,8 @@
     "_type": "task-metrics",
     "_serviceName": "alice jobs",
     "_serviceId": "<id3>",
-    "serviceId": "<id3>",
     "taskName": "send-invoices",
+    "serviceId": "<id3>",
     "timestamp": "2026-03-10T12:05:00.000Z",
     "attemptsSum": 3,
     "durationMax": 100,
@@ -1234,8 +1234,8 @@
     "_type": "task-signatures",
     "_serviceName": "alice jobs",
     "_serviceId": "<id3>",
-    "serviceId": "<id3>",
     "taskName": "send-invoices",
+    "serviceId": "<id3>",
     "taskType": "queue",
     "lastRunAt": "2026-03-10T12:05:00.000Z",
     "lastStatus": "failed",
@@ -1798,8 +1798,8 @@
     "_type": "web-metrics",
     "_serviceName": "alice site",
     "_serviceId": "<id5>",
-    "timestamp": "2026-03-10T12:30:00.000Z",
     "webId": "<id5>",
+    "timestamp": "2026-03-10T12:30:00.000Z",
     "views": 5,
     "expiresAt": "2026-04-09T12:30:00.000Z",
     "paths": {
@@ -2273,8 +2273,8 @@
     "_type": "runtime-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "timestamp": "2026-03-10T11:45:00.000Z",
     "serviceId": "<id1>",
+    "timestamp": "2026-03-10T11:45:00.000Z",
     "activeHandles": 5,
     "activeRequests": 1,
     "arrayBuffersBytes": 100000,
@@ -2301,8 +2301,8 @@
     "_type": "runtime-metrics",
     "_serviceName": "alice api",
     "_serviceId": "<id1>",
-    "timestamp": "2026-03-10T12:00:00.000Z",
     "serviceId": "<id1>",
+    "timestamp": "2026-03-10T12:00:00.000Z",
     "activeHandles": 5,
     "activeRequests": 1,
     "arrayBuffersBytes": 100000,
@@ -2329,8 +2329,8 @@
     "_type": "ai-traces",
     "_serviceName": "alice assistant",
     "_serviceId": "<id4>",
-    "traceId": "cccccccccccccccccccccccccccccccc",
     "sourceId": "<id4>",
+    "traceId": "cccccccccccccccccccccccccccccccc",
     "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "createdAt": "2026-03-10T12:30:00.000Z",
     "expiresAt": "2026-04-09T12:00:00.000Z",
@@ -2467,8 +2467,8 @@
     "_type": "ai-metrics",
     "_serviceName": "alice assistant",
     "_serviceId": "<id4>",
-    "sourceId": "<id4>",
     "timestamp": "2026-03-10T12:00:00.000Z",
+    "sourceId": "<id4>",
     "calls": 2,
     "costUsd": 0.00054,
     "errorCount": 1,

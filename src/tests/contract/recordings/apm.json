@@ -3706,8 +3706,8 @@
    "errors": [
     {
      "_id": "<id7>",
-     "ownerId": "alice-apm",
      "fingerprint": "<hash1>",
+     "ownerId": "alice-apm",
      "__v": 0,
      "errorClass": "TypeError",
      "expiresAt": "2026-04-09T11:55:00.000Z",
@@ -4808,8 +4808,8 @@
   "body": {
    "group": {
     "_id": "<id7>",
-    "ownerId": "alice-apm",
     "fingerprint": "<hash1>",
+    "ownerId": "alice-apm",
     "__v": 0,
     "errorClass": "TypeError",
     "expiresAt": "2026-04-09T11:55:00.000Z",
@@ -5125,8 +5125,8 @@
    "message": "Status updated",
    "group": {
     "_id": "<id7>",
-    "ownerId": "alice-apm",
     "fingerprint": "<hash1>",
+    "ownerId": "alice-apm",
     "__v": 0,
     "errorClass": "TypeError",
     "expiresAt": "2026-04-09T11:55:00.000Z",
@@ -5172,8 +5172,8 @@
    "errors": [
     {
      "_id": "<id7>",
-     "ownerId": "alice-apm",
      "fingerprint": "<hash1>",
+     "ownerId": "alice-apm",
      "__v": 0,
      "errorClass": "TypeError",
      "expiresAt": "2026-04-09T11:55:00.000Z",

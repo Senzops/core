@@ -25,7 +25,7 @@ export const describeValues = (values: unknown[], name = ''): Schema => {
   const kinds = new Map<string, unknown[]>();
   const maskedKinds = new Set<string>(); // Values that vary are recorded as their type
   for (const value of values) {
-    const masked = typeof value === 'string' && value.match(/^<(string|number|boolean|array|object)>$/)?.[1];
+    const masked = typeof value === 'string' && value.match(/^<(string|number|boolean|array|object)(?: of \d+)?>$/)?.[1];
     if (masked) { maskedKinds.add(masked); continue; }
     const kind = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
     if (value !== undefined) kinds.set(kind, [...(kinds.get(kind) ?? []), value]);

@@ -464,7 +464,7 @@
     "system": "bullmq",
     "mode": "agentless",
     "connectionMeta": {
-     "prefix": "<string>"
+     "prefix": "<string of 6>"
     },
     "queueFilter": [],
     "interval": 1,
@@ -582,7 +582,7 @@
     "system": "bullmq",
     "mode": "agentless",
     "connectionMeta": {
-     "prefix": "<string>"
+     "prefix": "<string of 6>"
     },
     "queueFilter": [],
     "interval": 1,

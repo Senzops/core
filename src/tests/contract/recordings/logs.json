@@ -11,7 +11,7 @@
    "record": {
     "id": "<id1>",
     "name": "alice log key",
-    "prefix": "<string>",
+    "prefix": "<string of 14>",
     "scopes": [
      "ingest"
     ],
@@ -725,7 +725,7 @@
     {
      "id": "<id1>",
      "name": "alice log key",
-     "prefix": "<string>",
+     "prefix": "<string of 14>",
      "lastUsedAt": "2026-03-10T12:30:00.000Z"
     }
    ]
@@ -750,15 +750,15 @@
   "route": "GET /api/logs/key",
   "status": 200,
   "body": {
-   "key": "<string>",
-   "prefix": "<string>",
+   "key": "<string of 22>",
+   "prefix": "<string of 14>",
    "masked": true
   },
   "outsider": {
    "status": 200,
    "body": {
-    "key": "<string>",
-    "prefix": "<string>",
+    "key": "<string of 13>",
+    "prefix": "<string of 14>",
     "masked": false
    }
   },
@@ -773,7 +773,7 @@
     {
      "id": "<id1>",
      "name": "alice log key",
-     "prefix": "<string>",
+     "prefix": "<string of 14>",
      "scopes": [
       "ingest"
      ],
@@ -790,7 +790,7 @@
      {
       "id": "<id8>",
       "name": "Default Key",
-      "prefix": "<string>",
+      "prefix": "<string of 14>",
       "scopes": [
        "ingest"
       ],
@@ -949,7 +949,7 @@
    "record": {
     "id": "<id1>",
     "name": "alice log key",
-    "prefix": "<string>",
+    "prefix": "<string of 14>",
     "scopes": [
      "ingest"
     ],

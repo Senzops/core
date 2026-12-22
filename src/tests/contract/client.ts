@@ -168,7 +168,7 @@ export class Client {
     }
     this.exchanges.push({
       request: `${method} ${this.normalise(path)}${options.note ? ` (${options.note})` : ''}`, route: answer.route,
-      ...(options.body && typeof options.body !== 'string' ? { sent: mask(JSON.parse(this.normalise(JSON.stringify(options.body))), ['uri', 'code', 'serviceAccount']) } : {}),
+      ...(options.body && typeof options.body !== 'string' ? { sent: mask(JSON.parse(this.normalise(JSON.stringify(options.body))), ['uri', 'code', 'serviceAccount'], () => '<string>') } : {}),
       status: answer.status,
       ...(answer.type === 'application/json' ? {} : { type: answer.type }),
       body: answer.recorded(),
@@ -250,11 +250,15 @@ const unfold = (value: any) => {
   return value;
 };
 
-/** Keeps the type of a value that varies, so that a missing or wrong one is still noticed. */
-const kindOf = (value: unknown) => (value === null ? null : `<${Array.isArray(value) ? 'array' : typeof value}>`);
+/** Keeps the type of a value that varies, and the length of a text: a whole key where its start belongs is noticed. */
+const kindOf = (value: unknown) => {
+  if (value === null) return null;
+  if (typeof value === 'string') return `<string of ${value.length}>`;
+  return `<${Array.isArray(value) ? 'array' : typeof value}>`;
+};
 
-const mask = (value: any, fields: string[]): any => {
+const mask = (value: any, fields: string[], replace: (item: unknown) => unknown = kindOf): any => {
   if (value === null || typeof value !== 'object') return value;
-  if (Array.isArray(value)) return value.map((item) => mask(item, fields));
-  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, fields.includes(key) ? kindOf(item) : mask(item, fields)]));
+  if (Array.isArray(value)) return value.map((item) => mask(item, fields, replace));
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, fields.includes(key) ? replace(item) : mask(item, fields, replace)]));
 };
