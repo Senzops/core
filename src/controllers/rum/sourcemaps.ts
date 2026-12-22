@@ -21,6 +21,8 @@ export const uploadSourceMap = async (req: Request, res: Response) => {
   try {
     const apiKey = (req.headers['x-service-api-key'] || req.query.apiKey || req.body?.apiKey) as string;
     if (!apiKey) return res.status(401).json({ error: 'Missing API Key' });
+    // From a body or query string this can be an object, i.e. a query operator.
+    if (typeof apiKey !== 'string') return res.status(401).json({ error: 'Invalid API Key' });
 
     const service = await RumService.findOne({ apiKey }).select('_id ownerId');
     if (!service) return res.status(403).json({ error: 'Invalid API Key' });

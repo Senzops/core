@@ -78,7 +78,8 @@ export const TelemetrySchema = z.object({
   network: z.object({
     bytesRecvSec: z.number(),
     bytesSentSec: z.number(),
-    latencyMs: z.number().optional(),
+    // The agent sends null when its ping probe fails: treat it as "not measured".
+    latencyMs: z.number().nullish().transform((value) => value ?? undefined),
   }),
   processes: z.object({
     total: z.number(),

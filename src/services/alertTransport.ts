@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { Resend } from 'resend';
 import { logger } from '../utils/logger';
+import { sendToCustomerUrl } from '../utils/safeHttp';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -266,7 +267,7 @@ const sendSlackAlert = async (webhookUrl: string, incident: any, condition: any,
     blocks
   };
 
-  const response = await fetch(webhookUrl, {
+  const response = await sendToCustomerUrl(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
@@ -326,7 +327,7 @@ const sendDiscordAlert = async (webhookUrl: string, incident: any, condition: an
     ]
   };
 
-  const response = await fetch(webhookUrl, {
+  const response = await sendToCustomerUrl(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
@@ -385,7 +386,7 @@ const sendWebhookAlert = async (destination: any, incident: any, condition: any,
     reqHeaders['X-Senzor-Signature'] = `sha256=${signature}`;
   }
 
-  const response = await fetch(webhookUrl, {
+  const response = await sendToCustomerUrl(webhookUrl, {
     method: method || 'POST',
     headers: reqHeaders,
     body
@@ -598,7 +599,7 @@ const sendAnalysisSlack = async (webhookUrl: string, incident: any, analysis: an
     }
   );
 
-  const response = await fetch(webhookUrl, {
+  const response = await sendToCustomerUrl(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -646,7 +647,7 @@ const sendAnalysisDiscord = async (webhookUrl: string, incident: any, analysis: 
     }],
   };
 
-  const response = await fetch(webhookUrl, {
+  const response = await sendToCustomerUrl(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -699,7 +700,7 @@ const sendAnalysisWebhook = async (destination: any, incident: any, analysis: an
     reqHeaders['X-Senzor-Signature'] = `sha256=${signature}`;
   }
 
-  const response = await fetch(webhookUrl, { method: method || 'POST', headers: reqHeaders, body });
+  const response = await sendToCustomerUrl(webhookUrl, { method: method || 'POST', headers: reqHeaders, body });
   if (!response.ok) throw new Error(`Webhook responded with ${response.status}`);
   logger.info(`[AI Analysis] Webhook dispatched for incident ${incident._id}`);
 };

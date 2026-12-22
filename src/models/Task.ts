@@ -14,7 +14,7 @@ export interface ITaskService extends Document {
 const TaskServiceSchema = new Schema<ITaskService>({
   ownerId: { type: String, required: true, index: true },
   name: { type: String, required: true },
-  apiKey: { type: String, required: true, unique: true, index: true },
+  apiKey: { type: String, required: true, select: false, unique: true, index: true },
   status: { type: String, enum: ['online', 'offline'], default: 'offline' },
   lastSeen: { type: Date, default: Date.now }
 }, { timestamps: true });

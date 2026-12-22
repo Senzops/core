@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { OrganizationMember, OrgResource, OrgAction, ROLE_DEFAULT_PERMISSIONS, OrgPermissions, OrgRole } from '../models/Organization';
+import { OrganizationMember, OrgResource, ROLE_DEFAULT_PERMISSIONS, OrgPermissions, OrgRole } from '../models/Organization';
 import { logger } from '../utils/logger';
 
 export interface OrgContext {
@@ -36,20 +36,9 @@ export const resolveWorkspace = async (req: Request, res: Response, next: NextFu
     return next();
   }
 
-  // Demo users get read-only access to any org workspace without membership check.
-  // The authenticateUser middleware already restricts demo to GET-only, so this is safe.
-  if (user.isDemo) {
-    (req as any).ownerId = `org_${orgId}`;
-    (req as any).orgContext = {
-      orgId,
-      role: 'viewer' as OrgRole,
-      permissions: {},
-      memberId: 'demo',
-    };
-    return next();
-  }
-
   try {
+    // Demo sessions take the same path: x-demo-mode is an unauthenticated header,
+    // so skipping this lookup would let anyone read any organization.
     const member = await OrganizationMember.findOne({ orgId, userId: user.uid }).lean();
 
     if (!member) {
@@ -59,8 +48,8 @@ export const resolveWorkspace = async (req: Request, res: Response, next: NextFu
     (req as any).ownerId = `org_${orgId}`;
     (req as any).orgContext = {
       orgId,
-      role: member.role,
-      permissions: member.permissions || {},
+      role: user.isDemo ? 'viewer' : member.role,
+      permissions: user.isDemo ? {} : member.permissions || {},
       memberId: member._id.toString(),
     };
 
@@ -87,31 +76,3 @@ export function getEffectivePermissions(role: OrgRole, overrides: OrgPermissions
 
   return effective;
 }
-
-/**
- * Middleware factory that checks if the current user has permission to perform
- * a specific action on a specific resource within the organization context.
- * For personal accounts (no org context), all actions are allowed.
- */
-export const requirePermission = (resource: OrgResource, action: OrgAction) => {
-  return (req: Request, res: Response, next: NextFunction) => {
-    const orgContext = (req as any).orgContext as OrgContext | undefined;
-
-    if (!orgContext) {
-      return next();
-    }
-
-    const effective = getEffectivePermissions(orgContext.role, orgContext.permissions);
-    const allowed = effective[resource];
-
-    if (!allowed || !allowed.includes(action)) {
-      return res.status(403).json({
-        error: 'Permission denied.',
-        details: `Your role '${orgContext.role}' does not have '${action}' permission on '${resource}'.`,
-        code: 'PERMISSION_DENIED',
-      });
-    }
-
-    next();
-  };
-};

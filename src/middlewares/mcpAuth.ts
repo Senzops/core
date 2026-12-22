@@ -75,6 +75,7 @@ export const authenticateMcp = async (req: Request, res: Response, next: NextFun
     }
 
     if (!apiKey) {
+      res.set('WWW-Authenticate', 'Bearer realm="Senzor MCP"');
       return res.status(401).json({ error: 'Missing MCP API Key' });
     }
 

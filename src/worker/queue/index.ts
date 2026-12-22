@@ -1,7 +1,7 @@
 import cron from 'node-cron';
 import os from 'os';
 import { QueueSource, QueueMetric, QueueRollup } from '../../models/Queue';
-import { SystemLock } from '../../models/Task';
+import { acquireSystemLock } from '../../services/systemLock';
 import { decrypt } from '../../utils/crypto';
 import { logger } from '../../utils/logger';
 import { getRetentionMs } from '../../services/retentionCache';
@@ -187,16 +187,8 @@ const handleSourceFailure = async (source: any, error: any) => {
 
 const rollupPreviousHour = async () => {
   const now = new Date();
-  try {
-    await SystemLock.findOneAndUpdate(
-      { lockName: ROLLUP_LOCK },
-      { $set: { lockedAt: now, lockedBy: WORKER_ID, expiresAt: new Date(now.getTime() + ROLLUP_LOCK_TTL_MS) } },
-      { upsert: true }
-    );
-  } catch (err: any) {
-    if (err.code === 11000) return;
-    throw err;
-  }
+  const lock = await acquireSystemLock(ROLLUP_LOCK, WORKER_ID, ROLLUP_LOCK_TTL_MS);
+  if (!lock) return;
 
   try {
     const end = new Date(now);
@@ -267,7 +259,7 @@ const rollupPreviousHour = async () => {
     if (ops.length > 0) await QueueRollup.bulkWrite(ops, { ordered: false });
     logger.info(`[Queue Engine] Rollup complete: ${ops.length} queue-hours aggregated`);
   } finally {
-    await SystemLock.findOneAndDelete({ lockName: ROLLUP_LOCK, lockedBy: WORKER_ID }).catch(() => {});
+    await lock.release();
   }
 };
 

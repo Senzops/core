@@ -11,10 +11,13 @@ import {
   ORGANIZATION_RESOURCES,
   OrgRole,
   OrgPermissions,
+  OrgResource,
+  OrgAction,
   IOrganization,
 } from '../../models/Organization';
 import { Subscription } from '../../models/Subscription';
 import { User } from '../../models/User';
+import { getEffectivePermissions } from '../../middlewares/orgAuth';
 import { logger } from '../../utils/logger';
 
 let _resend: Resend | null = null;
@@ -49,6 +52,25 @@ const PermissionsSchema = z.record(
   z.enum(ORGANIZATION_RESOURCES as unknown as [string, ...string[]]),
   z.array(z.enum(validActions))
 ).optional().default({});
+
+type Grant = { role: OrgRole; permissions?: OrgPermissions };
+
+/**
+ * Names a permission that `next` would give and neither the requester nor the
+ * member already has, or null. Without this an admin could hand billing rights,
+ * or anything else they lack, to a second account of their own.
+ */
+export const findExcessGrant = (requester: Grant, next: Grant, current?: Grant): string | null => {
+  const effective = (grant?: Grant) => (grant ? getEffectivePermissions(grant.role, grant.permissions || {}) : {});
+  const held = effective(requester);
+  const existing = effective(current);
+  for (const [resource, actions] of Object.entries(effective(next)) as [OrgResource, OrgAction[]][]) {
+    for (const action of actions) {
+      if (!held[resource]?.includes(action) && !existing[resource]?.includes(action)) return `${resource}:${action}`;
+    }
+  }
+  return null;
+};
 
 const InviteMemberSchema = z.object({
   email: z.string().email().toLowerCase().trim(),
@@ -279,6 +301,18 @@ export const updateMember = async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Cannot assign owner role. Use ownership transfer instead.' });
     }
 
+    if (requester.role === 'admin' && updates.role === 'admin') {
+      return res.status(403).json({ error: 'Admins cannot promote members to admin. Only owners can.' });
+    }
+
+    const excess = findExcessGrant(requester, {
+      role: updates.role ?? target.role,
+      permissions: updates.permissions as OrgPermissions,
+    }, target);
+    if (excess) {
+      return res.status(403).json({ error: `You cannot grant a permission you do not have (${excess}).` });
+    }
+
     if (updates.role) target.role = updates.role;
     if (updates.permissions !== undefined) target.permissions = updates.permissions;
 
@@ -357,6 +391,11 @@ export const sendInvitation = async (req: Request, res: Response) => {
 
     if (requester.role === 'admin' && role === 'admin') {
       return res.status(403).json({ error: 'Admins cannot invite other admins. Only owners can.' });
+    }
+
+    const excess = findExcessGrant(requester, { role, permissions: permissions as OrgPermissions });
+    if (excess) {
+      return res.status(403).json({ error: `You cannot grant a permission you do not have (${excess}).` });
     }
 
     const existingMember = await OrganizationMember.findOne({ orgId, email }).lean();

@@ -4,7 +4,9 @@ import {
   AlertCondition, AlertIncident, AlertPolicy, AlertSilence,
   getNextIncidentNumber, ITimelineEvent
 } from '../models/Alert';
-import { SystemLock } from '../models/Task';
+import { acquireSystemLock } from '../services/systemLock';
+import { enqueueDelivery, hasPendingDelivery } from '../services/deliveryQueue';
+import { HIDDEN_SERVICE_FIELDS, sanitizeMql } from '../utils/mqlGuard';
 
 import { ApmTrace, ApmService } from '../models/Apm';
 import { RumTrace, RumService } from '../models/Rum';
@@ -26,22 +28,6 @@ import { logger } from '../utils/logger';
 const WORKER_ID = `alert-watchdog-${os.hostname()}-${process.pid}`;
 const LOCK_NAME = 'alert-watchdog-sweep';
 const LOCK_TTL_MS = 55 * 1000;
-
-const BLOCKED_OPERATORS = ['$where', '$function', '$accumulator', '$expr', '$out', '$merge'];
-
-// --- Security: Safe MQL Sanitizer ---
-const sanitizeMql = (userQuery: any) => {
-  const jsonStr = JSON.stringify(userQuery || {});
-
-  for (const op of BLOCKED_OPERATORS) {
-    if (jsonStr.includes(op)) {
-      logger.warn(`[Alerts] Blocked malicious MQL operator ${op}: ${jsonStr.slice(0, 200)}`);
-      return Array.isArray(userQuery) ? [] : {};
-    }
-  }
-
-  return userQuery || {};
-};
 
 // --- Collection & Parent Router ---
 const getTargetModel = (target: string) => {
@@ -110,11 +96,7 @@ const buildPipeline = async (ownerId: string, target: string, query: any, window
     pipeline.push({ $unwind: { path: '$service', preserveNullAndEmptyArrays: true } });
     // Never let a user-authored query match on joined secret/credential fields.
     pipeline.push({
-      $unset: [
-        'service.apiKey', 'service.encryptedConfig', 'service.encryptedUri',
-        'service.encryptedServiceAccount', 'service.connectionMeta',
-        'service.leasedBy', 'service.leaseExpiresAt'
-      ]
+      $unset: HIDDEN_SERVICE_FIELDS
     });
   }
 
@@ -131,10 +113,13 @@ const buildPipeline = async (ownerId: string, target: string, query: any, window
 };
 
 // --- Check Active Silence Windows ---
-const isConditionSilenced = async (condition: any, activeSilences: any[]): Promise<boolean> => {
+export const isConditionSilenced = async (condition: any, activeSilences: any[]): Promise<boolean> => {
   if (condition.muteUntil && condition.muteUntil > new Date()) return true;
 
   for (const silence of activeSilences) {
+    // The sweep loads every tenant's silences; one must never mute another's alerts.
+    if (silence.ownerId !== condition.ownerId) continue;
+
     const scope = silence.scope || {};
 
     if (scope.conditionIds?.length > 0 &&
@@ -171,7 +156,8 @@ const isConditionSilenced = async (condition: any, activeSilences: any[]): Promi
 // --- Notification Dispatcher ---
 const triggerNotifications = async (incident: any, condition: any): Promise<boolean> => {
   try {
-    const policy = await AlertPolicy.findById(condition.policyId).populate('destinations').lean();
+    const policy = await AlertPolicy.findById(condition.policyId)
+      .populate({ path: 'destinations', match: { ownerId: condition.ownerId } }).lean();
     if (!policy || !policy.destinations || policy.destinations.length === 0) return false;
 
     const results = await Promise.allSettled(
@@ -190,6 +176,22 @@ const triggerNotifications = async (incident: any, condition: any): Promise<bool
   }
 };
 
+// Delivers beside the sweep, then records the outcome on the incident. `$push` keeps
+// whatever a later sweep or a user has written to it in the meantime.
+const notifyLater = (incident: any, condition: any, sentMessage: string, failedMessage?: string): void => {
+  enqueueDelivery(condition.ownerId, condition._id.toString(), async () => {
+    const sent = await triggerNotifications(incident, condition);
+    const message = sent ? sentMessage : failedMessage;
+    if (!message) return;
+    const entry: ITimelineEvent = { type: sent ? 'notification_sent' : 'notification_failed', message, timestamp: new Date() };
+    try {
+      await AlertIncident.updateOne({ _id: incident._id }, { $push: { timeline: entry } });
+    } catch (err: any) {
+      logger.error(`[Alerts] Could not record delivery for incident ${incident._id}: ${err.message}`);
+    }
+  });
+};
+
 // --- Public: Dry-Run Evaluation (for Test Condition API) ---
 export const evaluateConditionDryRun = async (
   ownerId: string,
@@ -197,12 +199,11 @@ export const evaluateConditionDryRun = async (
   query: any,
   threshold: { operator: string; value: number; windowMins: number }
 ) => {
-  const result = await buildPipeline(ownerId, target, query, threshold.windowMins);
-  if (!result) return { error: 'Invalid target', count: 0, breached: false };
-
-  const { CollectionModel, pipeline } = result;
-
   try {
+    const result = await buildPipeline(ownerId, target, query, threshold.windowMins);
+    if (!result) return { error: 'Invalid target', count: 0, breached: false };
+
+    const { CollectionModel, pipeline } = result;
     const aggResult = await CollectionModel.aggregate(pipeline);
     const count = aggResult.length > 0 ? aggResult[0].total : 0;
     const breached = evaluateThreshold(count, threshold.operator, threshold.value);
@@ -228,16 +229,8 @@ export const runAlertWatchdogSweep = async () => {
   const now = new Date();
 
   // Distributed Lock
-  try {
-    await SystemLock.findOneAndUpdate(
-      { lockName: LOCK_NAME },
-      { $set: { lockedAt: now, lockedBy: WORKER_ID, expiresAt: new Date(now.getTime() + LOCK_TTL_MS) } },
-      { upsert: true, new: true, rawResult: true }
-    );
-  } catch (lockError: any) {
-    if (lockError.code === 11000) return;
-    throw lockError;
-  }
+  const lock = await acquireSystemLock(LOCK_NAME, WORKER_ID, LOCK_TTL_MS);
+  if (!lock) return;
 
   const startTime = Date.now();
   let evaluated = 0;
@@ -303,21 +296,8 @@ export const runAlertWatchdogSweep = async () => {
 
             fired++;
 
-            const sent = await triggerNotifications(newIncident, condition);
-            if (sent) {
-              newIncident.timeline.push({
-                type: 'notification_sent',
-                message: 'Notifications dispatched to policy destinations',
-                timestamp: new Date()
-              });
-            } else {
-              newIncident.timeline.push({
-                type: 'notification_failed',
-                message: 'One or more notification channels failed',
-                timestamp: new Date()
-              });
-            }
-            await newIncident.save();
+            notifyLater(newIncident, condition,
+              'Notifications dispatched to policy destinations', 'One or more notification channels failed');
 
             // Enqueue AI analysis (async, non-blocking, best-effort)
             enqueueIncidentAnalysis({
@@ -339,17 +319,16 @@ export const runAlertWatchdogSweep = async () => {
             // STATE: STILL BREACHED
             openIncident.triggerValue = count;
 
-            if (condition.frequency === 'always') {
-              openIncident.lastNotifiedAt = now;
-              await triggerNotifications(openIncident, condition);
-              openIncident.timeline.push({
-                type: 'notification_sent',
-                message: `Re-notification sent (frequency=always), current value: ${count}`,
-                timestamp: now
-              });
-            }
+            // A destination still busy with the previous notification gets the next one
+            // a sweep later, instead of an ever-growing backlog.
+            const renotify = condition.frequency === 'always'
+              && !hasPendingDelivery(condition.ownerId, condition._id.toString());
+            if (renotify) openIncident.lastNotifiedAt = now;
 
             await openIncident.save();
+            if (renotify) {
+              notifyLater(openIncident, condition, `Re-notification sent (frequency=always), current value: ${count}`);
+            }
           }
         } else {
           if (openIncident) {
@@ -364,15 +343,8 @@ export const runAlertWatchdogSweep = async () => {
             });
 
             resolved++;
-            const sent = await triggerNotifications(openIncident, condition);
-            if (sent) {
-              openIncident.timeline.push({
-                type: 'notification_sent',
-                message: 'Resolution notifications dispatched',
-                timestamp: new Date()
-              });
-            }
             await openIncident.save();
+            notifyLater(openIncident, condition, 'Resolution notifications dispatched');
           }
         }
 
@@ -385,11 +357,14 @@ export const runAlertWatchdogSweep = async () => {
     if (evaluated > 0) {
       logger.info(`[Alerts] Sweep complete in ${elapsed}ms. Evaluated: ${evaluated}, Fired: ${fired}, Resolved: ${resolved}, Silenced: ${silenced}`);
     }
+    if (elapsed > 60 * 1000) {
+      logger.warn(`[Alerts] Sweep took longer than its one-minute schedule; short alert windows may have been missed`);
+    }
 
   } catch (err: any) {
     logger.error(`[Alerts] Fatal Sweep Error: ${err.message}`);
   } finally {
-    await SystemLock.findOneAndDelete({ lockName: LOCK_NAME, lockedBy: WORKER_ID }).catch(() => { });
+    await lock.release();
   }
 };
 

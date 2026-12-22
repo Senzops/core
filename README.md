@@ -62,11 +62,22 @@ You must configure the following variables in your `/src/config/.env` file:
 ```.env
 # Server Config
 PORT=5000
+# Only on your own machine. Anything else, including unset, counts as production.
 NODE_ENV=development
 
 # Database Connection
 # IMPORTANT: Append ?authSource=admin if using root auth
 MONGO_URI=mongodb://root:password@localhost:27017/senzor?authSource=admin
+
+# Encrypts stored customer credentials (database URIs, Firebase keys, queues).
+# REQUIRED in production: the API and worker refuse to start without it.
+# Generate with: openssl rand -hex 32   Back it up: losing it loses that data.
+ENCRYPTION_KEY=
+# OPTIONAL: the old key, while rotating. Then: npm run rotate:encryption -- --apply
+# ENCRYPTION_KEY_PREVIOUS=
+
+# OPTIONAL (self-hosted only): let alert webhooks reach private addresses
+# ALLOW_PRIVATE_WEBHOOK_TARGETS=true
 
 # Demo User (firebaseUid)
 # OPTIONAL: Add when demo access required
@@ -145,7 +156,7 @@ _Rate Limited: 60-200 req/min_
 2. **Rate Limiting:**
    - **Management:** 100 req / 15 min.
    - **Ingestion:** 60 req / 1 min per IP (Allows 1 update/sec).
-3. **Terminal:** Access is protected by Firebase Auth on the client side and API Key validation on the agent side.
+3. **Terminal:** Requires a verified sign-in, ownership of the server, and `servers: write` in an organization. Never available in demo mode. The agent side uses its API key.
 
 ## **🧪 Testing Database Connection**
 

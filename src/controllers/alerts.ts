@@ -11,6 +11,34 @@ import {
 } from '../models/Alert';
 import { enqueueIncidentAnalysis } from '../lib/aiQueue';
 import { checkAiAnalysisAccess } from '../middlewares/planGate';
+import { canReadTarget, hasOrgPermission } from '../middlewares/orgPermissions';
+import { sanitizeMql, UnsafeQueryError } from '../utils/mqlGuard';
+import { assertSafeUrl, BlockedTargetError } from '../utils/safeHttp';
+
+const badRequestMessage = (error: unknown): string | null =>
+  error instanceof UnsafeQueryError || error instanceof BlockedTargetError ? error.message : null;
+
+/**
+ * Webhook URLs, headers and signing secrets are credentials. Members who can
+ * edit alerts need them for the form; everyone else, including demo visitors and
+ * MCP clients, gets the host only.
+ */
+const presentDestination = (req: Request, destination: any): any => {
+  const { isDemo, isMcp } = (req as any).user ?? {};
+  if (!destination?.config || (!isDemo && !isMcp && hasOrgPermission(req, 'alerts', 'write'))) return destination;
+  const { emails, webhookUrl, method } = destination.config;
+  let host: string | undefined;
+  try { host = webhookUrl && `${new URL(webhookUrl).origin}/…`; } catch { /* stored before URLs were validated */ }
+  return { ...destination, config: { ...(emails && { emails }), ...(host && { webhookUrl: host }), ...(method && { method }) } };
+};
+
+/** True when every id is a destination of this owner. */
+const ownsDestinations = async (ownerId: string, ids: unknown): Promise<boolean> => {
+  if (ids === undefined || ids === null) return true;
+  if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string' && mongoose.isValidObjectId(id))) return false;
+  const unique = [...new Set(ids)];
+  return await AlertDestination.countDocuments({ _id: { $in: unique }, ownerId }) === unique.length;
+};
 
 // ============================================================================
 // 1. DESTINATIONS (Notification Channels)
@@ -32,16 +60,22 @@ export const createDestination = async (req: Request, res: Response, next: NextF
       return res.status(400).json({ error: `${type} destinations require a webhookUrl` });
     }
 
+    if (config.webhookUrl) assertSafeUrl(config.webhookUrl);
+
     const destination = await AlertDestination.create({ ownerId, name, type, config });
     res.status(201).json({ destination });
-  } catch (error) { next(error); }
+  } catch (error) {
+    const message = badRequestMessage(error);
+    if (message) return res.status(400).json({ error: message });
+    next(error);
+  }
 };
 
 export const listDestinations = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const ownerId = (req as any).ownerId;
     const destinations = await AlertDestination.find({ ownerId }).sort({ createdAt: -1 }).lean();
-    res.json({ destinations });
+    res.json({ destinations: destinations.map((destination) => presentDestination(req, destination)) });
   } catch (error) { next(error); }
 };
 
@@ -51,6 +85,8 @@ export const updateDestination = async (req: Request, res: Response, next: NextF
     const { id } = req.params;
     const { name, type, config } = req.body;
 
+    if (config?.webhookUrl) assertSafeUrl(config.webhookUrl);
+
     const destination = await AlertDestination.findOneAndUpdate(
       { _id: id, ownerId },
       { name, type, config },
@@ -59,7 +95,11 @@ export const updateDestination = async (req: Request, res: Response, next: NextF
 
     if (!destination) return res.status(404).json({ error: 'Destination not found or access denied' });
     res.json({ destination });
-  } catch (error) { next(error); }
+  } catch (error) {
+    const message = badRequestMessage(error);
+    if (message) return res.status(400).json({ error: message });
+    next(error);
+  }
 };
 
 export const deleteDestination = async (req: Request, res: Response, next: NextFunction) => {
@@ -89,6 +129,8 @@ export const createPolicy = async (req: Request, res: Response, next: NextFuncti
     const { name, description, destinations } = req.body;
 
     if (!name) return res.status(400).json({ error: 'Policy name is required' });
+
+    if (!await ownsDestinations(ownerId, destinations)) return res.status(400).json({ error: 'Unknown alert destination' });
 
     const policy = await AlertPolicy.create({ ownerId, name, description, destinations });
     res.status(201).json({ policy });
@@ -122,8 +164,10 @@ export const getPolicyDetails = async (req: Request, res: Response, next: NextFu
     const ownerId = (req as any).ownerId;
     const { id } = req.params;
 
-    const policy = await AlertPolicy.findOne({ _id: id, ownerId }).populate('destinations').lean();
+    const policy: any = await AlertPolicy.findOne({ _id: id, ownerId })
+      .populate({ path: 'destinations', match: { ownerId } }).lean();
     if (!policy) return res.status(404).json({ error: 'Policy not found' });
+    policy.destinations = (policy.destinations || []).map((destination: any) => presentDestination(req, destination));
 
     const conditions = await AlertCondition.find({ policyId: id }).sort({ createdAt: -1 }).lean();
 
@@ -142,6 +186,8 @@ export const updatePolicy = async (req: Request, res: Response, next: NextFuncti
     const ownerId = (req as any).ownerId;
     const { id } = req.params;
     const { name, description, destinations } = req.body;
+
+    if (!await ownsDestinations(ownerId, destinations)) return res.status(400).json({ error: 'Unknown alert destination' });
 
     const policy = await AlertPolicy.findOneAndUpdate(
       { _id: id, ownerId },
@@ -188,6 +234,11 @@ export const createCondition = async (req: Request, res: Response, next: NextFun
       return res.status(400).json({ error: 'windowMins must be between 1 and 1440' });
     }
 
+    sanitizeMql(query);
+    if (!canReadTarget(req, target)) {
+      return res.status(403).json({ error: 'Permission denied.', code: 'PERMISSION_DENIED' });
+    }
+
     const policy = await AlertPolicy.findOne({ _id: policyId, ownerId });
     if (!policy) return res.status(403).json({ error: 'Invalid Policy ID' });
 
@@ -197,7 +248,11 @@ export const createCondition = async (req: Request, res: Response, next: NextFun
     });
 
     res.status(201).json({ condition });
-  } catch (error) { next(error); }
+  } catch (error) {
+    const message = badRequestMessage(error);
+    if (message) return res.status(400).json({ error: message });
+    next(error);
+  }
 };
 
 export const updateCondition = async (req: Request, res: Response, next: NextFunction) => {
@@ -213,6 +268,11 @@ export const updateCondition = async (req: Request, res: Response, next: NextFun
 
     if (threshold?.windowMins !== undefined && (threshold.windowMins < 1 || threshold.windowMins > 1440)) {
       return res.status(400).json({ error: 'windowMins must be between 1 and 1440' });
+    }
+
+    if (query !== undefined) sanitizeMql(query);
+    if (!canReadTarget(req, target ?? conditionRaw.target)) {
+      return res.status(403).json({ error: 'Permission denied.', code: 'PERMISSION_DENIED' });
     }
 
     // Safe Swap Pattern: prevents MongoDB $-operator injection via update commands
@@ -240,7 +300,11 @@ export const updateCondition = async (req: Request, res: Response, next: NextFun
 
     const updatedCondition = await AlertCondition.findById(id);
     res.json({ condition: updatedCondition });
-  } catch (error) { next(error); }
+  } catch (error) {
+    const message = badRequestMessage(error);
+    if (message) return res.status(400).json({ error: message });
+    next(error);
+  }
 };
 
 export const deleteCondition = async (req: Request, res: Response, next: NextFunction) => {
@@ -303,6 +367,9 @@ export const testCondition = async (req: Request, res: Response, next: NextFunct
 
     if (!target || !threshold) {
       return res.status(400).json({ error: 'target and threshold are required for testing' });
+    }
+    if (!canReadTarget(req, target)) {
+      return res.status(403).json({ error: 'Permission denied.', code: 'PERMISSION_DENIED' });
     }
 
     // Dynamically import the evaluation logic
@@ -371,7 +438,7 @@ export const getIncidentDetail = async (req: Request, res: Response, next: NextF
     // Populate policy destinations
     if (incident.policyId && (incident.policyId as any).destinations) {
       const destinations = await AlertDestination.find({
-        _id: { $in: (incident.policyId as any).destinations }
+        _id: { $in: (incident.policyId as any).destinations }, ownerId
       }).select('name type').lean();
       (incident.policyId as any).destinations = destinations;
     }

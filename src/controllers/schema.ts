@@ -41,7 +41,7 @@ const COLLECTION_MAP: Record<string, { event: string; service: string | null }> 
 // SECURITY & INFERENCE BLACKLISTS
 // Prevent sensitive or internal database fields from appearing in the UI schema
 // ============================================================================
-const SERVICE_BLACKLIST = ['_id', 'apiKey', 'ownerId', 'createdAt', 'updatedAt', '__v', 'encryptedServiceAccount', 'encryptedConfig', 'encryptedUri', 'leasedBy', 'leaseExpiresAt'];
+const SERVICE_BLACKLIST = ['_id', 'apiKey', 'ownerId', 'createdAt', 'updatedAt', '__v', 'encryptedServiceAccount', 'encryptedConfig', 'encryptedUri', 'connectionMeta', 'headers', 'body', 'leasedBy', 'leaseExpiresAt'];
 const EVENT_BLACKLIST = ['ownerId', '__v'];
 
 // ============================================================================

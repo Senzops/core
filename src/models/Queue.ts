@@ -74,7 +74,7 @@ const QueueSourceSchema = new Schema<IQueueSource>({
   system: { type: String, enum: QUEUE_SYSTEMS, required: true },
   mode: { type: String, enum: ['agentless', 'collector'], default: 'agentless', index: true },
   encryptedConfig: { type: String },
-  apiKey: { type: String, unique: true, sparse: true, index: true },
+  apiKey: { type: String, select: false, unique: true, sparse: true, index: true },
   connectionMeta: { type: Schema.Types.Mixed, default: {} },
   managementUrl: { type: String },
   queueFilter: { type: [String], default: [] },

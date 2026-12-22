@@ -1,7 +1,7 @@
 import cron from 'node-cron';
 import os from 'os';
 import { Vps, VpsRun } from '../models/Vps';
-import { SystemLock } from '../models/Task';
+import { acquireSystemLock } from '../services/systemLock';
 import { logger } from '../utils/logger';
 import { getRetentionMs } from '../services/retentionCache';
 
@@ -30,16 +30,8 @@ export const runHeartbeatSweep = async () => {
   const now = new Date();
 
   // Distributed lock — only one instance runs at a time
-  try {
-    await SystemLock.findOneAndUpdate(
-      { lockName: LOCK_NAME },
-      { $set: { lockedAt: now, lockedBy: WORKER_ID, expiresAt: new Date(now.getTime() + LOCK_TTL_MS) } },
-      { upsert: true, new: true, rawResult: true }
-    );
-  } catch (lockError: any) {
-    if (lockError.code === 11000) return;
-    throw lockError;
-  }
+  const lock = await acquireSystemLock(LOCK_NAME, WORKER_ID, LOCK_TTL_MS);
+  if (!lock) return;
 
   try {
     const staleThreshold = new Date(now.getTime() - STALENESS_THRESHOLD_MS);
@@ -78,7 +70,7 @@ export const runHeartbeatSweep = async () => {
   } catch (err: any) {
     logger.error(`[Heartbeat] Sweep error: ${err.message}`);
   } finally {
-    await SystemLock.findOneAndDelete({ lockName: LOCK_NAME, lockedBy: WORKER_ID }).catch(() => {});
+    await lock.release();
   }
 };
 

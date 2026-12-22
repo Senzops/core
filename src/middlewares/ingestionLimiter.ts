@@ -36,7 +36,15 @@ export const requireIngestionQuota = async (req: Request, res: Response, next: N
       const possibleApiKey = serviceApiKey || logApiKey || vpsApiKey || queryApiKey || bodyApiKey || bearerToken;
 
       // Web Analytics uses webId directly in body or query
-      const webId = req.body?.webId || req.query?.webId;
+      // (a log line may carry its own, unrelated `webId` attribute of any type)
+      const rawWebId = req.body?.webId || req.query?.webId;
+      const webId = typeof rawWebId === 'string' ? rawWebId : undefined;
+
+      // From a body or query string this can be an object, which would reach the
+      // database as a query operator and match another tenant's service.
+      if (possibleApiKey && typeof possibleApiKey !== 'string') {
+        return res.status(401).json({ error: "Missing or invalid API Key or Web ID for telemetry ingestion." });
+      }
 
       const lookups: Promise<any>[] = [];
 

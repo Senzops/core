@@ -33,7 +33,7 @@ export const simulateExpressCall = async (
   return new Promise((resolve, reject) => {
     const req = {
       ownerId,
-      user: { uid: ownerId },
+      user: { uid: ownerId, isMcp: true },
       params,
       query,
       body: {},

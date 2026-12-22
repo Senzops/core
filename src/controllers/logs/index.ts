@@ -216,6 +216,8 @@ export const getTraceLogs = async (req: Request, res: Response, next: NextFuncti
 // still present, otherwise the masked prefix.
 export const getLogApiKey = async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // Demo mode is limited to GET because GET is assumed to be harmless; this one is not.
+    if ((req as any).user?.isDemo) return res.status(403).json({ error: 'Demo mode is Read-Only.' });
     const ownerId = (req as any).ownerId;
     let record: any = await LogApiKey.findOne({ ownerId, revokedAt: null }).sort({ createdAt: 1 });
 

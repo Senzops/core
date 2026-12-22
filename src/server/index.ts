@@ -145,6 +145,8 @@ import { getDashboardCapabilities } from '../controllers/dashboard/capabilities'
 import { shutdownQueues } from '../lib/queue';
 import { shutdownCache } from '../lib/cache';
 import { resolveWorkspace } from '../middlewares/orgAuth';
+import { enforceOrgPermissions } from '../middlewares/orgPermissions';
+import { assertEncryptionConfigured } from '../utils/crypto';
 import {
   createOrganization,
   listOrganizations,
@@ -178,6 +180,9 @@ import { importTelemetry } from '../controllers/data/importTelemetry';
 if (!process.env.MONGO_URI) {
   dotenv.config({ path: "src/config/.env" });
 }
+
+// Refuse to start rather than encrypt customer credentials with a public key.
+assertEncryptionConfigured();
 
 // --- Configuration ---
 const app = express();
@@ -359,6 +364,12 @@ const webApiLimiter = rateLimit({
 // Explicitly isolated and mounted FIRST to bypass standard user JWT logic.
 app.use('/api/mcp', mcpAgentRouter);
 
+// MCP clients probe these before connecting. Authentication is by API key, so
+// answer with a JSON 404 ("no OAuth here") instead of Express's HTML page.
+app.get(/^\/\.well-known\/(oauth-authorization-server|oauth-protected-resource|openid-configuration)(\/|$)/, (req, res) => {
+  res.status(404).json({ error: 'not_found', error_description: 'This server uses API keys, not OAuth.' });
+});
+
 // --- Routes Definition ---
 
 // 1. Ingestion API
@@ -387,6 +398,7 @@ apiRouter.use(authenticateUser);
 // a brand-new user has no document (and no subscription) to verify against.
 apiRouter.use(requireOtpVerified({ exempt: ['/user/sync'] }));
 apiRouter.use(resolveWorkspace);
+apiRouter.use(enforceOrgPermissions);
 apiRouter.post('/vps/register', apiLimiter, requireServiceQuota('Vps', 'Server'), registerVps);
 apiRouter.get('/vps/list', listVps);
 apiRouter.put('/vps/:id', updateVps);

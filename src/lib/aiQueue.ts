@@ -204,7 +204,7 @@ async function executeAnalysis(payload: AiAnalysisPayload): Promise<void> {
       const incident = await AlertIncident.findById(incidentId).lean();
       if (incident && incident.status !== 'resolved') {
         const policy = await AlertPolicy.findById(policyId)
-          .populate('destinations')
+          .populate({ path: 'destinations', match: { ownerId: incident.ownerId } })
           .lean();
 
         if (policy?.destinations?.length) {

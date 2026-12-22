@@ -71,11 +71,20 @@ const handleStreamable = async (req: Request, res: Response) => {
 };
 
 mcpAgentRouter.post('/', authenticateMcp, mcpRateLimiter, handleStreamable);
-// GET (server->client notification stream) and DELETE (session teardown) are
-// answered by the transport — in stateless mode it returns 405 for both, which
-// is spec-compliant.
-mcpAgentRouter.get('/', authenticateMcp, mcpRateLimiter, handleStreamable);
-mcpAgentRouter.delete('/', authenticateMcp, mcpRateLimiter, handleStreamable);
+// GET (server->client notification stream) and DELETE (session teardown) have no
+// meaning in stateless mode, and the spec's answer for "not offered" is 405.
+// This must be explicit: the SDK transport accepts the GET and holds a stream
+// open that never carries a byte, so the proxy in front of us kills it with an
+// HTML 524 after ~2 minutes and clients mark the whole server as failed.
+const methodNotAllowed = (req: Request, res: Response) => {
+  res.set('Allow', 'POST').status(405).json({
+    jsonrpc: '2.0',
+    error: { code: -32000, message: 'Method not allowed. Use POST.' },
+    id: null,
+  });
+};
+mcpAgentRouter.get('/', methodNotAllowed);
+mcpAgentRouter.delete('/', methodNotAllowed);
 
 // ===========================================================================
 // DEPRECATED TRANSPORT: HTTP+SSE (MCP spec 2024-11-05)

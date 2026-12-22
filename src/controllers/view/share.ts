@@ -6,6 +6,7 @@ import { DashboardShare, SHARE_SCOPE_TYPES, ShareScopeType } from '../../models/
 import { SavedView, ViewWidget } from '../../models/View';
 import { buildAndExecutePipeline } from './engine';
 import { getEffectivePermissions } from '../../middlewares/orgAuth';
+import { canReadTarget } from '../../middlewares/orgPermissions';
 import { OrgResource } from '../../models/Organization';
 import { logger } from '../../utils/logger';
 
@@ -45,13 +46,15 @@ const SCOPE_MODELS: Record<ShareScopeType, { model: mongoose.Model<any>; nameFie
 
 // Maps a share scope to the organization permission resource it falls under, so
 // org members without write access on that resource can't mint public links.
-// Scopes with no matching org resource (e.g. firebase) rely on workspace
-// membership alone, which resolveWorkspace already enforces.
-const SCOPE_ORG_RESOURCE: Partial<Record<ShareScopeType, OrgResource>> = {
+// Keep in step with RESOURCE_BY_SEGMENT in middlewares/orgPermissions.ts.
+const SCOPE_ORG_RESOURCE: Record<ShareScopeType, OrgResource> = {
   apm: 'apm',
   rum: 'rum',
   uptime: 'monitors',
   database: 'databases',
+  queue: 'tasks',
+  firebase: 'databases',
+  ai: 'mcp',
   task: 'tasks',
   web: 'web',
   vps: 'servers',
@@ -131,12 +134,11 @@ async function verifyResourceOwnership(scopeType: ShareScopeType, scopeId: strin
 }
 
 // In an org workspace, managing share links requires write access on the scope's
-// resource. Personal accounts and scopes without a mapped resource are allowed.
+// resource. Personal accounts are always allowed.
 function canManageShare(req: Request, scopeType: ShareScopeType): boolean {
   const orgContext = (req as any).orgContext;
   if (!orgContext) return true;
   const resource = SCOPE_ORG_RESOURCE[scopeType];
-  if (!resource) return true;
   const effective = getEffectivePermissions(orgContext.role, orgContext.permissions);
   return !!effective[resource]?.includes('write');
 }
@@ -188,6 +190,14 @@ export const createShare = async (req: Request, res: Response) => {
     const resource = await verifyResourceOwnership(body.scopeType, body.scopeId, ownerId);
     if (!resource) {
       return res.status(404).json({ error: 'Dashboard not found or you do not have access to it.' });
+    }
+
+    // A public link must not reveal telemetry its creator cannot read.
+    if (body.scopeType === 'savedview') {
+      const targets = await ViewWidget.distinct('target', { viewId: body.scopeId, ownerId });
+      if (!targets.every((target) => canReadTarget(req, target))) {
+        return res.status(403).json({ error: 'This view contains data your role cannot read, so you cannot share it.', code: 'PERMISSION_DENIED' });
+      }
     }
 
     // 2. Guard against unbounded link creation per dashboard.

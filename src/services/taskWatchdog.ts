@@ -1,7 +1,8 @@
 import mongoose from 'mongoose';
 import { CronExpressionParser } from 'cron-parser';
 import os from 'os';
-import { TaskSignature, TaskService, TaskRun, TaskMetric, SystemLock } from '../models/Task';
+import { TaskSignature, TaskService, TaskRun, TaskMetric } from '../models/Task';
+import { acquireSystemLock } from './systemLock';
 import { ErrorGroup, ErrorEvent, generateErrorFingerprint } from '../models/Error';
 import { logger } from '../utils/logger';
 import { getRetentionMs } from './retentionCache';
@@ -627,18 +628,10 @@ const runStrategy = async (
 export const runTaskWatchdogSweep = async () => {
   const now = new Date();
 
-  try {
-    await SystemLock.findOneAndUpdate(
-      { lockName: LOCK_NAME },
-      { $set: { lockedAt: now, lockedBy: WORKER_ID, expiresAt: new Date(now.getTime() + LOCK_TTL_MS) } },
-      { upsert: true, new: true, rawResult: true }
-    );
-  } catch (lockError: any) {
-    if (lockError.code === 11000) {
-      logger.debug('[Watchdog] Another pod holds the sweep lock. Skipping.');
-      return;
-    }
-    throw lockError;
+  const lock = await acquireSystemLock(LOCK_NAME, WORKER_ID, LOCK_TTL_MS);
+  if (!lock) {
+    logger.debug('[Watchdog] Another worker holds the sweep lock. Skipping.');
+    return;
   }
 
   const startTime = Date.now();
@@ -690,6 +683,6 @@ export const runTaskWatchdogSweep = async () => {
   } catch (error) {
     logger.error('[Watchdog] Fatal sweep error:', error);
   } finally {
-    await SystemLock.findOneAndDelete({ lockName: LOCK_NAME, lockedBy: WORKER_ID }).catch(() => {});
+    await lock.release();
   }
 };

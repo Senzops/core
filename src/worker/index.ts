@@ -12,12 +12,17 @@ import { startFirebaseWorker } from './firebase';
 import { startHeartbeatWorker } from './heartbeat';
 import { startQueueWorkers } from './processors';
 import { shutdownQueues } from '../lib/queue';
+import { drainDeliveries } from '../services/deliveryQueue';
 import { createAiAnalysisWorker } from '../lib/aiQueue';
+import { assertEncryptionConfigured } from '../utils/crypto';
 import dotenv from 'dotenv';
 
 if (!process.env.MONGO_URI) {
   dotenv.config({ path: "src/config/.env" });
 }
+
+// Refuse to start rather than encrypt customer credentials with a public key.
+assertEncryptionConfigured();
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/senzor';
 
@@ -67,7 +72,8 @@ const initWorker = async () => {
     // 3. Handle graceful shutdown
     process.on('SIGTERM', async () => {
       logger.info('[Worker] Shutting down...');
-      await shutdownQueues();
+      // Containers are killed 10 seconds after SIGTERM by default.
+      await Promise.all([shutdownQueues(), drainDeliveries(8000)]);
       mongoose.connection.close();
       process.exit(0);
     });

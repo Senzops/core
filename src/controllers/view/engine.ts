@@ -15,7 +15,8 @@ import { RuntimeMetric } from '../../models/RuntimeMetric';
 import { WebEvent, Website } from '../../models/Web';
 import { FirebaseMetric, FirebaseService } from '../../models/Firebase';
 import { AiGeneration, AiSource } from '../../models/Ai';
-import { logger } from '../../utils/logger';
+import { HIDDEN_SERVICE_FIELDS, sanitizeMql } from '../../utils/mqlGuard';
+import { canReadTarget } from '../../middlewares/orgPermissions';
 import { resolveTimeRange, getEffectiveRetention, TimeRangeError } from '../../utils/timeRange';
 
 // --- Helpers ---
@@ -36,44 +37,6 @@ const getTargetModel = (target: string) => {
     case 'ai': return { model: AiGeneration, parentModel: AiSource, foreignKey: 'sourceId', timeField: 'timestamp' };
     default: return null;
   }
-};
-
-// SECURITY: Block malicious pipeline write operators
-const BLOCKED_OPERATORS = new Set([
-  '$where',
-  '$function',
-  '$out',
-  '$merge'
-]);
-
-export const sanitizeMql = (userQuery: any) => {
-  const query = userQuery || {};
-
-  const validate = (obj: any) => {
-    if (!obj) return;
-
-    if (Array.isArray(obj)) {
-      for (const item of obj) {
-        validate(item);
-      }
-      return;
-    }
-
-    if (typeof obj === 'object') {
-      for (const key of Object.keys(obj)) {
-
-        if (key.startsWith('$') && BLOCKED_OPERATORS.has(key)) {
-          logger.warn(`[AggEngine] Blocked unsafe operator: ${key}`);
-          throw new Error(`Unsafe operators detected in query: ${key}`);
-        }
-
-        validate(obj[key]);
-      }
-    }
-  };
-
-  validate(query);
-  return query;
 };
 
 // ============================================================================
@@ -138,11 +101,7 @@ export const buildAndExecutePipeline = async (
     // Strip secret/credential fields from the joined service so a user-authored
     // pipeline can never project them (and leak them through a shared view).
     pipeline.push({
-      $unset: [
-        'service.apiKey', 'service.encryptedConfig', 'service.encryptedUri',
-        'service.encryptedServiceAccount', 'service.connectionMeta',
-        'service.leasedBy', 'service.leaseExpiresAt'
-      ]
+      $unset: HIDDEN_SERVICE_FIELDS
     });
   }
 
@@ -178,6 +137,9 @@ export const getWidgetData = async (req: Request, res: Response, next: NextFunct
 
     const widget = await ViewWidget.findOne({ _id: id, ownerId }).lean();
     if (!widget) return res.status(404).json({ error: "Widget not found" });
+    if (!canReadTarget(req, widget.target)) {
+      return res.status(403).json({ error: 'Permission denied.', code: 'PERMISSION_DENIED' });
+    }
 
     const data = await buildAndExecutePipeline(
       ownerId, widget.target, { range: range as string, start: start as string, end: end as string }, widget.query
@@ -199,6 +161,9 @@ export const executeLivePreview = async (req: Request, res: Response, next: Next
 
     if (!target) {
       return res.status(400).json({ error: "Missing required builder parameters" });
+    }
+    if (!canReadTarget(req, target)) {
+      return res.status(403).json({ error: 'Permission denied.', code: 'PERMISSION_DENIED' });
     }
 
     const data = await buildAndExecutePipeline(

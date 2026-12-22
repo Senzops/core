@@ -64,22 +64,15 @@ export const getGlobalErrors = async (req: Request, res: Response, next: NextFun
     const groups = groupsRaw.map(mapErrorGroupDTO);
 
     // --- AGGREGATE GLOBAL TREND & STATS ---
-    let serviceIdsMatch = [];
-    if (reqServiceId) {
-      serviceIdsMatch = [new mongoose.Types.ObjectId(reqServiceId)];
-    } else {
-      // If no specific service is selected, aggregate across ALL services the user owns
-      const [userApms, userTasks, userRums] = await Promise.all([
-        ApmService.find({ ownerId }).select('_id').lean(),
-        TaskService.find({ ownerId }).select('_id').lean(),
-        RumService.find({ ownerId }).select('_id').lean() // NEW: Fetch RUM services
-      ]);
-      serviceIdsMatch = [
-        ...userApms.map(a => a._id),
-        ...userTasks.map(t => t._id),
-        ...userRums.map(r => r._id) // NEW: Merge RUM IDs
-      ];
-    }
+    // Error events carry no ownerId, so always start from the services this owner has.
+    const owned = await Promise.all([
+      ApmService.find({ ownerId }).select('_id').lean(),
+      TaskService.find({ ownerId }).select('_id').lean(),
+      RumService.find({ ownerId }).select('_id').lean(),
+    ]);
+    const serviceIdsMatch = owned.flat()
+      .map((service: any) => service._id)
+      .filter((id) => !reqServiceId || id.toString() === reqServiceId);
 
     const [trendRaw, eventStats, unresolvedCount] = await Promise.all([
       ErrorEvent.aggregate([

@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import { SavedView, ViewWidget } from '../../models/View';
 import { DashboardShare } from '../../models/DashboardShare';
+import { canReadTarget } from '../../middlewares/orgPermissions';
+import { sanitizeMql, UnsafeQueryError } from '../../utils/mqlGuard';
 
 // ============================================================================
 // 1. SAVED VIEWS (CANVAS)
@@ -85,6 +87,10 @@ export const createWidget = async (req: Request, res: Response, next: NextFuncti
   try {
     const ownerId = (req as any).ownerId;
     const { viewId, name, target, query, visualization, config } = req.body;
+    sanitizeMql(query);
+    if (!canReadTarget(req, target)) {
+      return res.status(403).json({ error: 'Permission denied.', code: 'PERMISSION_DENIED' });
+    }
 
     const view = await SavedView.findOne({ _id: viewId, ownerId });
     if (!view) return res.status(403).json({ error: "Invalid View ID" });
@@ -99,7 +105,10 @@ export const createWidget = async (req: Request, res: Response, next: NextFuncti
     await view.save();
 
     res.status(201).json({ widget, layout: view.layout });
-  } catch (error) { next(error); }
+  } catch (error) {
+    if (error instanceof UnsafeQueryError) return res.status(400).json({ error: error.message });
+    next(error);
+  }
 };
 
 export const updateWidget = async (req: Request, res: Response, next: NextFunction) => {
@@ -107,12 +116,16 @@ export const updateWidget = async (req: Request, res: Response, next: NextFuncti
     const ownerId = (req as any).ownerId;
     const { id } = req.params;
     const { name, target, query, visualization, config } = req.body;
+    if (query !== undefined) sanitizeMql(query);
 
     // 1. Fetch using .lean() to get pure BSON
     const widgetRaw = await ViewWidget.findOne({ _id: id, ownerId }).lean();
 
     if (!widgetRaw) {
       return res.status(404).json({ error: "Widget not found" });
+    }
+    if (!canReadTarget(req, target ?? widgetRaw.target)) {
+      return res.status(403).json({ error: 'Permission denied.', code: 'PERMISSION_DENIED' });
     }
 
     // 2. Clone it and apply mutations in memory
@@ -147,7 +160,10 @@ export const updateWidget = async (req: Request, res: Response, next: NextFuncti
     const updatedWidget = await ViewWidget.findById(id);
 
     res.json({ widget: updatedWidget });
-  } catch (error) { next(error); }
+  } catch (error) {
+    if (error instanceof UnsafeQueryError) return res.status(400).json({ error: error.message });
+    next(error);
+  }
 };
 
 export const deleteWidget = async (req: Request, res: Response, next: NextFunction) => {
