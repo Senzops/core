@@ -7,14 +7,18 @@ import path from 'path';
 
 let now = Number(process.env.CONTRACT_NOW);
 const setClock = (time: number) => { now = time; };
+// The load test needs a clock that runs: queue retries wait for it
+const startedAt = Number(process.env.CONTRACT_CLOCK_STARTED);
+const realNow = Date.now;
+const read = () => (startedAt ? Number(process.env.CONTRACT_NOW) + realNow() - startedAt : now);
 const OUTSIDE = process.env.CONTRACT_OUTSIDE!;
 const PORTS = new Set(process.env.CONTRACT_PORTS!.split(','));
 
 // A proxy, because libraries check the name and the prototype of Date
 globalThis.Date = new Proxy(Date, {
-  construct: (target, args, self) => Reflect.construct(target, args.length ? args : [now], self),
-  apply: (target) => new target(now).toString(),
-  get: (target, key) => (key === 'now' ? () => now : Reflect.get(target, key)),
+  construct: (target, args, self) => Reflect.construct(target, args.length ? args : [read()], self),
+  apply: (target) => new target(read()).toString(),
+  get: (target, key) => (key === 'now' ? read : Reflect.get(target, key)),
 });
 
 const isLocal = (host: unknown) => host === undefined || ['localhost', '127.0.0.1', '::1'].includes(String(host));

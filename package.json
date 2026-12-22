@@ -19,6 +19,7 @@
     "harness:check": "node harness/check.mjs",
     "harness:sync": "node harness/sync.mjs",
     "contract": "node --require ts-node/register/transpile-only src/tests/contract/run.ts",
+    "load": "node --require ts-node/register/transpile-only src/tests/contract/load.ts",
     "verify": "npm run -s verify:no-docker && npm run -s contract",
     "verify:no-docker": "npm run -s harness:check && npm run -s typecheck && npm run -s lint && npm test",
     "lint": "eslint src",

@@ -64,7 +64,13 @@ export const stop = () => {
   }
 };
 
-export const start = async (log: fs.WriteStream): Promise<Stack> => {
+interface Settings {
+  /** The clock runs, starting at NOW, instead of following the requests. */
+  clockRuns?: boolean;
+  mongoMemory?: string;
+}
+
+export const start = async (log: fs.WriteStream, { clockRuns = false, mongoMemory = '768m' }: Settings = {}): Promise<Stack> => {
   if (!DOCKER) throw new NoDockerError('Docker is not running');
 
   const run = (image: string, containerPort: number, args: string[], command: string[]) => {
@@ -73,7 +79,7 @@ export const start = async (log: fs.WriteStream): Promise<Stack> => {
     docker('run', '-d', '--rm', '--name', name, '-p', `127.0.0.1::${containerPort}`, ...args, image, ...command);
     return Number(docker('port', name, String(containerPort)).split(':').pop());
   };
-  const mongoPort = run('mongo:7.0', 27017, ['--memory', '768m', '--tmpfs', '/data/db'], ['--setParameter', 'ttlMonitorEnabled=false']);
+  const mongoPort = run('mongo:7.0', 27017, ['--memory', mongoMemory, '--tmpfs', '/data/db'], ['--setParameter', 'ttlMonitorEnabled=false']);
   const redisPort = run('redis:7-alpine', 6379, ['--memory', '128m'], ['redis-server', '--save', '', '--appendonly', 'no']);
 
   const stack: Stack = {
@@ -112,7 +118,7 @@ export const start = async (log: fs.WriteStream): Promise<Stack> => {
     RESEND_API_KEY: 're_contract', RESEND_FROM_EMAIL: 'contract@example.com', RESEND_BASE_URL: `http://127.0.0.1:${outsidePort}`,
     DODO_API_KEY: 'contract', DODO_WEBHOOK_SECRET: 'whsec_Y29udHJhY3Q=', DODO_ENV: 'test',
     PADDLE_API_KEY: 'contract', PADDLE_WEBHOOK_SECRET: 'contract', PADDLE_ENV: 'sandbox',
-    CONTRACT_NOW: String(NOW), CONTRACT_OUTSIDE: `http://127.0.0.1:${outsidePort}`,
+    CONTRACT_NOW: String(NOW), ...(clockRuns && { CONTRACT_CLOCK_STARTED: String(Date.now()) }), CONTRACT_OUTSIDE: `http://127.0.0.1:${outsidePort}`,
     CONTRACT_PORTS: [mongoPort, redisPort, outsidePort, serverPort].join(','),
   } as unknown as NodeJS.ProcessEnv;
 
