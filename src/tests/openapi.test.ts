@@ -202,6 +202,27 @@ test('the dashboard spec says correctly which routes need a login', async () => 
   }
 });
 
+test('an invitation can be read before signing in', async () => {
+  const { Organization, OrganizationInvitation } = await import('../models/Organization');
+  const answer = (value: unknown) => { const query: any = { select: () => query, lean: async () => value }; return query; };
+  const invitation = { email: 'a@example.com', role: 'member', orgId: 'o1', expiresAt: new Date(Date.now() + 60_000) };
+  const lookup = mock.method(OrganizationInvitation as any, 'findOne', () => answer(invitation));
+  mock.method(Organization as any, 'findById', () => answer({ name: 'Acme', slug: 'acme' }));
+  const url = `${base}/api/org/invitations/details`;
+
+  const found = await fetch(`${url}?token=abc`);
+  assert.equal(found.status, 200);
+  assert.deepEqual((await found.json() as any).organization, { name: 'Acme', slug: 'acme' });
+  assert.notEqual((lookup.mock.calls[0].arguments[0] as any).tokenHash, 'abc');
+
+  assert.equal((await fetch(url)).status, 400);
+  assert.equal((await fetch(`${url}?token[$ne]=x`)).status, 400);
+  invitation.expiresAt = new Date(0);
+  assert.equal((await fetch(`${url}?token=abc`)).status, 410);
+  mock.method(OrganizationInvitation as any, 'findOne', () => answer(null));
+  assert.equal((await fetch(`${url}?token=abc`)).status, 404);
+});
+
 test('no new dashboard route goes without a described body', () => {
   const operations = Object.values(dashboardSpec.paths).flatMap((path) => Object.values(path) as any[]);
   const missing = operations.filter((operation) => operation.description === NO_BODY_YET).length;

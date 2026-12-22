@@ -2555,6 +2555,30 @@
         }
       }
     },
+    "/api/org/invitations/details": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Get invitation details",
+        "security": [],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Shape not documented yet."
+          }
+        }
+      }
+    },
     "/api/data/import/telemetry": {
       "post": {
         "tags": [
@@ -2611,34 +2635,6 @@
             }
           }
         },
-        "responses": {
-          "default": {
-            "description": "Shape not documented yet."
-          }
-        }
-      }
-    },
-    "/api/org/invitations/details": {
-      "get": {
-        "tags": [
-          "Organizations"
-        ],
-        "summary": "Get invitation details",
-        "security": [
-          {
-            "login": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "token",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "default": {
             "description": "Shape not documented yet."

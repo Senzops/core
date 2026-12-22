@@ -846,6 +846,10 @@ webQueryRouter.get('/breakdown', apiBreakdown);
 webQueryRouter.get('/events', apiEvents);
 app.use('/api/v1/web', webApiLimiter, webApiKeyAuth, webQueryRouter);
 
+// The invitation page loads this before the visitor signs in, so it must stay above
+// dataImportRouter, which asks for a login on every /api path.
+app.get('/api/org/invitations/details', shareViewLimiter, getInvitationDetails);
+
 // Telemetry Import Router (separate from apiRouter for higher body limit)
 // Mounted before the apiRouter so it's matched first. Uses its own body parser
 // with a 50MB limit since telemetry payloads can be large.
@@ -856,9 +860,6 @@ dataImportRouter.use(requireOtpVerified());
 dataImportRouter.use(resolveWorkspace);
 dataImportRouter.post('/data/import/telemetry', dataImportLimiter, importTelemetry);
 app.use('/api', dataImportRouter);
-
-// Public Organization Routes (No Auth Required)
-app.get('/api/org/invitations/details', getInvitationDetails);
 
 // Mount Dashboard API SECOND.
 // This catches everything else starting with /api (like /api/vps/...)
