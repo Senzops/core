@@ -22,4 +22,5 @@ Status goes `todo` -> `in_progress` -> `review` -> `passing`. One feature is `in
 
 - `npm run verify` passes, or `progress.md` says exactly what fails
 - `feature_list.json` and `progress.md` match reality
+- This repository is public: security problems that are not fixed yet go in `SECURITY-NOTES.local.md` in the workspace root
 - No temporary files, debug output or secrets in `git status`

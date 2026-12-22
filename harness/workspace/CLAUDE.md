@@ -17,7 +17,7 @@ Observability SaaS, live at senzor.dev. Each folder is its own git repository.
 2. **Never lose customer data.** Nothing is dropped, sampled, shortened or overwritten without the user's explicit yes for that specific data.
 3. **Propose, then build.** Non-trivial work starts with a plan the user approves.
 4. **Use the workflow** in `backend/harness/README.md`: `planner`, then `developer`, then `reviewer`.
-5. Work on `dev`. Never create feature branches or worktree branches. Never commit, push, deploy or touch production data unless asked. Never read or print `.env*` values.
+5. Work on `dev`. Never create feature branches or worktree branches. Never push, deploy, run a migration or touch production data without explicit permission for that specific action. Never commit unless asked. Never read or print `.env*` values.
 6. Report what was run and what it returned. Say plainly what was not verified.
 
 Start at `backend/harness/progress.md`. Decisions are in `backend/docs/decisions/`.

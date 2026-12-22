@@ -48,12 +48,30 @@
       "status": "review",
       "evidence": "see progress.md"
     },
+    { "id": "hotfix-trace-scope", "phase": 0, "behavior": "APM trace errors, task run detail and RUM trace detail answer only for the caller's own services, in the API and MCP", "verify": "npm test: a test that fails on the old code for each route", "status": "review", "evidence": "npm run verify 99/99; the new test fails on 83c1df6; reviewer: ACCEPT" },
+    {
+      "id": "invitation-details-401",
+      "phase": 0,
+      "behavior": "Invited people can see their invitation before signing in",
+      "verify": "npm test: the route answers without a login, and every other route under /api still asks for one",
+      "status": "review",
+      "evidence": "npm run verify 109/109, aa65095"
+    },
+    {
+      "id": "openapi",
+      "phase": 1,
+      "behavior": "An OpenAPI spec generated from the Zod schemas, with Swagger UI: public for ingest and web analytics, one page at /docs, open to everyone",
+      "verify": "spec lists every route; CI fails on a breaking change",
+      "status": "review",
+      "evidence": "npm run verify; oasdiff 18/18 scenarios; the GitHub job has not run yet"
+    },
     {
       "id": "outbound-private-targets",
       "phase": 1,
       "behavior": "Uptime checks and agentless database/queue monitors cannot be used to probe our private network",
       "verify": "test per connector; first list production monitors that target private addresses, since blocking would stop them",
-      "status": "todo"
+      "status": "review",
+      "evidence": "49bdd3e; customerConnections.test.ts tries every driver against a listener on this machine"
     },
     {
       "id": "schema-tenant-scope",
@@ -90,30 +108,24 @@
       "phase": 1,
       "behavior": "Recorded response shapes for all routes fail the build when they change",
       "verify": "npm run verify, with MongoDB and Redis in Docker",
-      "status": "todo",
-      "needs": "Docker"
-    },
-    {
-      "id": "openapi",
-      "phase": 1,
-      "behavior": "An OpenAPI spec generated from the Zod schemas, with Swagger UI: public for ingest and web analytics, behind login for the dashboard",
-      "verify": "spec lists every route; CI fails on a breaking change",
-      "status": "todo"
+      "status": "review",
+      "evidence": "npm run contract: 21 suites, every route recorded; planted faults are caught"
     },
     {
       "id": "lint",
       "phase": 1,
       "behavior": "npm run lint works and blocks new problems without rewriting old code",
       "verify": "npm run lint",
-      "status": "todo"
+      "status": "review",
+      "evidence": "npm run lint passes, a planted problem fails"
     },
     {
       "id": "load-baseline",
       "phase": 1,
       "behavior": "A repeatable ingest load test with a recorded baseline",
       "verify": "script prints throughput, p99 and lost events",
-      "status": "todo",
-      "needs": "Docker"
+      "status": "review",
+      "evidence": "docs/load-baseline.md; a planted loss is reported"
     },
     {
       "id": "backup-restore",
