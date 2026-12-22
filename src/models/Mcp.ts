@@ -17,6 +17,12 @@ export interface IMcpApiKey extends Document {
    * from this value and clears it. New keys never populate this field.
    */
   key?: string;
+  /**
+   * User id of the member who created the key; an organization key can read
+   * what that member can currently read. Keys without it predate this field and
+   * keep full read access.
+   */
+  createdBy?: string;
   status: 'active' | 'revoked';
   lastUsedAt?: Date;
   createdAt: Date;
@@ -29,6 +35,7 @@ const McpApiKeySchema = new Schema<IMcpApiKey>({
   prefix: { type: String },
   // Legacy plaintext key — not selected by default; never set on new keys.
   key: { type: String, select: false },
+  createdBy: { type: String },
   status: { type: String, enum: ['active', 'revoked'], default: 'active' },
   lastUsedAt: { type: Date }
 }, { timestamps: true });

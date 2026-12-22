@@ -6,6 +6,7 @@ import { registerSenzorTools } from '../../mcp/tools';
 import { registerSenzorPrompts } from '../../mcp/prompts';
 import { registerSenzorResources } from '../../mcp/resources';
 import { logger } from '../../utils/logger';
+import type { McpCaller } from '../../mcp/registry';
 import { authenticateMcp } from '../../middlewares/mcpAuth';
 import { mcpRateLimiter } from '../../middlewares/mcpRateLimit';
 export const mcpAgentRouter = Router();
@@ -24,14 +25,17 @@ const SERVER_INFO = {
   }],
 };
 
+/** The owner and, for a role-limited key, the permissions set by authenticateMcp. */
+const callerOf = (req: Request): McpCaller => ({ ownerId: req.ownerId!, orgContext: req.orgContext });
+
 /** Build a fresh MCP server instance bound to a single owner's data. */
-const buildMcpServer = (ownerId: string): Server => {
+const buildMcpServer = (caller: McpCaller): Server => {
   const server = new Server(SERVER_INFO, {
     capabilities: { tools: {}, prompts: {}, resources: {} },
   });
-  registerSenzorTools(server, ownerId);
+  registerSenzorTools(server, caller);
   registerSenzorPrompts(server);
-  registerSenzorResources(server, ownerId);
+  registerSenzorResources(server, caller);
   return server;
 };
 
@@ -46,8 +50,7 @@ const buildMcpServer = (ownerId: string): Server => {
 // handed to the transport pre-parsed.
 // ===========================================================================
 const handleStreamable = async (req: Request, res: Response) => {
-  const ownerId = (req as any).ownerId;
-  const server = buildMcpServer(ownerId);
+  const server = buildMcpServer(callerOf(req));
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
 
   res.on('close', () => {
@@ -93,19 +96,19 @@ mcpAgentRouter.delete('/', methodNotAllowed);
 // use the Streamable HTTP endpoint above. Sessions are held in-process, so this
 // path is NOT multi-instance safe — acceptable for a deprecated shim.
 // ===========================================================================
-const activeSessions = new Map<string, { transport: SSEServerTransport, server: Server, ownerId: string }>();
+const activeSessions = new Map<string, { transport: SSEServerTransport, server: Server, caller: McpCaller }>();
 
 // 1. AI Connects to SSE
 mcpAgentRouter.get('/sse', authenticateMcp, mcpRateLimiter, async (req: Request, res: Response) => {
   try {
-    const ownerId = (req as any).ownerId;
-    const mcpServer = buildMcpServer(ownerId);
+    const caller = callerOf(req);
+    const mcpServer = buildMcpServer(caller);
 
     const transport = new SSEServerTransport("/api/mcp/messages", res);
     await mcpServer.connect(transport);
 
-    activeSessions.set(transport.sessionId, { transport, server: mcpServer, ownerId });
-    logger.info(`[MCP] AI connected (SSE) for owner: ${ownerId} (Session: ${transport.sessionId})`);
+    activeSessions.set(transport.sessionId, { transport, server: mcpServer, caller });
+    logger.info(`[MCP] AI connected (SSE) for owner: ${caller.ownerId} (Session: ${transport.sessionId})`);
 
     res.on('close', () => {
       activeSessions.delete(transport.sessionId);
@@ -137,7 +140,13 @@ mcpAgentRouter.post(['/messages', '/sse'], authenticateMcp, mcpRateLimiter, asyn
     if (!sessionId) return res.status(400).send("Missing sessionId");
 
     const session = activeSessions.get(sessionId);
-    if (!session) return res.status(404).send("MCP Session not found or expired");
+    // A session answers only to the owner and member that opened it, so nobody can
+    // act with, or change, the permissions of another member's session.
+    if (!session || session.caller.ownerId !== req.ownerId || session.caller.orgContext?.memberId !== req.orgContext?.memberId) {
+      return res.status(404).send("MCP Session not found or expired");
+    }
+    // Permissions are the member's current ones, so a role change applies here too.
+    session.caller.orgContext = req.orgContext;
 
     await session.transport.handlePostMessage(mcpReq, res);
   } catch (error) {

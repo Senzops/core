@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { McpUsage } from '../models/Mcp';
 import { getRetentionMs } from '../services/retentionCache';
+import type { OrgContext } from '../middlewares/orgAuth';
 
 // ============================================================================
 // MCP Registry — shared execution primitives
@@ -18,6 +19,12 @@ export interface JsonSchema {
   required?: string[];
 }
 
+/** Who an MCP request acts for. orgContext is set when the key is limited to a member's role. */
+export interface McpCaller {
+  ownerId: string;
+  orgContext?: OrgContext;
+}
+
 // --- 1. Express controller bridge ---------------------------------------------
 // Invokes a standard Express controller out-of-band (no real HTTP request) and
 // resolves with the status + JSON body it produced. The mock `res` supports the
@@ -26,13 +33,14 @@ export interface JsonSchema {
 // of failing with a cryptic "x is not a function" deep in a controller.
 export const simulateExpressCall = async (
   controller: Function,
-  ownerId: string,
+  { ownerId, orgContext }: McpCaller,
   params: Record<string, any> = {},
   query: Record<string, any> = {}
 ): Promise<{ status: number; data: any }> => {
   return new Promise((resolve, reject) => {
     const req = {
       ownerId,
+      orgContext,
       user: { uid: ownerId, isMcp: true },
       params,
       query,

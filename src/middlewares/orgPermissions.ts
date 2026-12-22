@@ -63,16 +63,37 @@ const isGranted = (orgContext: OrgContext, resource: OrgResource, action: OrgAct
   !!getEffectivePermissions(orgContext.role, orgContext.permissions)[resource]?.includes(action);
 
 /** Permission check for controllers whose resource depends on the request body. */
-export const hasOrgPermission = (req: Request, resource: OrgResource, action: OrgAction): boolean => {
+export const hasOrgPermission = (req: Pick<Request, 'orgContext'>, resource: OrgResource, action: OrgAction): boolean => {
   const orgContext = req.orgContext as OrgContext | undefined;
   return !orgContext || isGranted(orgContext, resource, action);
 };
 
 /** Custom queries can read any telemetry, so `views: read` alone is not enough. */
-export const canReadTarget = (req: Request, target: string): boolean => {
+export const canReadTarget = (req: Pick<Request, 'orgContext'>, target: string): boolean => {
   const resource = RESOURCE_BY_TARGET[target];
   // An unknown target reads nothing: the query engine rejects it.
   return !resource || hasOrgPermission(req, resource, 'read');
+};
+
+/**
+ * MCP tool name prefix -> the resource needed to call it; null is open to every
+ * member, as over HTTP.
+ */
+const RESOURCE_BY_TOOL_PREFIX: Record<string, OrgResource | null> = {
+  apm: 'apm', rum: 'rum', task: 'tasks', queue: 'tasks', logs: 'logs', error: 'errors', web: 'web',
+  uptime: 'monitors', vps: 'servers', firebase: 'databases', database: 'databases', alerts: 'alerts',
+  views: 'views', ai: 'mcp', billing: null, schema: null, platform: null,
+};
+
+/** undefined for a prefix that is not listed above. */
+export const mcpToolResource = (toolName: string): OrgResource | null | undefined =>
+  RESOURCE_BY_TOOL_PREFIX[toolName.split('_')[0]];
+
+/** MCP calls controllers directly, past enforceOrgPermissions. An unlisted prefix is refused. */
+export const canUseMcpTool = (caller: Pick<Request, 'orgContext'>, toolName: string): boolean => {
+  if (!caller.orgContext) return true;
+  const resource = mcpToolResource(toolName);
+  return resource === null || (!!resource && hasOrgPermission(caller, resource, 'read'));
 };
 
 /** POST endpoints that only read. */

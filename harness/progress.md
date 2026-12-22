@@ -6,7 +6,8 @@ _Rewritten at the end of each session. Last update: 2026-12-22._
 
 - **Phase 0 (hotfix)** and the **harness** are committed on `dev`, not pushed.
 - Production still runs `b4d6b21`, without the fixes.
-- `npm run verify` passes. The Planner accepted it on the third round. `schema-tenant-scope` and `mcp-roles` came out of the review and are separate items.
+- `npm run verify` passes. The Planner accepted it on the third round.
+- `schema-tenant-scope` and `mcp-roles`, which came out of that review, are done, reviewed and committed.
 
 ## Before deploying the hotfix
 
@@ -17,6 +18,7 @@ _Rewritten at the end of each session. Last update: 2026-12-22._
 5. Alert conditions and widgets using an operator outside the allow-list in `src/utils/mqlGuard.ts` stop evaluating, with a log line. Check stored queries first.
 6. `NODE_ENV` unset now counts as production, so installs outside Docker need `ENCRYPTION_KEY` too.
 7. Organization roles now apply: viewers cannot change anything, members cannot delete, and only owners can change billing.
+8. Release note (`mcp-roles`): new organization MCP keys read only what their creator can read, and stop working when the creator leaves. Existing keys are unchanged.
 
 ## Not verified
 
@@ -27,10 +29,12 @@ _Rewritten at the end of each session. Last update: 2026-12-22._
 
 - A database error during the 30-second terminal check can close a valid terminal; the user reconnects.
 - An owner with many flapping alerts on a dead webhook builds up a queue of their own late notifications. Others are unaffected.
+- The query editor samples task, queue, uptime, error and web data unsorted, so a brand-new custom field there can take a while to be listed. Queries on it work.
+- MCP keys created before `mcp-roles` keep full read access to their organization. Recreate them to limit them.
 
 ## Next
 
 1. Owner: review, push, deploy.
-2. `schema-tenant-scope` and `mcp-roles`.
+2. `workspace-id-case`: small, but needs a look at production data first.
 3. `contract-tests`: needs Docker (WSL2) on the development machine.
 4. Then `openapi`, `lint`, `load-baseline`, and `backup-restore` before any database work.

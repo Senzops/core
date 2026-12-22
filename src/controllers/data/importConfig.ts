@@ -779,6 +779,7 @@ export const importConfig = async (req: Request, res: Response, next: NextFuncti
         name: finalName,
         keyHash: hashApiKey(newApiKey),
         prefix: newApiKey.slice(0, 14),
+        createdBy: (req as any).user.uid,
         status: 'active',
       });
 

@@ -60,13 +60,22 @@
       "phase": 0,
       "behavior": "The query editor's field list comes from the owner's own data; today it samples every tenant, so custom attribute names are visible to others",
       "verify": "npm test: another owner's attribute name is absent",
-      "status": "todo"
+      "status": "review",
+      "evidence": "2026-12-22: npm run verify passes; all tests in security/schema.test.ts fail on the previous code. Planner review: only the unbounded cache needed a fix, done. Not run against a real MongoDB"
     },
     {
       "id": "mcp-roles",
       "phase": 0,
       "behavior": "MCP keys respect the role of the member who created them; today an organization's key reads everything the organization has",
       "verify": "npm test: a key of a member without logs access cannot search logs",
+      "status": "review",
+      "evidence": "2026-12-22: npm run verify passes; 7 of 8 tests in security/mcpRoles.test.ts fail on the previous code. Planner review: all 56 tools match their HTTP route. Not run against a real MongoDB or from an IDE client"
+    },
+    {
+      "id": "workspace-id-case",
+      "phase": 0,
+      "behavior": "One organization is one workspace: ownerId comes from the stored orgId, not from the letter case of the x-org-id header",
+      "verify": "npm test: an upper-case x-org-id gives the same ownerId. First check that no production data is stored under a variant",
       "status": "todo"
     },
     {

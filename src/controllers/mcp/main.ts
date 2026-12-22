@@ -28,6 +28,7 @@ export const createMcpKey = async (req: Request, res: Response, next: NextFuncti
       name,
       keyHash: hashApiKey(rawKey),
       prefix: rawKey.slice(0, 14),
+      createdBy: (req as any).user.uid,
       status: 'active',
     });
 

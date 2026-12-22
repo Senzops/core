@@ -4,7 +4,9 @@ import {
   ListResourceTemplatesRequestSchema,
   ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import { simulateExpressCall, trackUsage } from "./registry";
+import { simulateExpressCall, trackUsage, type McpCaller } from "./registry";
+import { hasOrgPermission } from "../middlewares/orgPermissions";
+import type { OrgResource } from "../models/Organization";
 
 import { getDynamicSchema } from "../controllers/schema";
 import { getDashboardCapabilities } from "../controllers/dashboard/capabilities";
@@ -20,7 +22,7 @@ import { getIncidentDetail } from "../controllers/alerts";
 // workhorse for agents. Two kinds:
 //   * Static   — fixed URIs (schema, capabilities)
 //   * Templated — parameterized URIs (per-entity catalogs)
-// All reads are owner-scoped via the authenticated ownerId and metered like tools.
+// All reads are owner-scoped via the authenticated caller and metered like tools.
 // ============================================================================
 
 const MIME = "application/json";
@@ -55,6 +57,8 @@ interface ResourceTemplate {
   name: string;
   description: string;
   pattern: RegExp;
+  // Read permission the caller needs, as for the tools on the same data.
+  resource: OrgResource;
   // Build the (controller, params, query) call from the captured URI groups.
   resolve: (groups: string[]) => { controller: Function; params: Record<string, any>; query: Record<string, any> };
   track: string;
@@ -66,6 +70,7 @@ const RESOURCE_TEMPLATES: ResourceTemplate[] = [
     name: "APM Service Stats",
     description: "Performance aggregations (latency, RPS, error rate) for an APM service over the last 24h.",
     pattern: /^senzor:\/\/apm\/([^/]+)\/stats$/,
+    resource: "apm",
     resolve: ([serviceId]) => ({ controller: getApmStats, params: { id: decodeURIComponent(serviceId) }, query: { range: "24h" } }),
     track: "resource:apm_stats",
   },
@@ -74,12 +79,13 @@ const RESOURCE_TEMPLATES: ResourceTemplate[] = [
     name: "Incident Detail",
     description: "Full detail of a single alert incident: triggering condition, policy, severity, timeline and metadata.",
     pattern: /^senzor:\/\/incidents\/([^/]+)$/,
+    resource: "alerts",
     resolve: ([incidentId]) => ({ controller: getIncidentDetail, params: { id: decodeURIComponent(incidentId) }, query: {} }),
     track: "resource:incident",
   },
 ];
 
-export const registerSenzorResources = (server: Server, ownerId: string) => {
+export const registerSenzorResources = (server: Server, caller: McpCaller) => {
   server.setRequestHandler(ListResourcesRequestSchema, async () => ({
     resources: STATIC_RESOURCES.map(({ uri, name, description }) => ({ uri, name, description, mimeType: MIME })),
   }));
@@ -99,8 +105,11 @@ export const registerSenzorResources = (server: Server, ownerId: string) => {
     const resolved = resolveUri(uri);
     if (!resolved) throw new Error(`Resource not found: ${uri}`);
 
-    trackUsage(ownerId, resolved.track);
-    const result = await simulateExpressCall(resolved.controller, ownerId, resolved.params, resolved.query);
+    trackUsage(caller.ownerId, resolved.track);
+    if (resolved.resource && !hasOrgPermission(caller, resolved.resource, "read")) {
+      throw new Error(`Permission denied: reading ${uri} needs 'read' permission on '${resolved.resource}'.`);
+    }
+    const result = await simulateExpressCall(resolved.controller, caller, resolved.params, resolved.query);
 
     if (result.status >= 400) {
       throw new Error(`Resource read failed (${result.status}): ${JSON.stringify(result.data)}`);
@@ -113,14 +122,14 @@ export const registerSenzorResources = (server: Server, ownerId: string) => {
 };
 
 const resolveUri = (uri: string):
-  | { controller: Function; params: Record<string, any>; query: Record<string, any>; track: string }
+  | { controller: Function; params: Record<string, any>; query: Record<string, any>; track: string; resource?: OrgResource }
   | null => {
   const staticRes = STATIC_RESOURCES.find((r) => r.uri === uri);
   if (staticRes) return { controller: staticRes.controller, params: {}, query: {}, track: staticRes.track };
 
   for (const tmpl of RESOURCE_TEMPLATES) {
     const match = uri.match(tmpl.pattern);
-    if (match) return { ...tmpl.resolve(match.slice(1)), track: tmpl.track };
+    if (match) return { ...tmpl.resolve(match.slice(1)), track: tmpl.track, resource: tmpl.resource };
   }
   return null;
 };

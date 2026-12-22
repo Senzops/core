@@ -147,5 +147,5 @@ test('webhook secrets are shown only to members who can edit alerts', async () =
 
   const redacted = { webhookUrl: 'https://hooks.example.com/…' };
   assert.deepEqual((await call(listDestinations, { user: { uid: 'demo', isDemo: true } })).body.destinations[0].config, redacted);
-  assert.deepEqual((await simulateExpressCall(listDestinations, 'alice')).data.destinations[0].config, redacted);
+  assert.deepEqual((await simulateExpressCall(listDestinations, { ownerId: 'alice' })).data.destinations[0].config, redacted);
 });
