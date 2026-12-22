@@ -1,0 +1,167 @@
+{
+  "features": [
+    {
+      "id": "hotfix-access",
+      "phase": 0,
+      "behavior": "Demo sessions get no terminal, ingest key or foreign organization; terminals need ownership, second factor and server write access, and close within 30 s of losing it; organization roles are enforced on every dashboard route and on the telemetry a query targets; nobody grants a permission they lack",
+      "verify": "npm test (terminal, socket, orgAccess, tenantIsolation)",
+      "status": "review",
+      "evidence": "2026-12-22: tests pass; probe against the previous commit reached the agent, the new code refuses; Planner review accepted"
+    },
+    {
+      "id": "hotfix-queries",
+      "phase": 0,
+      "behavior": "User-written pipelines cannot read another collection or a monitor's credentials",
+      "verify": "npm test (mqlGuard, tenantIsolation)",
+      "status": "review",
+      "evidence": "2026-12-22: tests pass; all 84 dashboard templates still accepted; Planner review accepted"
+    },
+    {
+      "id": "hotfix-secrets",
+      "phase": 0,
+      "behavior": "Production needs ENCRYPTION_KEY; old values stay readable and can be re-encrypted; task and queue keys are never returned; webhooks cannot reach private addresses",
+      "verify": "npm test (crypto, payloads, safeHttp)",
+      "status": "review",
+      "evidence": "2026-12-22: tests pass; the re-encryption script has not been run against a database; Planner review accepted"
+    },
+    {
+      "id": "hotfix-reliability",
+      "phase": 0,
+      "behavior": "Job locks exclude a second worker; null latency is accepted; idle MCP clients see no error; an unresponsive webhook delays no other alert",
+      "verify": "npm test (systemLock, payloads, mcpTransport, alertDelivery)",
+      "status": "review",
+      "evidence": "2026-12-22: tests pass; behind a proxy that gives up on silent streams the old code yields 524, the new code 405. Lock test uses an in-memory stand-in for MongoDB; Planner review accepted"
+    },
+    {
+      "id": "hotfix-tenancy",
+      "phase": 0,
+      "behavior": "A silence only mutes its owner's alerts; ingest keys must be strings; error trends and alert destinations are limited to the owner; webhook secrets are hidden from viewers, demo visitors and MCP clients",
+      "verify": "npm test (tenantIsolation)",
+      "status": "review",
+      "evidence": "2026-12-22: tests pass; found by the Planner review; Planner review accepted"
+    },
+    {
+      "id": "harness",
+      "phase": 1,
+      "behavior": "Workspace rules, three agents, feature list and CI exist and are enforced",
+      "verify": "npm run verify; npm run harness:sync",
+      "status": "review",
+      "evidence": "see progress.md"
+    },
+    {
+      "id": "outbound-private-targets",
+      "phase": 1,
+      "behavior": "Uptime checks and agentless database/queue monitors cannot be used to probe our private network",
+      "verify": "test per connector; first list production monitors that target private addresses, since blocking would stop them",
+      "status": "todo"
+    },
+    {
+      "id": "schema-tenant-scope",
+      "phase": 0,
+      "behavior": "The query editor's field list comes from the owner's own data; today it samples every tenant, so custom attribute names are visible to others",
+      "verify": "npm test: another owner's attribute name is absent",
+      "status": "todo"
+    },
+    {
+      "id": "mcp-roles",
+      "phase": 0,
+      "behavior": "MCP keys respect the role of the member who created them; today an organization's key reads everything the organization has",
+      "verify": "npm test: a key of a member without logs access cannot search logs",
+      "status": "todo"
+    },
+    {
+      "id": "task-key-rotation",
+      "phase": 1,
+      "behavior": "A user can replace a service key without registering the service again",
+      "verify": "integration test: old key refused, new key accepted, history kept",
+      "status": "todo"
+    },
+    {
+      "id": "contract-tests",
+      "phase": 1,
+      "behavior": "Recorded response shapes for all routes fail the build when they change",
+      "verify": "npm run verify, with MongoDB and Redis in Docker",
+      "status": "todo",
+      "needs": "Docker"
+    },
+    {
+      "id": "openapi",
+      "phase": 1,
+      "behavior": "An OpenAPI spec generated from the Zod schemas, with Swagger UI: public for ingest and web analytics, behind login for the dashboard",
+      "verify": "spec lists every route; CI fails on a breaking change",
+      "status": "todo"
+    },
+    {
+      "id": "lint",
+      "phase": 1,
+      "behavior": "npm run lint works and blocks new problems without rewriting old code",
+      "verify": "npm run lint",
+      "status": "todo"
+    },
+    {
+      "id": "load-baseline",
+      "phase": 1,
+      "behavior": "A repeatable ingest load test with a recorded baseline",
+      "verify": "script prints throughput, p99 and lost events",
+      "status": "todo",
+      "needs": "Docker"
+    },
+    {
+      "id": "backup-restore",
+      "phase": 2,
+      "behavior": "A production backup restores to a separate database and matches",
+      "verify": "row counts and checksums per collection; required before any dual-write",
+      "status": "todo"
+    },
+    {
+      "id": "clickhouse-pilot",
+      "phase": 2,
+      "behavior": "taskruns served from ClickHouse with results equal to MongoDB; size and speed measured",
+      "verify": "comparison report with zero mismatches",
+      "status": "todo",
+      "needs": "Docker, backup-restore"
+    },
+    {
+      "id": "telemetry-migration",
+      "phase": 3,
+      "behavior": "APM, RUM, logs, errors, web and the rest served from ClickHouse, one domain at a time",
+      "verify": "docs/decisions/0002-no-data-loss.md, steps 1-6, per domain",
+      "status": "todo"
+    },
+    {
+      "id": "user-sql",
+      "phase": 3,
+      "behavior": "Users write SQL in widgets and alerts, isolated by the database itself",
+      "verify": "cross-tenant attack tests; limits enforced; docs/decisions/0003",
+      "status": "todo"
+    },
+    {
+      "id": "convert-stored-mql",
+      "phase": 3,
+      "behavior": "Every stored MQL query is converted and returns the same result as before",
+      "verify": "comparison report for all widgets and alert conditions; originals kept",
+      "status": "todo"
+    },
+    {
+      "id": "ingest-service",
+      "phase": 4,
+      "behavior": "Ingest runs separately with cached auth and quota, and shared state in Redis",
+      "verify": "1,000 requests/s sustained, p99 < 100 ms, <= 4 cores, nothing accepted is lost; otherwise propose Go",
+      "status": "todo"
+    },
+    {
+      "id": "fastify",
+      "phase": 4,
+      "behavior": "All routes run on Fastify",
+      "verify": "contract tests unchanged",
+      "status": "todo"
+    },
+    {
+      "id": "postgres",
+      "phase": 5,
+      "behavior": "Relational data lives in PostgreSQL and MongoDB is retired",
+      "verify": "counts and checksums match; restore tested; owner approves each drop",
+      "status": "todo"
+    }
+  ]
+}
