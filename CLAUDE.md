@@ -30,6 +30,7 @@ API, telemetry ingest and background workers. Express 4, Mongoose, BullMQ on Red
 - **Jobs that load every tenant's rows** must compare `ownerId` before one row affects another.
 - **User-written queries** go through `sanitizeMql` in `src/utils/mqlGuard.ts`, nowhere else.
 - **URLs supplied by customers** are requested with `sendToCustomerUrl` in `src/utils/safeHttp.ts`, never `fetch`.
+- **Connections to hosts that customers monitor** run inside `forCustomer` (`src/utils/customerConnections.ts`). Adapters in a registry already do.
 - **Secrets:** `select: false` on the schema field. Encrypted values use `src/utils/crypto.ts`.
 - **Single-run jobs** use `acquireSystemLock`. Its TTL must exceed the normal run time.
 - **Untrusted socket payloads** may be `null`. A throw in a socket handler kills the API process.

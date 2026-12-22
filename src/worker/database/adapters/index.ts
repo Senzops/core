@@ -3,13 +3,14 @@ import { mongoAdapter } from './mongo';
 import { postgresAdapter } from './postgres';
 import { mysqlAdapter } from './mysql';
 import { redisAdapter } from './redis';
+import { forCustomerAdapter } from '../../../utils/customerConnections';
 
 // Single source of truth mapping a database engine to its adapter.
 const REGISTRY: Record<DbType, DbAdapter> = {
-  mongodb: mongoAdapter,
-  postgresql: postgresAdapter,
-  mysql: mysqlAdapter,
-  redis: redisAdapter,
+  mongodb: forCustomerAdapter(mongoAdapter),
+  postgresql: forCustomerAdapter(postgresAdapter),
+  mysql: forCustomerAdapter(mysqlAdapter),
+  redis: forCustomerAdapter(redisAdapter),
 };
 
 export const getAdapter = (type: DbType): DbAdapter => {

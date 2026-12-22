@@ -4,6 +4,7 @@ import { URL } from 'url';
 import axios from 'axios';
 import { Monitor, MonitorRun, MonitorIncident } from '../models/Monitor';
 import { logger } from '../utils/logger';
+import { forCustomer } from '../utils/customerConnections';
 import { getRetentionMs } from '../services/retentionCache';
 
 const BATCH_SIZE = 50;
@@ -74,7 +75,7 @@ const performCheck = async (monitor: any) => {
   const body = monitor.body || undefined;
 
   try {
-    const res = await axios({
+    const res = await forCustomer(() => axios({
       method,
       url: monitor.url,
       timeout: TIMEOUT_MS,
@@ -82,7 +83,7 @@ const performCheck = async (monitor: any) => {
       data: method !== 'get' && method !== 'head' ? body : undefined,
       validateStatus: () => true,
       maxRedirects: 5,
-    });
+    }));
 
     latency = Date.now() - start;
     statusCode = res.status;
@@ -167,7 +168,7 @@ const performCheck = async (monitor: any) => {
       const shouldCheckSsl = !lastSslCheck || (Date.now() - new Date(lastSslCheck).getTime() > SSL_CHECK_INTERVAL_MS);
 
       if (shouldCheckSsl) {
-        const sslInfo = await probeSslCertificate(parsedUrl.hostname, Number(parsedUrl.port) || 443);
+        const sslInfo = await forCustomer(() => probeSslCertificate(parsedUrl.hostname, Number(parsedUrl.port) || 443));
         await Monitor.findByIdAndUpdate(monitor._id, { ssl: sslInfo });
       }
     }

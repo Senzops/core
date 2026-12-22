@@ -4,13 +4,14 @@ import { bullmqAdapter } from './bullmq';
 import { rabbitmqAdapter } from './rabbitmq';
 import { kafkaAdapter } from './kafka';
 import { sqsAdapter } from './sqs';
+import { forCustomerAdapter } from '../../../utils/customerConnections';
 
 // Single source of truth mapping a queue system to its adapter implementation.
 const REGISTRY: Record<QueueSystem, QueueAdapter> = {
-  bullmq: bullmqAdapter,
-  rabbitmq: rabbitmqAdapter,
-  kafka: kafkaAdapter,
-  sqs: sqsAdapter
+  bullmq: forCustomerAdapter(bullmqAdapter),
+  rabbitmq: forCustomerAdapter(rabbitmqAdapter),
+  kafka: forCustomerAdapter(kafkaAdapter),
+  sqs: forCustomerAdapter(sqsAdapter)
 };
 
 export const getAdapter = (system: QueueSystem): QueueAdapter => {

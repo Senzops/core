@@ -78,6 +78,9 @@ ENCRYPTION_KEY=
 
 # OPTIONAL (self-hosted only): let alert webhooks reach private addresses
 # ALLOW_PRIVATE_WEBHOOK_TARGETS=true
+# OPTIONAL: stop monitors from reaching private addresses. Set it when others can sign up.
+# npm run check:stored lists the monitors this would stop
+# BLOCK_PRIVATE_MONITOR_TARGETS=true
 
 # Demo User (firebaseUid)
 # OPTIONAL: Add when demo access required
