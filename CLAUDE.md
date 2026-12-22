@@ -8,6 +8,7 @@ API, telemetry ingest and background workers. Express 4, Mongoose, BullMQ on Red
 |---|---|
 | `npm run verify` | Harness check, types and tests. Must pass before work is called done. |
 | `npm test` | Tests only. No database or network needed. |
+| `npm run openapi` | Rewrites the spec behind `/docs`. Needed after changing a public route or its schema. |
 | `npm run dev` | API and worker. Needs `src/config/.env` (see README). |
 
 ## Where things are
@@ -15,6 +16,7 @@ API, telemetry ingest and background workers. Express 4, Mongoose, BullMQ on Red
 - `src/server/index.ts`: every route, in an order that matters (public routers mount before the authenticated one)
 - `src/worker/index.ts`: cron jobs and queue consumers, a separate process
 - `src/controllers/<domain>/`: `main` is CRUD, `ingest` is writes, `stats` is reads
+- `src/openapi/describe.ts`: what `/docs` says about each public route. A test compares it with the real routes and answers
 - `src/mcp/tools.ts`: MCP tools call the same controllers with a fake request, so a changed response changes MCP too
 - `docs/architecture.md`: how data flows, and what lives only in memory
 

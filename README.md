@@ -109,6 +109,9 @@ npm start
 
 ## **📚 API Endpoints**
 
+The public API (ingestion and web analytics) is documented at `/docs` on the running server.
+After changing one of those routes, its schema or `src/openapi/describe.ts`, run `npm run openapi` and commit `public.json`.
+
 ### **1. Server Management**
 
 _Headers:_ Authorization: Bearer \<firebase_id_token\>

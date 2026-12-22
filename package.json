@@ -13,6 +13,7 @@
     "migrate:dbmetrics": "ts-node-dev --transpile-only src/scripts/migrateDbMetricSemantics.ts",
     "rotate:encryption": "ts-node-dev --transpile-only src/scripts/reencryptSecrets.ts",
     "check:stored": "ts-node-dev --transpile-only src/scripts/checkStoredConfig.ts",
+    "openapi": "node --require ts-node/register/transpile-only src/openapi/generate.ts",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc.tsbuildinfo",
     "test": "node --require ts-node/register/transpile-only --test --test-force-exit \"src/tests/**/*.test.ts\"",
     "harness:check": "node harness/check.mjs",
@@ -28,6 +29,9 @@
     "start": "concurrently \"npm run start:server\" \"npm run start:worker\" --names \"API,WORKER\"",
     "migrate:dbmetrics:apply": "ts-node-dev --transpile-only src/scripts/migrateDbMetricSemantics.ts --apply",
     "test:db": "ts-node-dev --transpile-only src/tests/dbMonitoring.test.ts"
+  },
+  "scarfSettings": {
+    "enabled": false
   },
   "dependencies": {
     "@aws-sdk/client-sqs": "^3.1072.0",
@@ -61,6 +65,7 @@
     "resend": "^6.9.4",
     "socket.io": "^4.8.3",
     "source-map": "^0.6.1",
+    "swagger-ui-dist": "5.36.0",
     "ua-parser-js": "^2.0.6",
     "winston": "^3.11.0",
     "zod": "^3.22.4"
@@ -75,6 +80,7 @@
     "@types/pg": "^8.20.0",
     "concurrently": "^9.2.1",
     "ts-node-dev": "^2.0.0",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "zod-to-json-schema": "3.25.2"
   }
 }

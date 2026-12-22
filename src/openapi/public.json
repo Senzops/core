@@ -1,0 +1,5050 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Senzor API",
+    "version": "1.0.0",
+    "description": "Send telemetry to Senzor and read your web analytics."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Ingestion",
+      "description": "Used by the Senzor SDKs and agents."
+    },
+    {
+      "name": "OpenTelemetry",
+      "description": "For applications that already use OpenTelemetry."
+    },
+    {
+      "name": "Web analytics",
+      "description": "Read the statistics of a website."
+    }
+  ],
+  "paths": {
+    "/api/ingest/stats": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Send server metrics",
+        "description": "Used by the server agent. Up to 1 MB per request and 60 requests per minute per IP address.",
+        "security": [
+          {
+            "serverId": [],
+            "apiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "metrics": {
+                    "type": "object",
+                    "properties": {
+                      "os": {
+                        "type": "object",
+                        "properties": {
+                          "platform": {
+                            "type": "string"
+                          },
+                          "distro": {
+                            "type": "string"
+                          },
+                          "hostname": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "platform",
+                          "distro",
+                          "hostname"
+                        ]
+                      },
+                      "cpu": {
+                        "type": "object",
+                        "properties": {
+                          "usagePercent": {
+                            "type": "number"
+                          },
+                          "cores": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "usagePercent",
+                          "cores"
+                        ]
+                      },
+                      "memory": {
+                        "type": "object",
+                        "properties": {
+                          "total": {
+                            "type": "number"
+                          },
+                          "used": {
+                            "type": "number"
+                          },
+                          "usagePercent": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "total",
+                          "used",
+                          "usagePercent"
+                        ]
+                      },
+                      "disk": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "number"
+                            },
+                            "used": {
+                              "type": "number"
+                            },
+                            "usagePercent": {
+                              "type": "number"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "total",
+                            "used",
+                            "usagePercent",
+                            "name"
+                          ]
+                        },
+                        "default": []
+                      },
+                      "hardware": {
+                        "type": "object",
+                        "properties": {
+                          "temperature": {
+                            "type": "number",
+                            "default": 0
+                          },
+                          "powerDraw": {
+                            "type": "number",
+                            "default": 0
+                          }
+                        },
+                        "default": {
+                          "temperature": 0,
+                          "powerDraw": 0
+                        }
+                      },
+                      "gpus": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "model": {
+                              "type": "string"
+                            },
+                            "utilization": {
+                              "type": "number"
+                            },
+                            "temperature": {
+                              "type": "number"
+                            },
+                            "powerDraw": {
+                              "type": "number"
+                            },
+                            "vramUsed": {
+                              "type": "number"
+                            },
+                            "vramTotal": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "model",
+                            "utilization",
+                            "temperature",
+                            "powerDraw",
+                            "vramUsed",
+                            "vramTotal"
+                          ]
+                        },
+                        "default": []
+                      },
+                      "network": {
+                        "type": "object",
+                        "properties": {
+                          "bytesRecvSec": {
+                            "type": "number"
+                          },
+                          "bytesSentSec": {
+                            "type": "number"
+                          },
+                          "latencyMs": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "bytesRecvSec",
+                          "bytesSentSec"
+                        ]
+                      },
+                      "processes": {
+                        "type": "object",
+                        "properties": {
+                          "total": {
+                            "type": "number"
+                          },
+                          "running": {
+                            "type": "number"
+                          },
+                          "blocked": {
+                            "type": "number"
+                          },
+                          "sleeping": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "total",
+                          "running",
+                          "blocked",
+                          "sleeping"
+                        ]
+                      },
+                      "docker": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "type": "string"
+                            },
+                            "cpuPercent": {
+                              "type": "number"
+                            },
+                            "memoryUsage": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "state"
+                          ]
+                        },
+                        "default": []
+                      },
+                      "nginx": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "activeConnections": {
+                                "type": "number"
+                              },
+                              "accepts": {
+                                "type": "number"
+                              },
+                              "handled": {
+                                "type": "number"
+                              },
+                              "requests": {
+                                "type": "number"
+                              },
+                              "reading": {
+                                "type": "number"
+                              },
+                              "writing": {
+                                "type": "number"
+                              },
+                              "waiting": {
+                                "type": "number"
+                              },
+                              "reqPerSec": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "activeConnections",
+                              "accepts",
+                              "handled",
+                              "requests",
+                              "reading",
+                              "writing",
+                              "waiting",
+                              "reqPerSec"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "traefik": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "routers": {
+                                "type": "object",
+                                "properties": {
+                                  "total": {
+                                    "type": "number"
+                                  },
+                                  "active": {
+                                    "type": "number"
+                                  },
+                                  "failed": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "total",
+                                  "active",
+                                  "failed"
+                                ]
+                              },
+                              "services": {
+                                "type": "object",
+                                "properties": {
+                                  "total": {
+                                    "type": "number"
+                                  },
+                                  "active": {
+                                    "type": "number"
+                                  },
+                                  "failed": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "total",
+                                  "active",
+                                  "failed"
+                                ]
+                              },
+                              "middlewares": {
+                                "type": "object",
+                                "properties": {
+                                  "total": {
+                                    "type": "number"
+                                  },
+                                  "active": {
+                                    "type": "number"
+                                  },
+                                  "failed": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "total",
+                                  "active",
+                                  "failed"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "routers",
+                              "services",
+                              "middlewares"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "terminalEnabled": {
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "uptimeSeconds": {
+                        "type": "number"
+                      },
+                      "timestamp": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "os",
+                      "cpu",
+                      "memory",
+                      "network",
+                      "uptimeSeconds",
+                      "timestamp"
+                    ]
+                  }
+                },
+                "required": [
+                  "metrics"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted. Processing continues in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "ok"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`x-vps-id` or `x-api-key` is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown server or wrong key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the metrics do not match the schema, the body is not valid JSON or it is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/web": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Send a web analytics event",
+        "description": "A page view, a ping that extends the visit, or a custom event. `eventName` is required for custom events, which can carry up to 50 properties. Needs no key: `webId` names the website.\n\nUp to 1 MB per request and 200 requests per minute per IP address.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "webId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50
+                  },
+                  "visitorId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "sessionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "pageview",
+                      "ping",
+                      "event"
+                    ]
+                  },
+                  "eventName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "props": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 512
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "propertyNames": {
+                      "maxLength": 64
+                    }
+                  },
+                  "url": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "default": ""
+                  },
+                  "path": {
+                    "type": "string",
+                    "maxLength": 512,
+                    "default": "/"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 512,
+                    "default": "Unknown"
+                  },
+                  "referrer": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "default": "Direct"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "language": {
+                    "type": "string",
+                    "maxLength": 35
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 86400
+                  },
+                  "timezone": {
+                    "type": "string",
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "webId",
+                  "visitorId",
+                  "sessionId",
+                  "type"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted. Bots get the same answer but are not counted.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ok"
+              }
+            }
+          },
+          "400": {
+            "description": "The body does not match the schema. `details` lists the problems by field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`webId` is missing or unknown.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/apm": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Send application traces",
+        "description": "Traces, errors, logs and runtime metrics from a backend application. Older SDKs send a plain array of traces, which still works.\n\nUp to 5 MB per request and 1,000 requests per minute per IP address.",
+        "security": [
+          {
+            "serviceKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "parentTraceId": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "parentSpanId": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "method": {
+                          "type": "string"
+                        },
+                        "route": {
+                          "type": "string"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "integer"
+                        },
+                        "duration": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "ip": {
+                          "type": "string"
+                        },
+                        "userAgent": {
+                          "type": "string"
+                        },
+                        "spans": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "spanId": {
+                                "type": "string"
+                              },
+                              "parentSpanId": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "string"
+                              },
+                              "startTime": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "duration": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "status": {
+                                "type": "number"
+                              },
+                              "meta": {
+                                "type": "object",
+                                "additionalProperties": {}
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "type",
+                              "startTime",
+                              "duration"
+                            ]
+                          },
+                          "default": []
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "stack": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "message"
+                          ]
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "method",
+                        "route",
+                        "path",
+                        "status",
+                        "duration",
+                        "timestamp"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "traces": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "traceId": {
+                              "type": "string"
+                            },
+                            "parentTraceId": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "parentSpanId": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "method": {
+                              "type": "string"
+                            },
+                            "route": {
+                              "type": "string"
+                            },
+                            "path": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "type": "integer"
+                            },
+                            "duration": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "ip": {
+                              "type": "string"
+                            },
+                            "userAgent": {
+                              "type": "string"
+                            },
+                            "spans": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "spanId": {
+                                    "type": "string"
+                                  },
+                                  "parentSpanId": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "startTime": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "duration": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "status": {
+                                    "type": "number"
+                                  },
+                                  "meta": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "type",
+                                  "startTime",
+                                  "duration"
+                                ]
+                              },
+                              "default": []
+                            },
+                            "error": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "message": {
+                                  "type": "string"
+                                },
+                                "stack": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "message"
+                              ]
+                            },
+                            "timestamp": {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          },
+                          "required": [
+                            "method",
+                            "route",
+                            "path",
+                            "status",
+                            "duration",
+                            "timestamp"
+                          ]
+                        },
+                        "default": []
+                      },
+                      "errors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "errorClass": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "stackTrace": {
+                              "type": "string"
+                            },
+                            "traceId": {
+                              "type": "string"
+                            },
+                            "context": {},
+                            "timestamp": {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          },
+                          "required": [
+                            "errorClass",
+                            "message"
+                          ]
+                        },
+                        "default": []
+                      },
+                      "logs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "level": {
+                              "type": "string",
+                              "default": "info"
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "additionalProperties": {},
+                              "default": {}
+                            },
+                            "traceId": {
+                              "type": "string"
+                            },
+                            "runId": {
+                              "type": "string"
+                            },
+                            "spanId": {
+                              "type": "string"
+                            },
+                            "timestamp": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "message"
+                          ]
+                        },
+                        "default": []
+                      },
+                      "runtimeMetrics": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "timestamp": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "metrics": {
+                              "type": "object",
+                              "properties": {
+                                "eventLoop": {
+                                  "type": "object",
+                                  "properties": {
+                                    "lagMs": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "lagP50Ms": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "lagP99Ms": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "utilizationPercent": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "lagMs"
+                                  ]
+                                },
+                                "gc": {
+                                  "type": "object",
+                                  "properties": {
+                                    "totalDurationMs": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "totalCount": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "majorCount": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "minorCount": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "incrementalCount": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "weakCallbackCount": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "totalDurationMs",
+                                    "totalCount",
+                                    "majorCount",
+                                    "minorCount",
+                                    "incrementalCount",
+                                    "weakCallbackCount"
+                                  ]
+                                },
+                                "memory": {
+                                  "type": "object",
+                                  "properties": {
+                                    "heapUsedBytes": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "heapTotalBytes": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "externalBytes": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "arrayBuffersBytes": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "rssBytes": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "heapUsedPercent": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "heapUsedBytes",
+                                    "heapTotalBytes",
+                                    "externalBytes",
+                                    "arrayBuffersBytes",
+                                    "rssBytes",
+                                    "heapUsedPercent"
+                                  ]
+                                },
+                                "process": {
+                                  "type": "object",
+                                  "properties": {
+                                    "activeHandles": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "activeRequests": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "cpuUserUs": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "cpuSystemUs": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "uptimeSeconds": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "activeHandles",
+                                    "activeRequests",
+                                    "cpuUserUs",
+                                    "cpuSystemUs",
+                                    "uptimeSeconds"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "eventLoop",
+                                "gc",
+                                "memory",
+                                "process"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "timestamp",
+                            "metrics"
+                          ]
+                        },
+                        "default": []
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted. Processing continues in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "accepted"
+                    },
+                    "queuedTraces": {
+                      "type": "integer"
+                    },
+                    "queuedErrors": {
+                      "type": "integer"
+                    },
+                    "queuedLogs": {
+                      "type": "integer"
+                    },
+                    "queuedRuntimeMetrics": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "queuedTraces",
+                    "queuedErrors",
+                    "queuedLogs",
+                    "queuedRuntimeMetrics"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body does not match the schema. `details` lists what is wrong.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "issues": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {}
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "issues"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "details"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing or unknown.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key belongs to another kind of service.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/task": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Send task runs",
+        "description": "Runs, errors and logs of background jobs and cron tasks.\n\nUp to 5 MB per request and 1,000 requests per minute per IP address.",
+        "security": [
+          {
+            "serviceKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "runs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "runId": {
+                          "type": "string"
+                        },
+                        "taskName": {
+                          "type": "string"
+                        },
+                        "taskType": {
+                          "type": "string",
+                          "enum": [
+                            "cron",
+                            "queue",
+                            "pipeline",
+                            "custom"
+                          ],
+                          "default": "custom"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "success",
+                            "failed"
+                          ]
+                        },
+                        "duration": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "queueDelay": {
+                          "type": "number",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "attempts": {
+                          "type": "number",
+                          "exclusiveMinimum": true,
+                          "minimum": 0,
+                          "default": 1
+                        },
+                        "triggerTraceId": {
+                          "type": "string"
+                        },
+                        "metadata": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        },
+                        "resourceMetrics": {
+                          "type": "object",
+                          "properties": {
+                            "memoryDeltaBytes": {
+                              "type": "number"
+                            },
+                            "cpuUserUs": {
+                              "type": "number"
+                            },
+                            "cpuSystemUs": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "memoryDeltaBytes",
+                            "cpuUserUs",
+                            "cpuSystemUs"
+                          ]
+                        },
+                        "isDeadLetter": {
+                          "type": "boolean",
+                          "default": false
+                        },
+                        "spans": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "spanId": {
+                                "type": "string"
+                              },
+                              "parentSpanId": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "string"
+                              },
+                              "startTime": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "duration": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "status": {
+                                "type": "number"
+                              },
+                              "meta": {
+                                "type": "object",
+                                "additionalProperties": {}
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "type",
+                              "startTime",
+                              "duration"
+                            ]
+                          },
+                          "default": []
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "runId",
+                        "taskName",
+                        "status",
+                        "duration",
+                        "timestamp"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "errors": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "errorClass": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "stackTrace": {
+                          "type": "string"
+                        },
+                        "runId": {
+                          "type": "string"
+                        },
+                        "context": {},
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "errorClass",
+                        "message"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "logs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "level": {
+                          "type": "string",
+                          "default": "info"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "additionalProperties": {},
+                          "default": {}
+                        },
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "runId": {
+                          "type": "string"
+                        },
+                        "spanId": {
+                          "type": "string"
+                        },
+                        "timestamp": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "message"
+                      ]
+                    },
+                    "default": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted. Processing continues in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "accepted"
+                    },
+                    "queuedRuns": {
+                      "type": "integer"
+                    },
+                    "queuedLogs": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "queuedRuns",
+                    "queuedLogs"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body does not match the schema. `details` lists what is wrong.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "issues": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {}
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "issues"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "details"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing or unknown.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key belongs to another kind of service.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/ai": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Send AI traces",
+        "description": "LLM calls, tool calls, scores, errors and logs. Costs are calculated by Senzor, not taken from the request.\n\nUp to 5 MB per request and 1,000 requests per minute per IP address.",
+        "security": [
+          {
+            "serviceKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "aiTraces": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "apmTraceId": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "sessionId": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "userId": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "name": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "maxItems": 50,
+                          "default": []
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "ok",
+                            "error"
+                          ],
+                          "default": "ok"
+                        },
+                        "latencyMs": {
+                          "type": "number",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "metadata": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "traceId",
+                        "timestamp"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "aiGenerations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "generationId": {
+                          "type": "string"
+                        },
+                        "parentGenerationId": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "generation",
+                            "embedding",
+                            "agent",
+                            "tool",
+                            "mcp",
+                            "retrieval",
+                            "chain",
+                            "handoff",
+                            "reasoning",
+                            "guardrail",
+                            "span"
+                          ],
+                          "default": "generation"
+                        },
+                        "name": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "provider": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "operation": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "requestModel": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "responseModel": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "tokensIn": {
+                          "type": "number",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "tokensOut": {
+                          "type": "number",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "startTime": {
+                          "type": "number",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "latencyMs": {
+                          "type": "number",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "timeToFirstTokenMs": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "streaming": {
+                          "type": "boolean",
+                          "default": false
+                        },
+                        "params": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        },
+                        "finishReason": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "ok",
+                            "error"
+                          ],
+                          "default": "ok"
+                        },
+                        "statusCode": {
+                          "type": "number"
+                        },
+                        "errorType": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "errorMessage": {
+                          "type": "string",
+                          "maxLength": 2000
+                        },
+                        "input": {},
+                        "output": {},
+                        "toolCalls": {
+                          "type": "array"
+                        },
+                        "agent": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "role": {
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "step": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "tool": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "args": {},
+                            "result": {}
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "mcp": {
+                          "type": "object",
+                          "properties": {
+                            "server": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "transport": {
+                              "type": "string",
+                              "maxLength": 40
+                            },
+                            "method": {
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "toolName": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "resourceUri": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "required": [
+                            "server"
+                          ]
+                        },
+                        "handoff": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "to": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "reason": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "required": [
+                            "to"
+                          ]
+                        },
+                        "reasoningTokens": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "depth": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "metadata": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "traceId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "generationId",
+                        "timestamp",
+                        "traceId"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "aiScores": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "generationId": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        },
+                        "dataType": {
+                          "type": "string",
+                          "enum": [
+                            "numeric",
+                            "boolean",
+                            "categorical"
+                          ],
+                          "default": "numeric"
+                        },
+                        "value": {
+                          "type": "number",
+                          "default": 0
+                        },
+                        "stringValue": {
+                          "type": "string",
+                          "maxLength": 500
+                        },
+                        "comment": {
+                          "type": "string",
+                          "maxLength": 2000
+                        },
+                        "authorId": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "traceId",
+                        "name",
+                        "timestamp"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "errors": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "errorClass": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "stackTrace": {
+                          "type": "string"
+                        },
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "context": {},
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "errorClass",
+                        "message"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "logs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "level": {
+                          "type": "string",
+                          "default": "info"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "additionalProperties": {},
+                          "default": {}
+                        },
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "runId": {
+                          "type": "string"
+                        },
+                        "spanId": {
+                          "type": "string"
+                        },
+                        "timestamp": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "message"
+                      ]
+                    },
+                    "default": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted. Processing continues in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "accepted"
+                    },
+                    "queuedTraces": {
+                      "type": "integer"
+                    },
+                    "queuedGenerations": {
+                      "type": "integer"
+                    },
+                    "queuedScores": {
+                      "type": "integer"
+                    },
+                    "queuedErrors": {
+                      "type": "integer"
+                    },
+                    "queuedLogs": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "queuedTraces",
+                    "queuedGenerations",
+                    "queuedScores",
+                    "queuedErrors",
+                    "queuedLogs"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body does not match the schema. `details` lists what is wrong.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "issues": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {}
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "issues"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "details"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing or unknown.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key belongs to another kind of service.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/queue": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Send queue metrics",
+        "description": "Used by the queue collector. Up to 1,000 samples per request.\n\nUp to 1 MB per request and 1,000 requests per minute per IP address.",
+        "security": [
+          {
+            "serviceKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "samples": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "queueName": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 500
+                        },
+                        "depth": {
+                          "type": "object",
+                          "properties": {
+                            "waiting": {
+                              "type": "number",
+                              "default": 0
+                            },
+                            "active": {
+                              "type": "number",
+                              "default": 0
+                            },
+                            "delayed": {
+                              "type": "number",
+                              "default": 0
+                            },
+                            "prioritized": {
+                              "type": "number",
+                              "default": 0
+                            },
+                            "waitingChildren": {
+                              "type": "number",
+                              "default": 0
+                            },
+                            "paused": {
+                              "type": "number",
+                              "default": 0
+                            }
+                          },
+                          "default": {}
+                        },
+                        "pending": {
+                          "type": "number",
+                          "default": 0
+                        },
+                        "dlqDepth": {
+                          "type": "number",
+                          "default": 0
+                        },
+                        "completed": {
+                          "type": "number",
+                          "default": 0
+                        },
+                        "oldestWaitingAgeMs": {
+                          "type": "number",
+                          "default": 0
+                        },
+                        "oldestDelayedAgeMs": {
+                          "type": "number",
+                          "default": 0
+                        },
+                        "consumerCount": {
+                          "type": "number",
+                          "default": 0
+                        },
+                        "isPaused": {
+                          "type": "boolean",
+                          "default": false
+                        },
+                        "completedRate": {
+                          "type": "number"
+                        },
+                        "failedRate": {
+                          "type": "number"
+                        },
+                        "processedTotal": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "queueName"
+                      ]
+                    },
+                    "maxItems": 1000
+                  },
+                  "version": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "discovered": {
+                    "type": "number"
+                  },
+                  "truncated": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "samples"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted. Processing continues in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "accepted"
+                    },
+                    "queued": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "queued"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body does not match the schema. `details` lists what is wrong.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "issues": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {}
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "issues"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "details"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing or unknown.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key belongs to another kind of service.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/rum": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Send browser sessions",
+        "description": "Page loads, web vitals and errors from a browser. Requests from a page outside the domains set for the service are refused.\n\nUp to 1 MB per request and 1,000 requests per minute per IP address.",
+        "security": [
+          {
+            "serviceKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "traces": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "sessionId": {
+                          "type": "string"
+                        },
+                        "traceType": {
+                          "type": "string",
+                          "enum": [
+                            "initial_load",
+                            "route_change",
+                            "span_update"
+                          ]
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "referrer": {
+                          "type": "string",
+                          "default": ""
+                        },
+                        "vitals": {
+                          "type": "object",
+                          "properties": {
+                            "lcp": {
+                              "type": "number"
+                            },
+                            "inp": {
+                              "type": "number"
+                            },
+                            "cls": {
+                              "type": "number"
+                            },
+                            "fcp": {
+                              "type": "number"
+                            }
+                          },
+                          "default": {}
+                        },
+                        "timings": {
+                          "type": "object",
+                          "properties": {
+                            "dns": {
+                              "type": "number"
+                            },
+                            "tcp": {
+                              "type": "number"
+                            },
+                            "ssl": {
+                              "type": "number"
+                            },
+                            "ttfb": {
+                              "type": "number"
+                            },
+                            "domInteractive": {
+                              "type": "number"
+                            },
+                            "domComplete": {
+                              "type": "number"
+                            }
+                          },
+                          "default": {}
+                        },
+                        "frustration": {
+                          "type": "object",
+                          "properties": {
+                            "rageClicks": {
+                              "type": "number",
+                              "minimum": 0,
+                              "default": 0
+                            },
+                            "deadClicks": {
+                              "type": "number",
+                              "minimum": 0,
+                              "default": 0
+                            },
+                            "errorCount": {
+                              "type": "number",
+                              "minimum": 0,
+                              "default": 0
+                            }
+                          },
+                          "default": {
+                            "rageClicks": 0,
+                            "deadClicks": 0,
+                            "errorCount": 0
+                          }
+                        },
+                        "connectionType": {
+                          "type": "string"
+                        },
+                        "deviceMemory": {
+                          "type": "number"
+                        },
+                        "userAgent": {
+                          "type": "string",
+                          "maxLength": 1024
+                        },
+                        "spans": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "spanId": {
+                                "type": "string"
+                              },
+                              "parentSpanId": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "fetch",
+                                  "xhr",
+                                  "http",
+                                  "resource",
+                                  "long-task",
+                                  "longtask",
+                                  "click",
+                                  "custom",
+                                  "visibility",
+                                  "interaction",
+                                  "navigation_stage"
+                                ]
+                              },
+                              "method": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "number"
+                              },
+                              "size": {
+                                "type": "number"
+                              },
+                              "startTime": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "duration": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "meta": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "spanId",
+                              "name",
+                              "type",
+                              "startTime",
+                              "duration"
+                            ]
+                          },
+                          "default": []
+                        },
+                        "duration": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "traceId",
+                        "sessionId",
+                        "traceType",
+                        "url",
+                        "path",
+                        "duration",
+                        "timestamp"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "errors": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "errorClass": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "stackTrace": {
+                          "type": "string"
+                        },
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "context": {},
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "errorClass",
+                        "message"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "logs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "level": {
+                          "type": "string",
+                          "default": "info"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "additionalProperties": {},
+                          "default": {}
+                        },
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "runId": {
+                          "type": "string"
+                        },
+                        "spanId": {
+                          "type": "string"
+                        },
+                        "timestamp": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "message"
+                      ]
+                    },
+                    "default": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted. Processing continues in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "accepted"
+                    },
+                    "queuedTraces": {
+                      "type": "integer"
+                    },
+                    "queuedErrors": {
+                      "type": "integer"
+                    },
+                    "queuedLogs": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "queuedTraces",
+                    "queuedErrors",
+                    "queuedLogs"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body does not match the schema (`details` lists what is wrong), or the Origin header is not a valid address.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "issues": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {}
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "issues"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing or unknown.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key belongs to another kind of service, or the page is not on an allowed domain.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/rum/sourcemap": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Upload a source map",
+        "description": "Makes browser stack traces readable. A new upload for the same release and file replaces the old one. The latest 500 files of a service are kept.\n\nUp to 20 MB per request and 1,000 requests per minute per IP address.",
+        "security": [
+          {
+            "serviceKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fileName": {
+                    "type": "string",
+                    "description": "Name of the minified file. Folders are ignored."
+                  },
+                  "sourceMap": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    ],
+                    "description": "The source map, as JSON or as a string."
+                  },
+                  "release": {
+                    "type": "string",
+                    "default": "default",
+                    "description": "Cut after 100 characters."
+                  }
+                },
+                "required": [
+                  "fileName",
+                  "sourceMap"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Stored.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "fileName": {
+                      "type": "string"
+                    },
+                    "release": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "fileName",
+                    "release",
+                    "size"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`fileName` or `sourceMap` is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unknown key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The source map is over 8 MB after compression.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/logs": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Send logs",
+        "description": "One log entry, an array of entries, or one entry per line (NDJSON). The first 2,000 entries of a request are stored. NDJSON is read up to 5,000 lines, and lines that are not valid JSON are skipped without being counted.\n\nUp to 1 MB of JSON or 4 MB of NDJSON per request, and 1,000 requests per minute per IP address.",
+        "security": [
+          {
+            "logKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string",
+                        "description": "Cut after 50,000 characters. Without it, the whole entry is stored as the message."
+                      },
+                      "level": {
+                        "type": "string"
+                      },
+                      "severity": {
+                        "type": "string"
+                      },
+                      "severityNumber": {
+                        "type": "number"
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "description": "Defaults to the time of arrival."
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Where the log comes from, for example `nginx`."
+                      },
+                      "service": {
+                        "type": "string",
+                        "description": "Used as the source when `source` is not set."
+                      },
+                      "host": {
+                        "type": "string"
+                      },
+                      "environment": {
+                        "type": "string"
+                      },
+                      "traceId": {
+                        "type": "string"
+                      },
+                      "spanId": {
+                        "type": "string"
+                      }
+                    },
+                    "description": "Any other field is stored as an attribute."
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "Cut after 50,000 characters. Without it, the whole entry is stored as the message."
+                        },
+                        "level": {
+                          "type": "string"
+                        },
+                        "severity": {
+                          "type": "string"
+                        },
+                        "severityNumber": {
+                          "type": "number"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "description": "Defaults to the time of arrival."
+                        },
+                        "source": {
+                          "type": "string",
+                          "description": "Where the log comes from, for example `nginx`."
+                        },
+                        "service": {
+                          "type": "string",
+                          "description": "Used as the source when `source` is not set."
+                        },
+                        "host": {
+                          "type": "string"
+                        },
+                        "environment": {
+                          "type": "string"
+                        },
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "spanId": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Any other field is stored as an attribute."
+                    }
+                  }
+                ]
+              }
+            },
+            "application/x-ndjson": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string",
+                        "description": "Cut after 50,000 characters. Without it, the whole entry is stored as the message."
+                      },
+                      "level": {
+                        "type": "string"
+                      },
+                      "severity": {
+                        "type": "string"
+                      },
+                      "severityNumber": {
+                        "type": "number"
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "description": "Defaults to the time of arrival."
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Where the log comes from, for example `nginx`."
+                      },
+                      "service": {
+                        "type": "string",
+                        "description": "Used as the source when `source` is not set."
+                      },
+                      "host": {
+                        "type": "string"
+                      },
+                      "environment": {
+                        "type": "string"
+                      },
+                      "traceId": {
+                        "type": "string"
+                      },
+                      "spanId": {
+                        "type": "string"
+                      }
+                    },
+                    "description": "Any other field is stored as an attribute."
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "Cut after 50,000 characters. Without it, the whole entry is stored as the message."
+                        },
+                        "level": {
+                          "type": "string"
+                        },
+                        "severity": {
+                          "type": "string"
+                        },
+                        "severityNumber": {
+                          "type": "number"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "description": "Defaults to the time of arrival."
+                        },
+                        "source": {
+                          "type": "string",
+                          "description": "Where the log comes from, for example `nginx`."
+                        },
+                        "service": {
+                          "type": "string",
+                          "description": "Used as the source when `source` is not set."
+                        },
+                        "host": {
+                          "type": "string"
+                        },
+                        "environment": {
+                          "type": "string"
+                        },
+                        "traceId": {
+                          "type": "string"
+                        },
+                        "spanId": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Any other field is stored as an attribute."
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted. Processing continues in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "accepted"
+                    },
+                    "queuedLogs": {
+                      "type": "integer"
+                    },
+                    "dropped": {
+                      "type": "integer",
+                      "description": "Entries that were read but are over the limit of 2,000."
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "queuedLogs",
+                    "dropped"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The list of entries is empty.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing or unknown.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key is not a log ingestion key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/otlp/v1/traces": {
+      "post": {
+        "tags": [
+          "OpenTelemetry"
+        ],
+        "summary": "Send OpenTelemetry traces",
+        "description": "Accepts OTLP over HTTP as JSON. Protobuf is not supported, so set the exporter protocol to `http/json`.\n\nThe key decides which application, website or task service the data belongs to. Up to 10 MB per request and 2,000 requests per minute per IP address.\n\nBody format: [OTLP specification](https://opentelemetry.io/docs/specs/otlp/#otlphttp).",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resourceSpans": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  }
+                },
+                "required": [
+                  "resourceSpans"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted. Processing continues in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`resourceSpans` is missing or not an array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The Authorization header is missing or not a bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unknown key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/otlp/v1/logs": {
+      "post": {
+        "tags": [
+          "OpenTelemetry"
+        ],
+        "summary": "Send OpenTelemetry logs",
+        "description": "Accepts OTLP over HTTP as JSON. Protobuf is not supported, so set the exporter protocol to `http/json`.\n\nThe key decides which application, website or task service the data belongs to. Up to 10 MB per request and 2,000 requests per minute per IP address.\n\nBody format: [OTLP specification](https://opentelemetry.io/docs/specs/otlp/#otlphttp).",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resourceLogs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  }
+                },
+                "required": [
+                  "resourceLogs"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted. Processing continues in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`resourceLogs` is missing or not an array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The Authorization header is missing or not a bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "No active subscription, or the monthly ingestion limit is reached (`code` is then `QUOTA_EXCEEDED`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unknown key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error. Also returned when the body is not valid JSON or is over the size limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/web/overview": {
+      "get": {
+        "tags": [
+          "Web analytics"
+        ],
+        "summary": "Get totals",
+        "description": "Reads the website the key was created for. The range is limited by the retention of your plan. Up to 120 requests per minute per IP address.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "description": "Time range ending now. Ignored when `start` and `end` are both set.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "30m",
+                "1h",
+                "3h",
+                "6h",
+                "12h",
+                "24h",
+                "3d",
+                "7d"
+              ],
+              "default": "24h"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "description": "Start of the range, ISO 8601. Use together with `end`.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "description": "End of the range, ISO 8601.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "timeRange": {
+                      "type": "object",
+                      "properties": {
+                        "effectiveStart": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "effectiveEnd": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "maxRetentionDays": {
+                          "type": "number"
+                        },
+                        "granularity": {
+                          "type": "string",
+                          "enum": [
+                            "1m",
+                            "1h",
+                            "1d"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "effectiveStart",
+                        "effectiveEnd",
+                        "maxRetentionDays",
+                        "granularity"
+                      ]
+                    },
+                    "overview": {
+                      "type": "object",
+                      "properties": {
+                        "totalViews": {
+                          "type": "number"
+                        },
+                        "uniqueVisitors": {
+                          "type": "number"
+                        },
+                        "avgDuration": {
+                          "type": "number",
+                          "description": "Average visit, in seconds."
+                        },
+                        "bounceRate": {
+                          "type": "number",
+                          "description": "Percent of visits with a single page view."
+                        }
+                      },
+                      "required": [
+                        "totalViews",
+                        "uniqueVisitors",
+                        "avgDuration",
+                        "bounceRate"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "timeRange",
+                    "overview"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid range or dates.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key was sent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Invalid or revoked key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/web/timeseries": {
+      "get": {
+        "tags": [
+          "Web analytics"
+        ],
+        "summary": "Get views and visitors over time",
+        "description": "Reads the website the key was created for. The range is limited by the retention of your plan. Up to 120 requests per minute per IP address.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "description": "Time range ending now. Ignored when `start` and `end` are both set.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "30m",
+                "1h",
+                "3h",
+                "6h",
+                "12h",
+                "24h",
+                "3d",
+                "7d"
+              ],
+              "default": "24h"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "description": "Start of the range, ISO 8601. Use together with `end`.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "description": "End of the range, ISO 8601.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "Response format.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "timeRange": {
+                      "type": "object",
+                      "properties": {
+                        "effectiveStart": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "effectiveEnd": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "maxRetentionDays": {
+                          "type": "number"
+                        },
+                        "granularity": {
+                          "type": "string",
+                          "enum": [
+                            "1m",
+                            "1h",
+                            "1d"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "effectiveStart",
+                        "effectiveEnd",
+                        "maxRetentionDays",
+                        "granularity"
+                      ]
+                    },
+                    "series": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "time": {
+                            "type": "string"
+                          },
+                          "views": {
+                            "type": "number"
+                          },
+                          "visitors": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "time",
+                          "views",
+                          "visitors"
+                        ]
+                      },
+                      "description": "Periods without page views are left out."
+                    }
+                  },
+                  "required": [
+                    "timeRange",
+                    "series"
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "time,views,visitors"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid range or dates.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key was sent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Invalid or revoked key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/web/breakdown": {
+      "get": {
+        "tags": [
+          "Web analytics"
+        ],
+        "summary": "Get the top values of a dimension",
+        "description": "Reads the website the key was created for. The range is limited by the retention of your plan. Up to 120 requests per minute per IP address.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "description": "Time range ending now. Ignored when `start` and `end` are both set.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "30m",
+                "1h",
+                "3h",
+                "6h",
+                "12h",
+                "24h",
+                "3d",
+                "7d"
+              ],
+              "default": "24h"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "description": "Start of the range, ISO 8601. Use together with `end`.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "description": "End of the range, ISO 8601.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "dimension",
+            "in": "query",
+            "required": true,
+            "description": "What to group by.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "path",
+                "referrer",
+                "channel",
+                "country",
+                "region",
+                "city",
+                "browser",
+                "os",
+                "device",
+                "language",
+                "screen",
+                "event",
+                "utm_source",
+                "utm_medium",
+                "utm_campaign"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Most rows to return. Higher values are lowered to 500.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 50
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "Response format.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "timeRange": {
+                      "type": "object",
+                      "properties": {
+                        "effectiveStart": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "effectiveEnd": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "maxRetentionDays": {
+                          "type": "number"
+                        },
+                        "granularity": {
+                          "type": "string",
+                          "enum": [
+                            "1m",
+                            "1h",
+                            "1d"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "effectiveStart",
+                        "effectiveEnd",
+                        "maxRetentionDays",
+                        "granularity"
+                      ]
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "path",
+                        "referrer",
+                        "channel",
+                        "country",
+                        "region",
+                        "city",
+                        "browser",
+                        "os",
+                        "device",
+                        "language",
+                        "screen",
+                        "event",
+                        "utm_source",
+                        "utm_medium",
+                        "utm_campaign"
+                      ]
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "count": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "count"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "timeRange",
+                    "dimension",
+                    "results"
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "name,count"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid range or dates, or an unknown dimension (`validDimensions` then lists the valid ones).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "validDimensions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key was sent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Invalid or revoked key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/web/events": {
+      "get": {
+        "tags": [
+          "Web analytics"
+        ],
+        "summary": "Get the top custom events",
+        "description": "Reads the website the key was created for. The range is limited by the retention of your plan. Up to 120 requests per minute per IP address.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "description": "Time range ending now. Ignored when `start` and `end` are both set.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "30m",
+                "1h",
+                "3h",
+                "6h",
+                "12h",
+                "24h",
+                "3d",
+                "7d"
+              ],
+              "default": "24h"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "description": "Start of the range, ISO 8601. Use together with `end`.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "description": "End of the range, ISO 8601.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Most rows to return. Higher values are lowered to 500.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "Response format.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "timeRange": {
+                      "type": "object",
+                      "properties": {
+                        "effectiveStart": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "effectiveEnd": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "maxRetentionDays": {
+                          "type": "number"
+                        },
+                        "granularity": {
+                          "type": "string",
+                          "enum": [
+                            "1m",
+                            "1h",
+                            "1d"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "effectiveStart",
+                        "effectiveEnd",
+                        "maxRetentionDays",
+                        "granularity"
+                      ]
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "count": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "count"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "timeRange",
+                    "events"
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "name,count"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid range or dates.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key was sent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Invalid or revoked key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP address.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Too many requests, please try again later."
+              }
+            }
+          },
+          "500": {
+            "description": "Server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-service-api-key",
+        "description": "Key of the monitored service, shown when you create it."
+      },
+      "logKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-log-api-key",
+        "description": "Log ingestion key."
+      },
+      "serverId": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-vps-id",
+        "description": "Server ID."
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "Server key for server metrics, or a web analytics API key."
+      },
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Web analytics API key, or a service key for OpenTelemetry."
+      }
+    }
+  }
+}

@@ -175,6 +175,7 @@ import {
 import { previewConfigImport, importConfig } from '../controllers/data/importConfig';
 import { exportTelemetry } from '../controllers/data/exportTelemetry';
 import { importTelemetry } from '../controllers/data/importTelemetry';
+import { docsRouter } from './docs';
 
 
 if (!process.env.MONGO_URI) {
@@ -185,7 +186,7 @@ if (!process.env.MONGO_URI) {
 assertEncryptionConfigured();
 
 // --- Configuration ---
-const app = express();
+export const app = express();
 const httpServer = createServer(app);
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
@@ -863,6 +864,9 @@ app.get('/api/org/invitations/details', getInvitationDetails);
 // This catches everything else starting with /api (like /api/vps/...)
 // and applies the authenticateUser middleware.
 app.use('/api', apiRouter);
+
+// API docs (Public)
+app.use('/docs', docsRouter);
 
 // Health Check (Public)
 app.get('/health', (req, res) => res.send('Senzor Core: Online'));
