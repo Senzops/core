@@ -1,4 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
+import { customerHttpOptions } from '../../../utils/customerConnections';
 import { QueueAdapter, QueueSample, SampleOpts, SampleResult, TestResult, emptyDepth } from './types';
 
 // ============================================================================
@@ -29,7 +30,8 @@ const buildClient = (config: RabbitConfig): AxiosInstance =>
     timeout: REQUEST_TIMEOUT_MS,
     // Management API can return large payloads on big clusters.
     maxContentLength: 50 * 1024 * 1024,
-    maxBodyLength: 50 * 1024 * 1024
+    maxBodyLength: 50 * 1024 * 1024,
+    ...customerHttpOptions()
   });
 
 const queuesPath = (vhost?: string): string => {

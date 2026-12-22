@@ -227,8 +227,8 @@
     "mcpKeys": 0
    },
    "conflicts": {
-    "databaseServices": [
-     "alice db"
+    "servers": [
+     "alice server"
     ],
     "monitors": [
      "alice site check"
@@ -236,8 +236,8 @@
     "websites": [
      "alice site"
     ],
-    "servers": [
-     "alice server"
+    "taskServices": [
+     "alice jobs"
     ],
     "apmServices": [
      "alice api"
@@ -245,8 +245,8 @@
     "rumServices": [
      "alice shop"
     ],
-    "taskServices": [
-     "alice jobs"
+    "databaseServices": [
+     "alice db"
     ]
    },
    "quota": {
@@ -1086,8 +1086,8 @@
     "_type": "rum-metrics",
     "_serviceName": "alice shop",
     "_serviceId": "<id2>",
-    "timestamp": "2026-03-10T11:50:00.000Z",
     "serviceId": "<id2>",
+    "timestamp": "2026-03-10T11:50:00.000Z",
     "browsers": {
      "Mobile Safari": 1
     },
@@ -1202,9 +1202,9 @@
     "_type": "task-metrics",
     "_serviceName": "alice jobs",
     "_serviceId": "<id3>",
-    "timestamp": "2026-03-10T11:40:00.000Z",
-    "taskName": "send-invoices",
     "serviceId": "<id3>",
+    "taskName": "send-invoices",
+    "timestamp": "2026-03-10T11:40:00.000Z",
     "attemptsSum": 1,
     "durationMax": 900,
     "durationMin": 900,
@@ -1218,9 +1218,9 @@
     "_type": "task-metrics",
     "_serviceName": "alice jobs",
     "_serviceId": "<id3>",
-    "timestamp": "2026-03-10T12:05:00.000Z",
-    "taskName": "send-invoices",
     "serviceId": "<id3>",
+    "taskName": "send-invoices",
+    "timestamp": "2026-03-10T12:05:00.000Z",
     "attemptsSum": 3,
     "durationMax": 100,
     "durationMin": 100,
@@ -1234,8 +1234,8 @@
     "_type": "task-signatures",
     "_serviceName": "alice jobs",
     "_serviceId": "<id3>",
-    "taskName": "send-invoices",
     "serviceId": "<id3>",
+    "taskName": "send-invoices",
     "taskType": "queue",
     "lastRunAt": "2026-03-10T12:05:00.000Z",
     "lastStatus": "failed",
@@ -1798,8 +1798,8 @@
     "_type": "web-metrics",
     "_serviceName": "alice site",
     "_serviceId": "<id5>",
-    "webId": "<id5>",
     "timestamp": "2026-03-10T12:30:00.000Z",
+    "webId": "<id5>",
     "views": 5,
     "expiresAt": "2026-04-09T12:30:00.000Z",
     "paths": {

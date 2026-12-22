@@ -65,6 +65,9 @@ const RANDOM: [string, RegExp][] = [
   ['cursor', /eyJ[\w-]{20,}/g],
 ];
 
+/** For `until`: the time a key was last used is saved after the answer was sent. */
+export const used = (body: unknown) => /"lastUsedAt":"/.test(JSON.stringify(body));
+
 let requests = 0;
 
 export class Client {
@@ -247,8 +250,11 @@ const unfold = (value: any) => {
   return value;
 };
 
+/** Keeps the type of a value that varies, so that a missing or wrong one is still noticed. */
+const kindOf = (value: unknown) => (value === null ? null : `<${Array.isArray(value) ? 'array' : typeof value}>`);
+
 const mask = (value: any, fields: string[]): any => {
   if (value === null || typeof value !== 'object') return value;
   if (Array.isArray(value)) return value.map((item) => mask(item, fields));
-  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, fields.includes(key) ? '<varies>' : mask(item, fields)]));
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, fields.includes(key) ? kindOf(item) : mask(item, fields)]));
 };

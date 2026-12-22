@@ -1,5 +1,7 @@
 import { AsyncLocalStorage } from 'async_hooks';
 import dns from 'dns';
+import http from 'http';
+import https from 'https';
 import net from 'net';
 import { BlockedTargetError, isPublicAddress } from './safeHttp';
 
@@ -28,6 +30,14 @@ export const forCustomerAdapter = <T extends object>(adapter: T): T => Object.fr
   ]),
 ) as T;
 
+/**
+ * Settings for axios requests made for a customer. A proxy would open the
+ * connection itself, and a socket kept from an earlier request is not checked again.
+ */
+export const customerHttpOptions = () => (blocksPrivateTargets()
+  ? { proxy: false as const, httpAgent: new http.Agent({ keepAlive: false }), httpsAgent: new https.Agent({ keepAlive: false }) }
+  : {});
+
 const publicLookup: net.LookupFunction = (hostname, options, callback) => {
   dns.lookup(hostname, { ...options, all: true }, (error, addresses) => {
     if (error) return callback(error, '');
@@ -40,14 +50,14 @@ const publicLookup: net.LookupFunction = (hostname, options, callback) => {
   });
 };
 
-const connect = net.Socket.prototype.connect;
-net.Socket.prototype.connect = function (this: net.Socket, ...args: any[]) {
-  if (!customerWork.getStore()) return connect.apply(this, args as any);
+const connect = net.Socket.prototype.connect as (this: net.Socket, ...args: unknown[]) => net.Socket;
+net.Socket.prototype.connect = function (this: net.Socket, ...args: unknown[]) {
+  if (!customerWork.getStore()) return connect.apply(this, args);
 
   // net.connect() and tls.connect() pass a prepared [options, listener]
   const [first, ...rest] = Array.isArray(args[0]) ? args[0] : args;
   const listener = rest.find((arg) => typeof arg === 'function');
-  const options = typeof first === 'object' ? first
+  const options: Partial<net.TcpNetConnectOpts & net.IpcNetConnectOpts> = typeof first === 'object' ? first
     : /^\d+$/.test(String(first)) ? { port: Number(first), host: typeof rest[0] === 'string' ? rest[0] : undefined } : { path: first };
   const host = options.host ?? 'localhost';
 

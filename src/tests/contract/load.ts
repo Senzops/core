@@ -1,7 +1,7 @@
 // Sends a fixed amount of telemetry as fast as the server accepts it, and counts what was stored.
 //   npm run load              the amount below
 //   npm run load -- 3         three times as much
-// The numbers depend on the machine: compare only runs made on the same one. See docs/load-baseline.md
+// Compare two versions by running them one after the other on one machine. See docs/load-baseline.md
 import { randomBytes } from 'crypto';
 import fs from 'fs';
 import http from 'http';

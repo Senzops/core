@@ -60,14 +60,19 @@ const checkMonitored = async (addresses: string[]): Promise<void> => {
   }
 };
 
+/** The error of JSON.parse contains the start of the text. */
+const parseConfig = (text: string) => {
+  try { return JSON.parse(text); } catch { throw new Error('settings are not readable'); }
+};
+
 const MONITORS: typeof CHECKS = [
   { label: 'Uptime monitor', model: Monitor, filter: {}, field: 'url', check: (url) => checkMonitored([url]) },
   { label: 'Database', model: DatabaseService, filter: {}, field: 'encryptedUri', check: (uri) => checkMonitored([decrypt(uri)]) },
   {
     label: 'Queue', model: QueueSource, filter: { mode: { $ne: 'collector' }, encryptedConfig: { $type: 'string' } }, field: 'encryptedConfig',
     check: (stored) => {
-      const { uri, apiUrl, brokers } = JSON.parse(decrypt(stored));
-      return checkMonitored([uri, apiUrl, ...(brokers ?? [])].filter(Boolean));
+      const { uri, apiUrl, brokers } = parseConfig(decrypt(stored));
+      return checkMonitored([uri, apiUrl, ...(brokers ?? [])].filter((address) => typeof address === 'string'));
     },
   },
 ];

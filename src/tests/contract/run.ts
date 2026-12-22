@@ -92,6 +92,6 @@ const main = async () => {
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => { stop(); process.exit(1); });
 main().catch((error) => {
   console.error(error instanceof NoDockerError
-    ? 'Docker is not running. Start it, or run npm run verify:no-docker.' : error);
+    ? 'CONTRACT TESTS NOT RUN: Docker is not running. Start it, or run npm run verify:no-docker.' : error);
   return 1;
 }).then((code) => { stop(); process.exit(code); });

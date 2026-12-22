@@ -1,5 +1,5 @@
 // What is built on top of the telemetry: alerts, saved views, public links, MCP, exports.
-import { ago, type Client } from '../client';
+import { ago, used, type Client } from '../client';
 import {
   AI_TRACE, makeAi, makeApm, makeDatabase, makeFirebase, makeLogs, makeQueue, makeRum, makeTask, makeUptime, makeVps, makeWebsite, RUM_TRACE, TRACE,
 } from '../data';
@@ -111,6 +111,7 @@ export const shares = async (t: Client) => {
   };
   const ids: string[] = [];
   let previous = '';
+  let visits = 0;
   for (const [scopeType, [scopeId, paths]] of Object.entries(pages)) {
     const { share } = await t.post('/api/shares', { scopeType, scopeId, label: `public ${scopeType}`, defaultRange: '1h' }, { outsider: true });
     ids.push(share.id);
@@ -119,9 +120,11 @@ export const shares = async (t: Client) => {
     for (const path of paths) await t.get(`${base}/${path.replace('ID', scopeId)}${path.includes('?') ? '&' : '?'}range=1h`, { as: 'none' });
     // A link opens nothing but what it was made for
     if (previous) await t.get(`${base}/${previous}`, { as: 'none', expect: 403 });
+    visits += 1 + paths.length + (previous ? 1 : 0);
     previous = paths[0].replace('ID', scopeId);
   }
-  await t.get('/api/shares');
+  // Visits are counted after the answer was sent
+  await t.get('/api/shares', { until: ({ shares }) => shares.reduce((sum: number, { accessCount }: any) => sum + accessCount, 0) === visits });
   await t.get(`/api/shares?scopeType=apm&scopeId=${made.apm.id}`);
   await t.patch(`/api/shares/${ids[0]}`, { label: 'alice link', timeRangeMode: 'flexible' });
   await t.delete(`/api/shares/${ids[0]}`);
@@ -169,7 +172,7 @@ export const mcp = async (t: Client) => {
   }
   await call('tools/call', { name: 'apm_get_stats', arguments: { id: 'f'.repeat(24) } });
   await call('tools/list', {}, { 'x-mcp-api-key': 'wrong' }, 403);
-  await t.get('/api/mcp/keys');
+  await t.get('/api/mcp/keys', { until: used });
   await t.get('/api/mcp/usage?range=1h', { until: ({ totalQueries }) => totalQueries >= tools.length });
   await t.delete(`/api/mcp/keys/${keyId}`);
   await call('tools/list', {}, undefined, 403);

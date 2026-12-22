@@ -11,7 +11,7 @@
    "record": {
     "id": "<id1>",
     "name": "alice log key",
-    "prefix": "<varies>",
+    "prefix": "<string>",
     "scopes": [
      "ingest"
     ],
@@ -725,7 +725,7 @@
     {
      "id": "<id1>",
      "name": "alice log key",
-     "prefix": "<varies>",
+     "prefix": "<string>",
      "lastUsedAt": "2026-03-10T12:30:00.000Z"
     }
    ]
@@ -750,15 +750,15 @@
   "route": "GET /api/logs/key",
   "status": 200,
   "body": {
-   "key": "<varies>",
-   "prefix": "<varies>",
+   "key": "<string>",
+   "prefix": "<string>",
    "masked": true
   },
   "outsider": {
    "status": 200,
    "body": {
-    "key": "<varies>",
-    "prefix": "<varies>",
+    "key": "<string>",
+    "prefix": "<string>",
     "masked": false
    }
   },
@@ -773,7 +773,7 @@
     {
      "id": "<id1>",
      "name": "alice log key",
-     "prefix": "<varies>",
+     "prefix": "<string>",
      "scopes": [
       "ingest"
      ],
@@ -790,7 +790,7 @@
      {
       "id": "<id8>",
       "name": "Default Key",
-      "prefix": "<varies>",
+      "prefix": "<string>",
       "scopes": [
        "ingest"
       ],
@@ -949,7 +949,7 @@
    "record": {
     "id": "<id1>",
     "name": "alice log key",
-    "prefix": "<varies>",
+    "prefix": "<string>",
     "scopes": [
      "ingest"
     ],

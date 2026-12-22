@@ -10,7 +10,7 @@
    "_id": "<id12>",
    "name": "alice agent",
    "key": "sz_mcp_<key8>",
-   "prefix": "<varies>",
+   "prefix": "<string>",
    "createdAt": "2026-03-10T12:30:00.000Z"
   },
   "anonymous": 401
@@ -21783,14 +21783,14 @@
      {
       "type": "text",
       "text": {
-       "operations": "<varies>",
+       "operations": "<array>",
        "supported": true,
        "collectedAt": "2026-03-10T12:30:00.000Z"
       }
      }
     ],
     "structuredContent": {
-     "operations": "<varies>",
+     "operations": "<array>",
      "supported": true,
      "collectedAt": "2026-03-10T12:30:00.000Z"
     }
@@ -23858,7 +23858,7 @@
          "avgLatencyMs": 800
         }
        ],
-       "operations": "<varies>",
+       "operations": "<array>",
        "scores": [
         {
          "name": "helpful",
@@ -24483,7 +24483,7 @@
        "avgLatencyMs": 800
       }
      ],
-     "operations": "<varies>",
+     "operations": "<array>",
      "scores": [
       {
        "name": "helpful",
@@ -24596,8 +24596,8 @@
        "traces": [
         {
          "_id": "<id55>",
-         "traceId": "cccccccccccccccccccccccccccccccc",
          "sourceId": "<id4>",
+         "traceId": "cccccccccccccccccccccccccccccccc",
          "__v": 0,
          "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
          "createdAt": "2026-03-10T12:30:00.000Z",
@@ -24630,8 +24630,8 @@
      "traces": [
       {
        "_id": "<id55>",
-       "traceId": "cccccccccccccccccccccccccccccccc",
        "sourceId": "<id4>",
+       "traceId": "cccccccccccccccccccccccccccccccc",
        "__v": 0,
        "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
        "createdAt": "2026-03-10T12:30:00.000Z",
@@ -24688,8 +24688,8 @@
       "text": {
        "trace": {
         "_id": "<id55>",
-        "traceId": "cccccccccccccccccccccccccccccccc",
         "sourceId": "<id4>",
+        "traceId": "cccccccccccccccccccccccccccccccc",
         "__v": 0,
         "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "createdAt": "2026-03-10T12:30:00.000Z",
@@ -24851,8 +24851,8 @@
     "structuredContent": {
      "trace": {
       "_id": "<id55>",
-      "traceId": "cccccccccccccccccccccccccccccccc",
       "sourceId": "<id4>",
+      "traceId": "cccccccccccccccccccccccccccccccc",
       "__v": 0,
       "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "createdAt": "2026-03-10T12:30:00.000Z",
@@ -30723,7 +30723,7 @@
         }
        ],
        "totalCount": 17,
-       "currentMonthBytes": "<varies>",
+       "currentMonthBytes": "<number>",
        "maxIngestionBytes": 107374182400
       }
      }
@@ -30752,7 +30752,7 @@
       }
      ],
      "totalCount": 17,
-     "currentMonthBytes": "<varies>",
+     "currentMonthBytes": "<number>",
      "maxIngestionBytes": 107374182400
     }
    },
@@ -30788,7 +30788,7 @@
         "provider": "dodo",
         "billingInterval": "monthly",
         "startedAt": "2026-03-10T12:30:00.000Z",
-        "currentMonthBytes": "<varies>",
+        "currentMonthBytes": "<number>",
         "quotaResetAt": "2026-04-01T00:00:00.000Z",
         "billingCycleReset": "2026-04-01T00:00:00.000Z",
         "createdAt": "2026-03-10T12:30:00.000Z",
@@ -30817,7 +30817,7 @@
       "provider": "dodo",
       "billingInterval": "monthly",
       "startedAt": "2026-03-10T12:30:00.000Z",
-      "currentMonthBytes": "<varies>",
+      "currentMonthBytes": "<number>",
       "quotaResetAt": "2026-04-01T00:00:00.000Z",
       "billingCycleReset": "2026-04-01T00:00:00.000Z",
       "createdAt": "2026-03-10T12:30:00.000Z",
@@ -31190,7 +31190,7 @@
      "_id": "<id12>",
      "ownerId": "alice-mcp",
      "name": "alice agent",
-     "prefix": "<varies>",
+     "prefix": "<string>",
      "createdBy": "alice-mcp",
      "status": "active",
      "createdAt": "2026-03-10T12:30:00.000Z",

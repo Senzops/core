@@ -553,11 +553,6 @@
       "count": 6
     }
   },
-  "src/openapi/recorded.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/scripts/backfillLogApiKeys.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
@@ -679,11 +674,6 @@
   "src/utils/categorizeReferrers.ts": {
     "no-useless-assignment": {
       "count": 1
-    }
-  },
-  "src/utils/customerConnections.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 2
     }
   },
   "src/utils/dodoClient.ts": {

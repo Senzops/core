@@ -197,7 +197,7 @@
    "name": "alice direct",
    "system": "bullmq",
    "connection": {
-    "uri": "<varies>",
+    "uri": "<string>",
     "prefix": "{bull}"
    }
   },
@@ -208,7 +208,7 @@
    "name": "alice direct",
    "system": "bullmq",
    "mode": "agentless",
-   "discoveredQueues": "<varies>"
+   "discoveredQueues": "<number>"
   }
  },
  {
@@ -464,7 +464,7 @@
     "system": "bullmq",
     "mode": "agentless",
     "connectionMeta": {
-     "prefix": "<varies>"
+     "prefix": "<string>"
     },
     "queueFilter": [],
     "interval": 1,
@@ -582,7 +582,7 @@
     "system": "bullmq",
     "mode": "agentless",
     "connectionMeta": {
-     "prefix": "<varies>"
+     "prefix": "<string>"
     },
     "queueFilter": [],
     "interval": 1,

@@ -4,7 +4,7 @@ import { URL } from 'url';
 import axios from 'axios';
 import { Monitor, MonitorRun, MonitorIncident } from '../models/Monitor';
 import { logger } from '../utils/logger';
-import { forCustomer } from '../utils/customerConnections';
+import { customerHttpOptions, forCustomer } from '../utils/customerConnections';
 import { getRetentionMs } from '../services/retentionCache';
 
 const BATCH_SIZE = 50;
@@ -83,6 +83,7 @@ const performCheck = async (monitor: any) => {
       data: method !== 'get' && method !== 'head' ? body : undefined,
       validateStatus: () => true,
       maxRedirects: 5,
+      ...customerHttpOptions(),
     }));
 
     latency = Date.now() - start;

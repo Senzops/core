@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import net from 'node:net';
 import { after, afterEach, before, test } from 'node:test';
 import axios from 'axios';
+import http from 'node:http';
 import { getAdapter as databaseAdapter } from '../../worker/database/adapters';
 import { getAdapter as queueAdapter } from '../../worker/queue/adapters';
-import { forCustomer } from '../../utils/customerConnections';
+import { customerHttpOptions, forCustomer } from '../../utils/customerConnections';
 
 let connections = 0;
 let port: number;
@@ -25,8 +26,8 @@ const clients: Record<string, (host: string) => Promise<unknown>> = {
   rabbitmq: (host) => queueAdapter('rabbitmq').testConnection({ apiUrl: `http://${host}:${port}`, username: 'u', password: 'p' }),
   kafka: (host) => queueAdapter('kafka').testConnection({ brokers: [`${host}:${port}`] }),
   'kafka with TLS': (host) => queueAdapter('kafka').testConnection({ brokers: [`${host}:${port}`], ssl: true }),
-  http: (host) => forCustomer(() => axios.get(`http://${host}:${port}`)),
-  https: (host) => forCustomer(() => axios.get(`https://${host}:${port}`)),
+  http: (host) => forCustomer(() => axios.get(`http://${host}:${port}`, customerHttpOptions())),
+  https: (host) => forCustomer(() => axios.get(`https://${host}:${port}`, customerHttpOptions())),
 };
 
 for (const [name, connect] of Object.entries(clients)) {
@@ -42,6 +43,28 @@ for (const [name, connect] of Object.entries(clients)) {
     }
   });
 }
+
+test('neither a proxy nor an open socket gets around the check', async () => {
+  const server = http.createServer((_, res) => { res.end('private'); });
+  await new Promise<void>((resolve) => { server.listen(0, '127.0.0.1', resolve); });
+  const url = `http://127.0.0.1:${(server.address() as net.AddressInfo).port}/`;
+  try {
+    assert.equal((await axios.get(url)).data, 'private'); // Leaves a socket open in the shared agent
+    process.env.BLOCK_PRIVATE_MONITOR_TARGETS = 'true';
+    await assert.rejects(forCustomer(() => axios.get(url, customerHttpOptions())), /private/);
+
+    // A proxy that is allowed, asked for an address that is not
+    process.env.HTTP_PROXY = url;
+    assert.equal((await axios.get('http://10.0.0.1/')).data, 'private', 'axios uses the proxy');
+    const { proxy } = customerHttpOptions();
+    assert.equal(proxy, false);
+    await assert.rejects(forCustomer(() => axios.get('http://10.0.0.1/', customerHttpOptions())), /private/);
+  } finally {
+    delete process.env.HTTP_PROXY;
+    server.close();
+    server.closeAllConnections();
+  }
+});
 
 test('unix sockets are blocked, public names and our own connections are not', async () => {
   process.env.BLOCK_PRIVATE_MONITOR_TARGETS = 'true';

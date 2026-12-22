@@ -231,7 +231,7 @@
    "record": {
     "id": "<id2>",
     "name": "alice log key",
-    "prefix": "<varies>",
+    "prefix": "<string>",
     "scopes": [
      "ingest"
     ],

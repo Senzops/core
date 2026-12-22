@@ -5980,8 +5980,8 @@
    "traces": [
     {
      "_id": "<id44>",
-     "traceId": "cccccccccccccccccccccccccccccccc",
      "sourceId": "<id4>",
+     "traceId": "cccccccccccccccccccccccccccccccc",
      "__v": 0,
      "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
      "createdAt": "2026-03-10T12:30:00.000Z",
@@ -6124,8 +6124,8 @@
   "body": {
    "trace": {
     "_id": "<id44>",
-    "traceId": "cccccccccccccccccccccccccccccccc",
     "sourceId": "<id4>",
+    "traceId": "cccccccccccccccccccccccccccccccc",
     "__v": 0,
     "apmTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "createdAt": "2026-03-10T12:30:00.000Z",

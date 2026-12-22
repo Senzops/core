@@ -5574,10 +5574,10 @@
                           "_id": {
                             "type": "string"
                           },
-                          "traceId": {
+                          "sourceId": {
                             "type": "string"
                           },
-                          "sourceId": {
+                          "traceId": {
                             "type": "string"
                           },
                           "__v": {
@@ -6082,10 +6082,10 @@
                         "_id": {
                           "type": "string"
                         },
-                        "traceId": {
+                        "sourceId": {
                           "type": "string"
                         },
-                        "sourceId": {
+                        "traceId": {
                           "type": "string"
                         },
                         "__v": {
@@ -17893,7 +17893,7 @@
                   "type": "object",
                   "properties": {
                     "operations": {
-                      "type": "string"
+                      "type": "array"
                     },
                     "supported": {
                       "type": "boolean"
@@ -18022,7 +18022,7 @@
                       "type": "string"
                     },
                     "discoveredQueues": {
-                      "type": "string"
+                      "type": "number"
                     }
                   }
                 }
@@ -21545,10 +21545,10 @@
                           "_id": {
                             "type": "string"
                           },
-                          "fingerprint": {
+                          "ownerId": {
                             "type": "string"
                           },
-                          "ownerId": {
+                          "fingerprint": {
                             "type": "string"
                           },
                           "__v": {
@@ -21737,10 +21737,10 @@
                         "_id": {
                           "type": "string"
                         },
-                        "fingerprint": {
+                        "ownerId": {
                           "type": "string"
                         },
-                        "ownerId": {
+                        "fingerprint": {
                           "type": "string"
                         },
                         "__v": {
@@ -21931,10 +21931,10 @@
                         "_id": {
                           "type": "string"
                         },
-                        "fingerprint": {
+                        "ownerId": {
                           "type": "string"
                         },
-                        "ownerId": {
+                        "fingerprint": {
                           "type": "string"
                         },
                         "__v": {
@@ -24047,10 +24047,10 @@
                       "_id": {
                         "type": "string"
                       },
-                      "release": {
+                      "fileName": {
                         "type": "string"
                       },
-                      "fileName": {
+                      "release": {
                         "type": "string"
                       },
                       "createdAt": {
@@ -33228,7 +33228,7 @@
                     "conflicts": {
                       "type": "object",
                       "properties": {
-                        "databaseServices": {
+                        "servers": {
                           "type": "array",
                           "items": {
                             "type": "string"
@@ -33246,7 +33246,7 @@
                             "type": "string"
                           }
                         },
-                        "servers": {
+                        "taskServices": {
                           "type": "array",
                           "items": {
                             "type": "string"
@@ -33264,7 +33264,7 @@
                             "type": "string"
                           }
                         },
-                        "taskServices": {
+                        "databaseServices": {
                           "type": "array",
                           "items": {
                             "type": "string"

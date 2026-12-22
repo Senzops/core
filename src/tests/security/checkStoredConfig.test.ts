@@ -33,14 +33,15 @@ test('reports what this release refuses, without printing queries or URLs', asyn
   ]);
   store(QueueSource, [
     { _id: 'q1', encryptedConfig: encrypt(JSON.stringify({ brokers: ['93.184.216.34:9092', '127.0.0.1:9092'], password: 'SECRET' })) },
+    { _id: 'q3', encryptedConfig: encrypt('SECRET is not JSON') },
     { _id: 'q2', encryptedConfig: encrypt(JSON.stringify({ apiUrl: 'https://93.184.216.34', password: 'SECRET' })) },
   ]);
   const lines: string[] = [];
   mock.method(console, 'log', (line: string) => { lines.push(line); });
   assert.equal(await checkStoredConfig(), 4);
   const output = lines.join('\n');
-  for (const id of ['w2', 'c1', 'd2', 'd3', 'm2', 'b1', 'b2', 'q1']) assert.match(output, new RegExp(` ${id} `));
+  for (const id of ['w2', 'c1', 'd2', 'd3', 'm2', 'b1', 'b2', 'q1', 'q3']) assert.match(output, new RegExp(` ${id} `));
   for (const id of ['w1', 'w3', 'c2', 'd1', 'm1', 'b3', 'q2']) assert.doesNotMatch(output, new RegExp(` ${id} `));
-  assert.match(output, /4 monitors have a private or unknown address/);
+  assert.match(output, /5 monitors have a private or unknown address/);
   assert.doesNotMatch(output, /SEC/);
 });

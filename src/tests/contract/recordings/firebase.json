@@ -4,7 +4,7 @@
   "route": "POST /api/firebase/register",
   "sent": {
    "name": "alice firebase",
-   "serviceAccount": "<varies>",
+   "serviceAccount": "<string>",
    "interval": 15
   },
   "status": 201,
@@ -21,7 +21,7 @@
   "route": "POST /api/firebase/register",
   "sent": {
    "name": "alice",
-   "serviceAccount": "<varies>"
+   "serviceAccount": "<string>"
   },
   "status": 400,
   "body": {

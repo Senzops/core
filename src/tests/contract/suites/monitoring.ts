@@ -1,5 +1,5 @@
 // Everything that is monitored: created, fed, read, changed and deleted.
-import { ago, type Client } from '../client';
+import { ago, used, type Client } from '../client';
 import {
   AI_TRACE, log, makeAi, makeApm, makeDatabase, makeFirebase, makeLogs, makeQueue, makeRum, makeTask, makeUptime, makeVps, makeWebsite, RANGE, RUM_TRACE, TRACE, vpsStats,
 } from '../data';
@@ -59,7 +59,7 @@ export const web = async (t: Client) => {
   await t.get('/api/v1/web/breakdown?range=1h&dimension=path&format=csv', api);
   await t.get('/api/v1/web/events?range=1h', api);
   await t.get('/api/v1/web/overview?range=1h', { as: 'none', headers: { authorization: 'Bearer wrong' }, expect: 403 });
-  const [{ _id: keyId }] = await t.get(`/api/web/${id}/keys`);
+  const [{ _id: keyId }] = await t.get(`/api/web/${id}/keys`, { until: used });
   await t.delete(`/api/web/${id}/keys/${keyId}`);
   await t.get('/api/v1/web/overview?range=1h', { ...api, expect: 403 });
   await manage(t, '/api/web', id, { name: 'alice site 2' });
@@ -133,7 +133,7 @@ export const logs = async (t: Client) => {
   await t.get('/api/logs/export?range=1h&format=json');
   await t.get('/api/logs/ingest-stats');
   await t.get('/api/logs/key', { mask: ['key', 'prefix'] });
-  await t.get('/api/logs/keys');
+  await t.get('/api/logs/keys', { until: used });
   await t.get(`/api/logs/${page.logs[0]._id}`);
   await t.get(`/api/logs/${page.logs[1]._id}/context?limit=2`);
   await t.delete(`/api/logs/keys/${id}`);

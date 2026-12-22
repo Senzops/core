@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Exchange } from '../tests/contract/client';
 
-type Schema = Record<string, any>;
+type Schema = Record<string, unknown>;
 
 const RECORDINGS = path.join(__dirname, '../tests/contract/recordings');
 
@@ -23,10 +23,14 @@ const FREE_FORM = new Set([
 export const describeValues = (values: unknown[], name = ''): Schema => {
   if (name === 'query') return {}; // An object or a list of steps
   const kinds = new Map<string, unknown[]>();
+  const maskedKinds = new Set<string>(); // Values that vary are recorded as their type
   for (const value of values) {
+    const masked = typeof value === 'string' && value.match(/^<(string|number|boolean|array|object)>$/)?.[1];
+    if (masked) { maskedKinds.add(masked); continue; }
     const kind = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
     if (value !== undefined) kinds.set(kind, [...(kinds.get(kind) ?? []), value]);
   }
+  if (maskedKinds.size) return maskedKinds.size === 1 && !kinds.size ? { type: [...maskedKinds][0] } : {};
   const nullable = kinds.delete('null');
   if (kinds.size !== 1) return {}; // Only null was seen, or a mix
   const [[kind, seen]] = kinds;
@@ -48,7 +52,7 @@ export const describeResponses = (exchanges: Exchange[]) => {
   const byStatus = new Map<number, Exchange[]>();
   for (const exchange of exchanges) if (exchange.status < 500) byStatus.set(exchange.status, [...(byStatus.get(exchange.status) ?? []), exchange]);
   return Object.fromEntries([...byStatus].map(([status, answers]) => {
-    const errors = [...new Set(answers.map(({ body }) => (body as any)?.error).filter((error) => typeof error === 'string'))];
+    const errors = [...new Set(answers.map(({ body }) => (body as { error?: unknown } | null)?.error).filter((error) => typeof error === 'string'))];
     const types = [...new Set(answers.map(({ type }) => type ?? 'application/json'))];
     return [status, {
       description: status < 300 ? 'Success.' : errors.join(' ') || 'Refused.',
