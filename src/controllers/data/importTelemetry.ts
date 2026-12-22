@@ -125,7 +125,7 @@ const DEDUP_FIELD_MAP: Record<string, string> = {
   'ai-generations': 'generationId',
 };
 
-const ImportTelemetrySchema = z.object({
+export const ImportTelemetrySchema = z.object({
   serviceMapping: z.record(z.string(), z.string()).default({}),
   records: z.array(z.object({
     _type: z.string(),

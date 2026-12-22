@@ -9,7 +9,7 @@ import { getAdapter, isSupportedDbType, type Capabilities, type DbType } from '.
 import { logger } from '../../utils/logger';
 import { z } from 'zod';
 
-const RegisterDbSchema = z.object({
+export const RegisterDbSchema = z.object({
   name: z.string().min(1).max(50),
   type: z.enum(['mongodb', 'postgresql', 'mysql', 'redis']),
   uri: z.string(), // Removed strict .url() validation because redis strings can lack standard URL formatting

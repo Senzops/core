@@ -19,20 +19,20 @@ const MessageSchema = z.object({
   trace: z.record(z.unknown()).optional(),
 });
 
-const CreateConversationSchema = z.object({
+export const CreateConversationSchema = z.object({
   title: z.string().min(1).max(200).optional(),
   provider: z.string().min(1).max(50).optional(),
   model: z.string().max(100).optional(),
   messages: z.array(MessageSchema).max(50).optional(),
 });
 
-const UpdateConversationSchema = z.object({
+export const UpdateConversationSchema = z.object({
   title: z.string().min(1).max(200).optional(),
   provider: z.string().min(1).max(50).optional(),
   model: z.string().max(100).optional(),
 });
 
-const AppendMessagesSchema = z.object({
+export const AppendMessagesSchema = z.object({
   messages: z.array(MessageSchema).min(1).max(50),
 });
 

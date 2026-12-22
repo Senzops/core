@@ -1,12 +1,16 @@
 // ============================================================================
-// Builds public.json, the spec behind /docs. Run `npm run openapi` after changing
-// a public route, its schema or describe.ts, and commit the result.
-// Never runs in production: the server only serves the committed file.
+// Builds public.json and dashboard.json, the two specs behind /docs.
+// Run `npm run openapi` after changing a route, a request schema or describe.ts,
+// and commit the result.
+// Never runs in production: the server only serves the committed files.
 // ============================================================================
 import fs from 'node:fs';
 import path from 'node:path';
 import type { ZodTypeAny } from 'zod';
-import { PUBLIC_ROUTES, SECURITY_SCHEMES, type Reply, type RouteDoc } from './describe';
+import * as validation from '../utils/validation';
+import {
+  DASHBOARD_TAGS, PUBLIC_ROUTES, QUERY_HELPERS, SECURITY_SCHEMES, UNDOCUMENTED, UNDOCUMENTED_PREFIXES, type Reply, type RouteDoc,
+} from './describe';
 
 /** Loads the real server without a database, network or the developer's .env. */
 export const loadApp = async (): Promise<any> => {
@@ -22,15 +26,35 @@ export const loadApp = async (): Promise<any> => {
   return (await import('../server')).app;
 };
 
-/** Every route of an Express 4 app, as "METHOD /path". */
-export const listRoutes = (layers: any[], prefix = ''): string[] => layers.flatMap((layer) => {
-  if (layer.route) {
-    return [layer.route.path].flat().flatMap((p) => Object.keys(layer.route.methods).map((m) => `${m.toUpperCase()} ${prefix}${p}`));
-  }
-  if (!layer.handle?.stack) return [];
-  const mount = layer.regexp.fast_slash ? '' : layer.regexp.source.replace(/^\^/, '').replace('\\/?(?=\\/|$)', '').replace(/\\\//g, '/');
-  return listRoutes(layer.handle.stack, prefix + mount);
-});
+export interface Route {
+  key: string; // "METHOD /path"
+  url: string;
+  handler: Function;
+  needsLogin: boolean;
+}
+
+/** Every route of an Express 4 app, in the order Express tries them. */
+export const listRoutes = (app: any): Route[] => {
+  // A router that runs authenticateUser also guards every later route below the same
+  // path, even outside that router: requests pass through it first.
+  const guarded: string[] = [];
+  const walk = (layers: any[], prefix: string): Route[] => layers.flatMap((layer) => {
+    if (layer.route) {
+      const handlers: Function[] = layer.route.stack.map((entry: any) => entry.handle);
+      return [layer.route.path].flat().flatMap((p) => Object.keys(layer.route.methods).map((method) => ({
+        key: `${method.toUpperCase()} ${prefix}${p}`,
+        url: `${prefix}${p}`,
+        handler: handlers[handlers.length - 1],
+        needsLogin: handlers.some((handler) => handler.name === 'authenticateUser') || guarded.some((path) => `${prefix}${p}`.startsWith(`${path}/`)),
+      })));
+    }
+    if (layer.handle?.name === 'authenticateUser') guarded.push(prefix);
+    if (!layer.handle?.stack) return [];
+    const mount = layer.regexp.fast_slash ? '' : layer.regexp.source.replace(/^\^/, '').replace('\\/?(?=\\/|$)', '').replace(/\\\//g, '/');
+    return walk(layer.handle.stack, prefix + mount);
+  });
+  return walk(app._router.stack, '');
+};
 
 // Loaded without its types: they make tsc run out of memory
 const { zodToJsonSchema: convert }: {
@@ -107,6 +131,101 @@ export const buildPublicSpec = () => {
   }));
 };
 
+// --- Dashboard ---
+
+/** The schema a handler checks its body or query with, found in the handler's own code so that it cannot go stale. */
+const findSchema = (handler: Function, source: 'body' | 'query'): ZodTypeAny | undefined => {
+  const input = source === 'body' ? '(?:req\\.body|rawBody)' : 'req\\.query';
+  const name = handler.toString().match(new RegExp(`(\\w+Schema)\\.(?:safeParse|parse)\\(${input}\\)`))?.[1];
+  if (!name) return undefined;
+  const controller = Object.values(require.cache).find((m) => m?.filename.includes('controllers') && m.exports[handler.name] === handler);
+  const schema = controller?.exports[name] ?? (validation as Record<string, unknown>)[name];
+  if (!schema) throw new Error(`${handler.name} uses ${name}: export it so that it can be documented`);
+  return schema as ZodTypeAny;
+};
+
+/** The query parameters a handler reads without a schema, found in its code. */
+const findQueryNames = (handler: Function): string[] => {
+  const code = handler.toString();
+  const names = [...code.matchAll(/req\.query\??\.(\w+)/g)].map((match) => match[1]);
+  for (const [, fields] of code.matchAll(/\{([^{}]*)\}\s*=\s*req\.query\b/g)) {
+    names.push(...fields.split(',').map((field) => field.trim().match(/^\w+/)?.[0] ?? '').filter(Boolean));
+  }
+  for (const [helper, params] of Object.entries(QUERY_HELPERS)) {
+    if (new RegExp(`\\b${helper}\\)?\\(req\\b`).test(code)) names.push(...params);
+  }
+  const unknown = [...code.matchAll(/(\w+)\)?\(req\.query\b(?!\.)/g)].map((match) => match[1])
+    .find((helper) => !(helper in QUERY_HELPERS) && !/^(safeParse|parse)$/.test(helper));
+  if (unknown) throw new Error(`${handler.name} passes the query to ${unknown}: add it to QUERY_HELPERS`);
+  return [...new Set(names)];
+};
+
+const ACRONYMS = new Set(['ai', 'api', 'apm', 'mcp', 'otp', 'rum', 'vps']);
+/** getVpsStats -> "Get VPS stats" */
+const toSummary = (name: string) => {
+  const words = name.replace(/([a-z])([A-Z])/g, '$1 $2').split(' ').map((word) => word.toLowerCase());
+  const text = words.map((word) => (ACRONYMS.has(word) ? word.toUpperCase() : word)).join(' ');
+  return text[0].toUpperCase() + text.slice(1);
+};
+
+export const NO_BODY_YET = 'Body not documented yet.';
+
+export const listDashboardRoutes = (app: any) => listRoutes(app).filter(({ key, url }) => (
+  !(key in PUBLIC_ROUTES) && !(key in UNDOCUMENTED)
+  && !Object.keys(UNDOCUMENTED_PREFIXES).some((prefix) => url.startsWith(prefix))
+));
+
+export const buildDashboardSpec = (app: any) => {
+  const paths: Record<string, Record<string, unknown>> = {};
+  for (const { key, url, handler, needsLogin } of listDashboardRoutes(app)) {
+    const method = key.split(' ')[0].toLowerCase();
+    const body = findSchema(handler, 'body');
+    const querySchema = findSchema(handler, 'query');
+    const query = querySchema && toJsonSchema(querySchema);
+    const segment = url.split('/')[2];
+    (paths[url.replace(/:(\w+)/g, '{$1}')] ??= {})[method] = {
+      tags: [DASHBOARD_TAGS[segment] ?? segment],
+      summary: toSummary(handler.name),
+      description: !body && /req\.body|rawBody/.test(handler.toString()) ? NO_BODY_YET : undefined,
+      security: needsLogin ? [{ login: [] }] : [],
+      parameters: [
+        ...[...url.matchAll(/:(\w+)/g)].map(([, name]) => ({ name, in: 'path', required: true, schema: { type: 'string' } })),
+        ...Object.entries(query?.properties ?? {}).map(([name, schema]) => (
+          { name, in: 'query', required: (query.required ?? []).includes(name), schema }
+        )),
+        ...findQueryNames(handler).filter((name) => !(name in (query?.properties ?? {})))
+          .map((name) => ({ name, in: 'query', required: false, schema: { type: 'string' } })),
+      ],
+      requestBody: body && { required: !body.safeParse({}).success, content: { 'application/json': { schema: toJsonSchema(body) } } },
+      responses: { default: { description: 'Shape not documented yet.' } },
+    };
+  }
+  return JSON.parse(JSON.stringify({
+    openapi: '3.1.0',
+    info: {
+      title: 'Senzor dashboard API',
+      version: '1.0.0',
+      description: 'The API behind the Senzor dashboard. It can change without notice: build on the public API instead.\n\n'
+        + 'Requests act on your personal workspace, or on an organization when the `x-org-id` header is set.',
+    },
+    servers: [{ url: '/' }],
+    tags: Object.values(DASHBOARD_TAGS).sort().map((name) => ({ name })),
+    paths,
+    components: {
+      securitySchemes: { login: { type: 'http', scheme: 'bearer', description: 'The sign-in token of the dashboard. It expires after an hour.' } },
+    },
+  }));
+};
+
 if (require.main === module) {
-  fs.writeFileSync(path.join(__dirname, 'public.json'), JSON.stringify(buildPublicSpec(), null, 2) + '\n');
+  const write = (file: string, spec: unknown) => fs.writeFileSync(path.join(__dirname, file), JSON.stringify(spec, null, 2) + '\n');
+  write('public.json', buildPublicSpec());
+  if (!fs.existsSync(path.join(__dirname, 'dashboard.json'))) write('dashboard.json', {}); // The server imports it
+  loadApp().then((app) => {
+    write('dashboard.json', buildDashboardSpec(app));
+    process.exit(0); // The server keeps timers and connections open
+  }).catch((error) => {
+    process.stderr.write(`${error.stack}\n`);
+    process.exit(1);
+  });
 }

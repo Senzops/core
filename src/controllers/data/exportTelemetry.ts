@@ -42,7 +42,7 @@ const VALID_TELEMETRY_TYPES = [
 
 type TelemetryType = typeof VALID_TELEMETRY_TYPES[number];
 
-const ExportTelemetrySchema = z.object({
+export const ExportTelemetrySchema = z.object({
   types: z.array(z.enum(VALID_TELEMETRY_TYPES)).min(1, 'At least one telemetry type is required.'),
   timeRange: z.object({
     start: z.string().datetime(),

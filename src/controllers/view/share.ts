@@ -147,7 +147,7 @@ function canManageShare(req: Request, scopeType: ShareScopeType): boolean {
 // 1. MANAGEMENT (authenticated)
 // ----------------------------------------------------------------------------
 
-const CreateShareSchema = z
+export const CreateShareSchema = z
   .object({
     scopeType: z.enum(SHARE_SCOPE_TYPES),
     scopeId: z.string().min(1),
@@ -259,7 +259,7 @@ export const listShares = async (req: Request, res: Response) => {
   }
 };
 
-const UpdateShareSchema = z
+export const UpdateShareSchema = z
   .object({
     label: z.string().trim().max(120).nullable().optional(),
     defaultRange: z.string().max(20).optional(),

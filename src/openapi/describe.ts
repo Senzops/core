@@ -1,13 +1,15 @@
 // ============================================================================
-// What the public API docs say about each route, keyed by "METHOD /path".
-// Statuses, limits and response bodies are copied from the handlers, so change
-// both together. `npm run openapi` then rewrites public.json.
+// What the API docs say about each route, keyed by "METHOD /path".
+// Statuses, limits and response bodies of the public routes are copied from the
+// handlers, so change both together, then run `npm run openapi`.
+// Dashboard routes need no entry: generate.ts reads them from the code.
 // ============================================================================
 import { z, type ZodTypeAny } from 'zod';
 import {
   AiBatchSchema, ApmBatchSchema, QueueIngestSchema, RumBatchSchema, TaskBatchSchema, TelemetrySchema, WebIngestSchema,
 } from '../utils/validation';
 import { RELATIVE_RANGES } from '../utils/timeRange';
+import { WEB_FILTER_FIELDS } from '../utils/webFilters';
 
 export interface Reply {
   description: string;
@@ -295,4 +297,40 @@ export const PUBLIC_ROUTES: Record<string, RouteDoc> = {
     body: errorBody.extend({ validDimensions: z.array(z.string()).optional() }),
   }),
   'GET /api/v1/web/events': analytics('Get the top custom events', { limit: limitTo(100) }, { events: ranking }, 'name,count'),
+};
+
+/** In neither spec, with the reason. Any other route that is not public is listed in the dashboard spec. */
+export const UNDOCUMENTED: Record<string, string> = {
+  'GET /health': 'Used by the container health check',
+  'GET /status': 'Demo that fails on purpose',
+  'POST /api/billing/paddle-webhook': 'Called by the payment provider',
+  'POST /api/billing/dodo-webhook': 'Called by the payment provider',
+  'POST /api/mcp/': 'MCP protocol',
+  'GET /api/mcp/': 'MCP protocol',
+  'DELETE /api/mcp/': 'MCP protocol',
+  'GET /api/mcp/sse': 'MCP protocol',
+  'POST /api/mcp/sse': 'MCP protocol',
+  'POST /api/mcp/messages': 'MCP protocol',
+};
+export const UNDOCUMENTED_PREFIXES: Record<string, string> = {
+  '/docs/': 'The docs themselves',
+  '/^\\/\\.well-known\\/': 'OAuth discovery for MCP clients, always a 404',
+};
+
+const RANGE = ['range', 'start', 'end'];
+/** Query parameters read by a helper instead of the handler itself. */
+export const QUERY_HELPERS: Record<string, string[]> = {
+  resolveTimeRange: RANGE,
+  rangeCacheKey: RANGE,
+  hasDimensionFilter: ['model', 'provider', 'operation'],
+  buildGenFilter: ['model', 'provider', 'operation'],
+  parseWebFilters: Object.keys(WEB_FILTER_FIELDS).map((name) => `f_${name}`),
+  buildScopedQuery: [...RANGE, 'search'],
+};
+
+export const DASHBOARD_TAGS: Record<string, string> = {
+  ai: 'AI', alerts: 'Alerts', apm: 'APM', auth: 'Sign-in', billing: 'Billing', dashboard: 'Dashboard', data: 'Import and export',
+  database: 'Databases', errors: 'Errors', firebase: 'Firebase', logs: 'Logs', mcp: 'MCP keys', 'monitor-board': 'Monitor boards',
+  org: 'Organizations', public: 'Shared dashboards', queue: 'Queues', rum: 'RUM', schema: 'Query editor', shares: 'Shares',
+  task: 'Tasks', uptime: 'Uptime', user: 'Account', views: 'Custom views', vps: 'Servers', web: 'Web analytics',
 };

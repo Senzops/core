@@ -168,7 +168,7 @@ const McpKeySchema = z.object({
   name: z.string().min(1).max(100),
 });
 
-const ConfigImportPayloadSchema = z.object({
+export const ConfigImportPayloadSchema = z.object({
   version: z.string(),
   platform: z.literal('senzops'),
   exportedAt: z.string().datetime(),

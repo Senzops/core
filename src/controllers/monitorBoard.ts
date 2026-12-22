@@ -25,12 +25,12 @@ const LayoutItemSchema = z.object({
   h: z.number().int().min(1).max(24),
 });
 
-const CreateBoardSchema = z.object({
+export const CreateBoardSchema = z.object({
   name: z.string().trim().min(1).max(120),
   description: z.string().trim().max(500).optional(),
 });
 
-const UpdateBoardSchema = z
+export const UpdateBoardSchema = z
   .object({
     name: z.string().trim().min(1).max(120).optional(),
     description: z.string().trim().max(500).nullable().optional(),

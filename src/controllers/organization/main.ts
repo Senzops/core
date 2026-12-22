@@ -32,13 +32,13 @@ const INVITATION_EXPIRY_HOURS = 48;
 // VALIDATION SCHEMAS
 // ============================================================================
 
-const CreateOrgSchema = z.object({
+export const CreateOrgSchema = z.object({
   name: z.string().min(2).max(100).trim(),
   slug: z.string().min(2).max(50).trim().toLowerCase()
     .regex(/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/, 'Slug must be lowercase alphanumeric with hyphens, cannot start or end with a hyphen'),
 });
 
-const UpdateOrgSchema = z.object({
+export const UpdateOrgSchema = z.object({
   name: z.string().min(2).max(100).trim().optional(),
   slug: z.string().min(2).max(50).trim().toLowerCase()
     .regex(/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/, 'Invalid slug format')
@@ -72,18 +72,18 @@ export const findExcessGrant = (requester: Grant, next: Grant, current?: Grant):
   return null;
 };
 
-const InviteMemberSchema = z.object({
+export const InviteMemberSchema = z.object({
   email: z.string().email().toLowerCase().trim(),
   role: z.enum(['admin', 'member', 'viewer'] as const).default('member'),
   permissions: PermissionsSchema,
 });
 
-const UpdateMemberSchema = z.object({
+export const UpdateMemberSchema = z.object({
   role: z.enum(['admin', 'member', 'viewer'] as const).optional(),
   permissions: PermissionsSchema,
 });
 
-const AcceptInvitationSchema = z.object({
+export const AcceptInvitationSchema = z.object({
   token: z.string().min(1),
 });
 

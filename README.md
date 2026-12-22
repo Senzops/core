@@ -109,8 +109,8 @@ npm start
 
 ## **📚 API Endpoints**
 
-The public API (ingestion and web analytics) is documented at `/docs` on the running server.
-After changing one of those routes, its schema or `src/openapi/describe.ts`, run `npm run openapi` and commit `public.json`.
+Documented at `/docs` on the running server: the public API (ingestion and web analytics) and the dashboard API.
+After changing a route or a request schema, run `npm run openapi` and commit the result.
 
 ### **1. Server Management**
 

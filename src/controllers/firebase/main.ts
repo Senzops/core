@@ -6,13 +6,13 @@ import { encrypt } from '../../utils/crypto';
 import { removeApp as invalidateWorkerPool } from '../../worker/firebase';
 import { z } from 'zod';
 
-const RegisterFirebaseSchema = z.object({
+export const RegisterFirebaseSchema = z.object({
   name: z.string().min(1).max(50),
   serviceAccount: z.string().min(1),
   interval: z.number().min(5).max(60).default(15)
 });
 
-const UpdateFirebaseSchema = z.object({
+export const UpdateFirebaseSchema = z.object({
   name: z.string().min(1).max(50).optional(),
   serviceAccount: z.string().min(1).optional(),
   interval: z.number().min(5).max(60).optional()

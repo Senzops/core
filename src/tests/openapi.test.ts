@@ -2,9 +2,11 @@ import test, { before, after, afterEach, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import express from 'express';
+import dashboardSpec from '../openapi/dashboard.json';
 import publicSpec from '../openapi/public.json';
 import { DIMENSIONS, PUBLIC_ROUTES } from '../openapi/describe';
-import { buildPublicSpec, listRoutes, loadApp } from '../openapi/generate';
+import { buildDashboardSpec, buildPublicSpec, listDashboardRoutes, listRoutes, loadApp, NO_BODY_YET } from '../openapi/generate';
 
 const PUBLIC_PREFIXES = ['/api/ingest/', '/api/otlp/', '/api/v1/'];
 const isPublic = (route: string) => PUBLIC_PREFIXES.some((prefix) => route.split(' ')[1].startsWith(prefix));
@@ -22,12 +24,13 @@ before(async () => {
 after(() => { server.closeAllConnections(); server.close(); });
 afterEach(() => mock.restoreAll());
 
-test('public.json is up to date (npm run openapi)', () => {
+test('the committed specs are up to date (npm run openapi)', () => {
   assert.deepEqual(publicSpec, buildPublicSpec());
+  assert.deepEqual(dashboardSpec, buildDashboardSpec(app));
 });
 
 test('every public route is documented, and nothing else', () => {
-  const routes = listRoutes(app._router.stack);
+  const routes = listRoutes(app).map((route) => route.key);
   assert.ok(routes.includes('GET /health') && routes.includes('GET /api/vps/:id/stats'), 'route listing is broken');
   assert.deepEqual(Object.keys(PUBLIC_ROUTES).sort(), routes.filter(isPublic).sort());
 });
@@ -172,9 +175,10 @@ test('/docs works on its own and changes no other response', async () => {
   const page = await fetch(`${base}/docs`);
   assert.equal(page.status, 200);
   const files = [...(await page.text()).matchAll(/(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(files.length, 3);
+  assert.equal(files.length, 4);
   for (const file of files) assert.equal((await fetch(base + file)).status, 200, file);
   assert.deepEqual(await (await fetch(`${base}/docs/openapi.json`)).json(), publicSpec);
+  assert.deepEqual(await (await fetch(`${base}/docs/dashboard.json`)).json(), dashboardSpec);
 
   const docsPolicy = page.headers.get('content-security-policy')!;
   assert.match(docsPolicy, /script-src 'self'(;|$)/);
@@ -182,4 +186,46 @@ test('/docs works on its own and changes no other response', async () => {
   const health = await fetch(`${base}/health`);
   assert.equal(await health.text(), 'Senzor Core: Online');
   assert.match(health.headers.get('content-security-policy')!, /upgrade-insecure-requests/);
+});
+
+test('the dashboard spec says correctly which routes need a login', async () => {
+  const { DashboardShare } = await import('../models/DashboardShare');
+  const none: any = { select: () => none, lean: async () => null, then: (ok: any) => ok(null) };
+  mock.method(DashboardShare as any, 'findOne', () => none);
+  const routes = listDashboardRoutes(app);
+  assert.ok(routes.length > 200);
+  for (const { key, url, needsLogin } of routes) {
+    const response = await fetch(base + url.replace(/:\w+/g, '64b00000000000000000000a'), { method: key.split(' ')[0] })
+      .catch((error) => { throw new Error(`${key}: ${error.cause}`); });
+    await response.arrayBuffer();
+    assert.equal(response.status === 401, needsLogin, `${key} answers ${response.status}`);
+  }
+});
+
+test('no new dashboard route goes without a described body', () => {
+  const operations = Object.values(dashboardSpec.paths).flatMap((path) => Object.values(path) as any[]);
+  const missing = operations.filter((operation) => operation.description === NO_BODY_YET).length;
+  // Check the body with an exported Zod schema and it is described. Lower this number when it shrinks.
+  assert.ok(missing <= 33, `${missing} routes read a body that is not described`);
+});
+
+test('the dashboard spec lists the query parameters the handlers read', () => {
+  const names = (path: string, method = 'get') => (dashboardSpec.paths as any)[path][method].parameters
+    .filter((parameter: any) => parameter.in === 'query').map((parameter: any) => parameter.name).sort();
+  assert.deepEqual(names('/api/data/import/config', 'post'), ['strategy']);
+  assert.deepEqual(names('/api/shares'), ['includeRevoked', 'scopeId', 'scopeType']);
+  assert.deepEqual(names('/api/logs/facets'), ['end', 'fields', 'range', 'search', 'start']); // Partly read by a helper
+  for (const { key, url, handler } of listDashboardRoutes(app)) {
+    if (!handler.toString().includes('req.query')) continue;
+    const [method] = key.split(' ');
+    assert.ok(names(url.replace(/:(\w+)/g, '{$1}'), method.toLowerCase()).length, `${key} reads a query that is not described`);
+  }
+});
+
+test('an unlisted route is in the dashboard spec, MCP ones included', () => {
+  const extra = express();
+  extra.get('/api/mcp/new', function newRoute() {});
+  extra.get('/api/mcp/sse', function transport() {});
+  extra.get(/^\/other$/, function pattern() {});
+  assert.deepEqual(listDashboardRoutes(extra).map((route) => route.handler.name), ['newRoute', 'pattern']);
 });
