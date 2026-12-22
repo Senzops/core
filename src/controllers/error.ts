@@ -4,6 +4,7 @@ import { ErrorGroup, ErrorEvent } from '../models/Error';
 import { ApmService } from '../models/Apm';
 import { TaskService } from '../models/Task';
 import { RumService } from '../models/Rum';
+import { AiSource } from '../models/Ai';
 import { resolveTimeRange, fillTimeGaps, getEffectiveRetention, buildTimeRangeMeta, TimeRangeError } from '../utils/timeRange';
 
 const ERROR_TREND_DEFAULTS = { count: 0 };
@@ -174,7 +175,14 @@ export const updateErrorStatus = async (req: Request, res: Response, next: NextF
 export const getTraceErrors = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { id, traceId } = req.params;
-    // Polymorphic lookup across ANY service that matches this traceId/runId combo
+    const ownerId = (req as any).ownerId;
+
+    // Error events carry no ownerId, so check the parent first. The id can be any service type:
+    // RUM trace pages load their errors through this route too.
+    const services: mongoose.Model<any>[] = [ApmService, RumService, TaskService, AiSource];
+    const owned = await Promise.all(services.map((model) => model.exists({ _id: id, ownerId })));
+    if (!owned.some(Boolean)) return res.json({ errors: [] }); // Same answer as for an unknown id
+
     const events = await ErrorEvent.find({ serviceId: id, traceId }).sort({ timestamp: 1 }).lean();
     res.json({ errors: events });
   } catch (error) {

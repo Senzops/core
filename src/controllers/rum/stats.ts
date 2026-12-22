@@ -166,7 +166,10 @@ export const getRumDashboard = async (req: Request, res: Response, next: NextFun
 export const getRumTraceDetail = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { id, traceId } = req.params;
-    const ownerId = (req as any).ownerId; // We need UID to securely fetch user's APM services
+    const ownerId = (req as any).ownerId;
+
+    // Traces carry no ownerId, so check the parent first
+    if (!(await RumService.exists({ _id: id, ownerId }))) return res.status(404).json({ error: "RUM Trace not found" });
 
     const trace = await RumTrace.findOne({ serviceId: id, traceId }).lean();
     if (!trace) return res.status(404).json({ error: "RUM Trace not found" });

@@ -6,23 +6,25 @@ import { executeLivePreview } from '../../controllers/view/engine';
 import { uploadSourceMap } from '../../controllers/rum/sourcemaps';
 import { ingestRumBatch } from '../../controllers/rum/ingest';
 import { requireIngestionQuota } from '../../middlewares/ingestionLimiter';
-import { getGlobalErrors } from '../../controllers/error';
+import { getGlobalErrors, getTraceErrors } from '../../controllers/error';
 import { getLogApiKey } from '../../controllers/logs';
 import { createPolicy, listDestinations } from '../../controllers/alerts';
 import { createWidget, updateWidget } from '../../controllers/view/main';
 import { createShare } from '../../controllers/view/share';
+import { getTaskRunDetail } from '../../controllers/task/stats';
+import { getRumTraceDetail } from '../../controllers/rum/stats';
 import { simulateExpressCall } from '../../mcp/registry';
 import { AiSource } from '../../models/Ai';
 import { AlertDestination, AlertPolicy } from '../../models/Alert';
-import { ApmService } from '../../models/Apm';
+import { ApmService, ApmTrace } from '../../models/Apm';
 import { DashboardShare } from '../../models/DashboardShare';
 import { ErrorEvent, ErrorGroup } from '../../models/Error';
 import { LogApiKey } from '../../models/Log';
 import { Monitor, MonitorRun } from '../../models/Monitor';
 import { QueueSource } from '../../models/Queue';
-import { RumService } from '../../models/Rum';
+import { RumService, RumTrace } from '../../models/Rum';
 import { Subscription } from '../../models/Subscription';
-import { TaskService } from '../../models/Task';
+import { TaskRun, TaskService } from '../../models/Task';
 import { SavedView, ViewWidget } from '../../models/View';
 import { Vps } from '../../models/Vps';
 import { Website } from '../../models/Web';
@@ -71,6 +73,36 @@ test('a log line may carry its own webId attribute of any type', async () => {
     assert.equal((await call(requireIngestionQuota, req)).body, 'next', JSON.stringify(webId));
   }
   assert.equal(website.mock.callCount(), 0);
+});
+
+test('traces, runs and their errors are only returned to the owner of the service', async () => {
+  const services: any[] = [ApmService, RumService, TaskService, AiSource];
+  let owned: any; // The one collection that holds service A, which belongs to alice
+  for (const model of services) {
+    mock.method(model, 'exists', async (f: any) => (model === owned && f._id === A && f.ownerId === 'alice' ? { _id: A } : null));
+  }
+  mock.method(TaskRun as any, 'findOne', () => query({ runId: 'r', spans: [], timestamp: new Date(0) }));
+  mock.method(RumTrace as any, 'findOne', () => query({ traceId: 't', spans: [], timestamp: new Date(0) }));
+  mock.method(ErrorEvent as any, 'find', () => query([{ message: 'secret' }]));
+  mock.method(ApmService as any, 'find', () => query([]));
+  mock.method(ApmTrace as any, 'find', () => query([]));
+
+  const params = { id: A, traceId: 't', runId: 'r' };
+  const cases: [any, any[], any][] = [
+    [getTraceErrors, services, { status: 200, data: { errors: [] } }], // RUM pages use this route with a RUM id
+    [getTaskRunDetail, [TaskService], { status: 404, data: { error: 'Task Run not found' } }],
+    [getRumTraceDetail, [RumService], { status: 404, data: { error: 'RUM Trace not found' } }],
+  ];
+  for (const [handler, models, refusal] of cases) {
+    for (owned of models) {
+      const mine = await simulateExpressCall(handler, { ownerId: 'alice' } as any, params);
+      assert.equal(mine.status, 200);
+      assert.ok(mine.data.run || mine.data.trace || mine.data.errors.length === 1, `${handler.name} ${owned.modelName}`);
+      for (const ownerId of ['mallory', 'senzor-demo-account']) {
+        assert.deepEqual(await simulateExpressCall(handler, { ownerId } as any, params), refusal);
+      }
+    }
+  }
 });
 
 test('monitor credentials are removed before a user query runs', async () => {

@@ -191,6 +191,10 @@ export const getTaskEntityDetail = async (req: Request, res: Response, next: Nex
 export const getTaskRunDetail = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { id, runId } = req.params; // id = serviceId
+    const ownerId = (req as any).ownerId;
+
+    // Runs carry no ownerId, so check the parent first
+    if (!(await TaskService.exists({ _id: id, ownerId }))) return res.status(404).json({ error: "Task Run not found" });
 
     const query: any = { serviceId: id };
     if (mongoose.Types.ObjectId.isValid(runId)) {
