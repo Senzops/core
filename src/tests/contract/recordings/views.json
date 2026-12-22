@@ -1,0 +1,5415 @@
+[
+ {
+  "request": "POST /api/apm/register",
+  "route": "POST /api/apm/register",
+  "status": 201,
+  "body": {
+   "message": "Service Created",
+   "serviceId": "<id1>",
+   "apiKey": "sz_apm_<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/apm",
+  "route": "POST /api/ingest/apm",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedTraces": 6,
+   "queuedErrors": 1,
+   "queuedLogs": 1,
+   "queuedRuntimeMetrics": 2
+  }
+ },
+ {
+  "request": "POST /api/logs/keys",
+  "route": "POST /api/logs/keys",
+  "status": 201,
+  "body": {
+   "key": "sz_log_<key2>",
+   "record": {
+    "id": "<id2>",
+    "name": "alice log key",
+    "prefix": "<varies>",
+    "scopes": [
+     "ingest"
+    ],
+    "lastUsedAt": null,
+    "revokedAt": null,
+    "createdAt": "2026-03-10T12:30:00.000Z"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/logs",
+  "route": "POST /api/ingest/logs",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedLogs": 4,
+   "dropped": 0
+  }
+ },
+ {
+  "request": "POST /api/views",
+  "route": "POST /api/views",
+  "status": 201,
+  "body": {
+   "view": {
+    "ownerId": "alice-views",
+    "name": "alice view",
+    "description": "Orders",
+    "layout": [],
+    "_id": "<id3>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/views/widgets",
+  "route": "POST /api/views/widgets",
+  "status": 201,
+  "body": {
+   "widget": {
+    "ownerId": "alice-views",
+    "viewId": "<id3>",
+    "name": "alice routes",
+    "target": "apm",
+    "query": [
+     {
+      "$group": {
+       "_id": "$route",
+       "count": {
+        "$sum": 1
+       },
+       "slowest": {
+        "$max": "$duration"
+       }
+      }
+     },
+     {
+      "$sort": {
+       "_id": 1
+      }
+     }
+    ],
+    "visualization": "bar",
+    "config": {
+     "aggregate": "count"
+    },
+    "_id": "<id4>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "layout": [
+    {
+     "i": "<id4>",
+     "x": 0,
+     "y": 1,
+     "w": 4,
+     "h": 2,
+     "_id": "<id5>"
+    }
+   ]
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/views/widgets",
+  "route": "POST /api/views/widgets",
+  "status": 403,
+  "body": {
+   "error": "Invalid View ID"
+  }
+ },
+ {
+  "request": "POST /api/views/execute",
+  "route": "POST /api/views/execute",
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "_id": "/health",
+     "count": 2,
+     "slowest": 3
+    },
+    {
+     "_id": "/orders/:id",
+     "count": 4,
+     "slowest": 300
+    }
+   ]
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/views/execute",
+  "route": "POST /api/views/execute",
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "_id": "<id6>",
+     "serviceId": "<id1>",
+     "traceId": "dddddddddddddddddddddddddddddddd",
+     "method": "GET",
+     "route": "/orders/:id",
+     "path": "/orders/7",
+     "status": 500,
+     "duration": 300,
+     "ip": "8.8.8.8",
+     "country": "US",
+     "city": "Unknown",
+     "userAgent": "curl/8.0",
+     "browser": "Unknown",
+     "os": "Unknown",
+     "device": "Desktop",
+     "spans": [],
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "service": {
+      "_id": "<id1>",
+      "ownerId": "alice-views",
+      "name": "alice api",
+      "framework": "express",
+      "lastSeen": "2026-03-10T12:30:00.000Z",
+      "createdAt": "2026-03-10T12:30:00.000Z",
+      "updatedAt": "2026-03-10T12:30:00.000Z",
+      "__v": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "request": "POST /api/views/execute",
+  "route": "POST /api/views/execute",
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "_id": "error",
+     "count": 3
+    },
+    {
+     "_id": "info",
+     "count": 2
+    }
+   ]
+  }
+ },
+ {
+  "request": "POST /api/views/execute",
+  "route": "POST /api/views/execute",
+  "status": 400,
+  "body": {
+   "error": "Pipeline stage not allowed: $lookup"
+  }
+ },
+ {
+  "request": "PUT /api/views/widgets/<id4>",
+  "route": "PUT /api/views/widgets/:id",
+  "status": 200,
+  "body": {
+   "widget": {
+    "config": {
+     "aggregate": "count"
+    },
+    "_id": "<id4>",
+    "ownerId": "alice-views",
+    "viewId": "<id3>",
+    "name": "alice routes 2",
+    "target": "apm",
+    "query": [
+     {
+      "$group": {
+       "_id": "$route",
+       "count": {
+        "$sum": 1
+       },
+       "slowest": {
+        "$max": "$duration"
+       }
+      }
+     },
+     {
+      "$sort": {
+       "_id": 1
+      }
+     }
+    ],
+    "visualization": "bar",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Widget not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/views/widgets/<id4>/data?range=1h",
+  "route": "GET /api/views/widgets/:id/data",
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "_id": "/health",
+     "count": 2,
+     "slowest": 3
+    },
+    {
+     "_id": "/orders/:id",
+     "count": 4,
+     "slowest": 300
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Widget not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/views/<id3>",
+  "route": "PUT /api/views/:id",
+  "status": 200,
+  "body": {
+   "view": {
+    "_id": "<id3>",
+    "ownerId": "alice-views",
+    "name": "alice view 2",
+    "description": "Orders",
+    "layout": [
+     {
+      "i": "<id4>",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 4,
+      "_id": "<id7>"
+     }
+    ],
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 1
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "View not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/views",
+  "route": "GET /api/views",
+  "status": 200,
+  "body": {
+   "views": [
+    {
+     "_id": "<id3>",
+     "ownerId": "alice-views",
+     "name": "alice view 2",
+     "description": "Orders",
+     "layout": [
+      {
+       "i": "<id4>",
+       "x": 0,
+       "y": 0,
+       "w": 6,
+       "h": 4,
+       "_id": "<id7>"
+      }
+     ],
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 1,
+     "widgetCount": 1
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "views": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/views/<id3>",
+  "route": "GET /api/views/:id",
+  "status": 200,
+  "body": {
+   "view": {
+    "_id": "<id3>",
+    "ownerId": "alice-views",
+    "name": "alice view 2",
+    "description": "Orders",
+    "layout": [
+     {
+      "i": "<id4>",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 4,
+      "_id": "<id7>"
+     }
+    ],
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 1
+   },
+   "widgets": [
+    {
+     "_id": "<id4>",
+     "ownerId": "alice-views",
+     "viewId": "<id3>",
+     "name": "alice routes 2",
+     "target": "apm",
+     "query": [
+      {
+       "$group": {
+        "_id": "$route",
+        "count": {
+         "$sum": 1
+        },
+        "slowest": {
+         "$max": "$duration"
+        }
+       }
+      },
+      {
+       "$sort": {
+        "_id": 1
+       }
+      }
+     ],
+     "visualization": "bar",
+     "config": {
+      "aggregate": "count"
+     },
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Saved View not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/views/widgets/<id4>",
+  "route": "DELETE /api/views/widgets/:id",
+  "status": 200,
+  "body": {
+   "success": true,
+   "message": "Widget removed."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Widget not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/views/<id3>",
+  "route": "DELETE /api/views/:id",
+  "status": 200,
+  "body": {
+   "success": true,
+   "message": "View and all associated widgets deleted."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "View not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/schema",
+  "route": "GET /api/schema",
+  "status": 200,
+  "body": {
+   "schema": {
+    "apm": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "browser",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "city",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "country",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "createdAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "device",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "duration",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "error.message",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "error.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "error.stack",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "ip",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "method",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "os",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "parentSpanId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "parentTraceId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "path",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "route",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "serviceId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "spans",
+      "type": "array",
+      "desc": "Auto-detected array"
+     },
+     {
+      "field": "spans.duration",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "spans.meta.statement",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.meta.system",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.parentSpanId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.spanId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.startTime",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "spans.status",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "spans.type",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "status",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "timestamp",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "traceId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "updatedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "userAgent",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.framework",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.lastSeen",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ],
+    "logs": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "attributes.attempt",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "attributes.attributes.attempt",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "attributes.attributes.region",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "attributes.region",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "createdAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "environment",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "host",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "level",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "message",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "serviceId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "serviceModel",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "severityNumber",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "severityText",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "source",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spanId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "timestamp",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "traceId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "updatedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     }
+    ],
+    "vps": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "createdAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "updatedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "vpsId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "service.activeIntegrations.nginx",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.activeIntegrations.terminal",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.activeIntegrations.traefik",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.lastSeen",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ],
+    "database": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "connections.available",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "connections.current",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "connections.totalCreated",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "dbId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "latency.ping",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "latency.read.avg",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "latency.read.max",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "latency.write.avg",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "latency.write.max",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "locks.activeReaders",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "locks.activeWriters",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "locks.queuedReaders",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "locks.queuedWriters",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "memory.mapped",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "memory.resident",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "memory.virtual",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.assertsRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.cacheDirtyMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.cacheEvictionsRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.cacheMaxMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.cacheUsedMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.cacheUsedPercent",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.compressionRatio",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.cursorsOpen",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.cursorsTimedOutRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.diskTotalMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.diskUsedMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.diskUsedPercent",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.docsExaminedRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.docsReturnedRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.keysExaminedRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.logicalDataSizeMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.oplogWindowSeconds",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.replicationLagMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.scanAndOrderRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.scanRatio",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.ticketsAvailableRead",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mongo.ticketsAvailableWrite",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mysql.abortedConnectsRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mysql.historyListLength",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mysql.innodbLogWaitsRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mysql.openTables",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mysql.rowLockTimeAvgMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mysql.rowLockWaitsRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mysql.tableCacheHitRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mysql.threadCacheHitRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "mysql.tmpDiskTablesRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "network.bytesIn",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "network.bytesOut",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "network.numRequests",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "ops.command",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "ops.delete",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "ops.insert",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "ops.query",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "ops.update",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.autovacuumWorkersActive",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.buffersBackendRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.buffersCheckpointRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.buffersCleanRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.checkpointsRequestedRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.checkpointsTimedRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.deadTuples",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.idleInTransaction",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.liveTuples",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.longestTransactionSeconds",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.oldestAutovacuumAgeSeconds",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.replicationSlotLagBytes",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.tempFilesRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.walBytesRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pg.xidAgePercent",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.aofLastWriteOk",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.blockedClients",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.commandsFailedRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.commandsRejectedRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.connectedReplicas",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.evictedKeys",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.expiredKeys",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.fragmentationRatio",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.hitRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.keyspaceHits",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.keyspaceMisses",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.masterLinkUp",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.masterReplOffsetLagBytes",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.memClientsMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.memDatasetMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.memoryUsedPercent",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.memOverheadMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.pubsubChannels",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.rdbChangesSinceSave",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.rdbLastBgsaveOk",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "redis.usedMemoryPeak",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "scans.collectionScans",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "scans.indexScans",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.activeQueries",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.blockedQueries",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.cacheHitRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.deadlocks",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.indexScans",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.replicationLagMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.rowsModified",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.rowsReturned",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.slowQueries",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.tableScans",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.tempBytesWritten",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.transactionsCommitted",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.transactionsRolledBack",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sql.waitEvents",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "storage.dataSize",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "storage.indexSize",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "storage.objects",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "storage.storageSize",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "throughput.read",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "throughput.total",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "throughput.write",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "timestamp",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "uptimeSeconds",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.capabilitiesCheckedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.errorMessage",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.instance.aofEnabled",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.instance.clusterEnabled",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.instance.maxConnections",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.instance.maxMemoryMb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.instance.maxMemoryPolicy",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.instance.readOnly",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.instance.role",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.instance.storageEngine",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.interval",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.lastCheck",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.topology.isReplica",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.topology.kind",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.topology.members.healthy",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.topology.members.lagBytes",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.topology.members.lagMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.topology.members.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.topology.members.role",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.topology.members.self",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.topology.members.state",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.topologyCheckedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.type",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.version",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ],
+    "queue": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "completedRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "consumerCount",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "depth.active",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "depth.delayed",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "depth.paused",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "depth.prioritized",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "depth.waiting",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "depth.waitingChildren",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "dlqDepth",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "etaToEmptyMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "failedRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "isPaused",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "netRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "oldestDelayedAgeMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "oldestWaitingAgeMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "pending",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "queueName",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "sourceId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "timestamp",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.backoffUntil",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.consecutiveFailures",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.discoveredQueues",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.errorMessage",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.interval",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.lastCheck",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.managementUrl",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.mode",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.nextPollAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.queueFilter",
+      "type": "array<string>",
+      "desc": "Auto-detected array<string>"
+     },
+     {
+      "field": "service.status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.system",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.version",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ],
+    "uptime": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "createdAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "latency",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "monitorId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "statusCode",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "updatedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.domain.daysRemaining",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.domain.error",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.domain.expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.domain.lastCheckedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.domain.nameServers",
+      "type": "array<string>",
+      "desc": "Auto-detected array<string>"
+     },
+     {
+      "field": "service.domain.registeredAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.domain.registeredDomain",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.domain.registrar",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.domain.status",
+      "type": "array<string>",
+      "desc": "Auto-detected array<string>"
+     },
+     {
+      "field": "service.expectedStatus",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.interval",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.isLocked",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.lastCheck",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.lastDownAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.lockTime",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.method",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.nextCheck",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.ssl.daysRemaining",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.ssl.error",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.ssl.issuer",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.ssl.lastCheckedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.ssl.protocol",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.ssl.subject",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.ssl.valid",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.ssl.validFrom",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.ssl.validTo",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.url",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ],
+    "rum": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "browser",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "city",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "connectionType",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "country",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "createdAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "device",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "deviceMemory",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "duration",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "frustration.deadClicks",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "frustration.errorCount",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "frustration.rageClicks",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "ip",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "os",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "path",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "referrer",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "serviceId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "sessionId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.duration",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "spans.method",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.parentSpanId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.size",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "spans.spanId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "spans.startTime",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "spans.status",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "spans.type",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "timestamp",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "timings.dns",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "timings.domComplete",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "timings.domInteractive",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "timings.ssl",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "timings.tcp",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "timings.ttfb",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "traceId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "traceType",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "updatedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "url",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "userAgent",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "vitals.cls",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "vitals.fcp",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "vitals.inp",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "vitals.lcp",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.domains",
+      "type": "array<string>",
+      "desc": "Auto-detected array<string>"
+     },
+     {
+      "field": "service.lastSeen",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.samplingRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     }
+    ],
+    "task": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "attempts",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "duration",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "isDeadLetter",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "queueDelay",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "resourceMetrics.cpuSystemUs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "resourceMetrics.cpuUserUs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "resourceMetrics.memoryDeltaBytes",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "runId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "serviceId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "taskName",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "taskType",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "timestamp",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "triggerTraceId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.lastSeen",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ],
+    "errors": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "errorClass",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "fingerprint",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "firstSeen",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "lastSeen",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "message",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "serviceId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "serviceModel",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "totalCount",
+      "type": "number",
+      "desc": "Auto-detected number"
+     }
+    ],
+    "runtime": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "activeHandles",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "activeRequests",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "arrayBuffersBytes",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "cpuSystemUs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "cpuUserUs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "eventLoopLagMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "eventLoopLagP50Ms",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "eventLoopLagP99Ms",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "eventLoopUtilizationPercent",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "externalBytes",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "gcMajorCount",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "gcMinorCount",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "gcTotalCount",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "gcTotalDurationMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "heapTotalBytes",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "heapUsedBytes",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "heapUsedPercent",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "rssBytes",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "sampleCount",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "serviceId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "timestamp",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "uptimeSeconds",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.framework",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.lastSeen",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ],
+    "web": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "browser",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "channel",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "city",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "country",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "createdAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "device",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "duration",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "eventName",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "language",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "os",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "path",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "referrer",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "region",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "screen",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "sessionId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "title",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "type",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "updatedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "url",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "utm.campaign",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "utm.content",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "utm.medium",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "utm.source",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "utm.term",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "visitorId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "webId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "service.domain",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ],
+    "firebase": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "auth.activeUsersDaily",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "auth.activeUsersMonthly",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "auth.anonymousUsers",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "auth.disabledUsers",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "auth.emailVerifiedCount",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "auth.mfaEnrolledCount",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "auth.newSignups24h",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "auth.recentSignIns1h",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "auth.totalUsers",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "providers.anonymous",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "providers.apple",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "providers.facebook",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "providers.github",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "providers.google",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "providers.microsoft",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "providers.other",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "providers.password",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "providers.phone",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "providers.twitter",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "serviceId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "timestamp",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.errorMessage",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.interval",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.lastCheck",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.projectId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ],
+    "ai": [
+     {
+      "field": "_id",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "costEstimated",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "costUsd",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "createdAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "depth",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "errorMessage",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "errorType",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "expiresAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "finishReason",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "generationId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "latencyMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "operation",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "parentGenerationId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "provider",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "reasoningTokens",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "requestModel",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "responseModel",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "sourceId",
+      "type": "objectId",
+      "desc": "Auto-detected objectId"
+     },
+     {
+      "field": "startTime",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "status",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "statusCode",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "streaming",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "timestamp",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "timeToFirstTokenMs",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "tokensIn",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "tokensOut",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "totalTokens",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "traceId",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "type",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "updatedAt",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.lastSeen",
+      "type": "date",
+      "desc": "Auto-detected date"
+     },
+     {
+      "field": "service.managementUrl",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.name",
+      "type": "string",
+      "desc": "Auto-detected string"
+     },
+     {
+      "field": "service.settings.captureContent",
+      "type": "boolean",
+      "desc": "Auto-detected boolean"
+     },
+     {
+      "field": "service.settings.maskingRules",
+      "type": "array<string>",
+      "desc": "Auto-detected array<string>"
+     },
+     {
+      "field": "service.settings.sampleRate",
+      "type": "number",
+      "desc": "Auto-detected number"
+     },
+     {
+      "field": "service.type",
+      "type": "string",
+      "desc": "Auto-detected string"
+     }
+    ]
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "schema": {
+     "apm": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "browser",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "city",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "country",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "createdAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "device",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "duration",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "error.message",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "error.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "error.stack",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "ip",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "method",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "os",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "parentSpanId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "parentTraceId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "path",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "route",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "serviceId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "spans.duration",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "spans.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "spans.parentSpanId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "spans.spanId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "spans.startTime",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "spans.status",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "spans.type",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "status",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "timestamp",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "traceId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "updatedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "userAgent",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.framework",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.lastSeen",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ],
+     "logs": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "createdAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "environment",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "host",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "level",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "message",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "serviceId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "serviceModel",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "severityNumber",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "severityText",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "source",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "spanId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "timestamp",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "traceId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "updatedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      }
+     ],
+     "vps": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "createdAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "updatedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "vpsId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "service.activeIntegrations.nginx",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.activeIntegrations.terminal",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.activeIntegrations.traefik",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.lastSeen",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ],
+     "database": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "connections.available",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "connections.current",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "connections.totalCreated",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "dbId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "latency.ping",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "latency.read.avg",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "latency.read.max",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "latency.write.avg",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "latency.write.max",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "locks.activeReaders",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "locks.activeWriters",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "locks.queuedReaders",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "locks.queuedWriters",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "memory.mapped",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "memory.resident",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "memory.virtual",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.assertsRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.cacheDirtyMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.cacheEvictionsRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.cacheMaxMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.cacheUsedMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.cacheUsedPercent",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.compressionRatio",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.cursorsOpen",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.cursorsTimedOutRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.diskTotalMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.diskUsedMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.diskUsedPercent",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.docsExaminedRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.docsReturnedRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.keysExaminedRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.logicalDataSizeMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.oplogWindowSeconds",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.replicationLagMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.scanAndOrderRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.scanRatio",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.ticketsAvailableRead",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mongo.ticketsAvailableWrite",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mysql.abortedConnectsRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mysql.historyListLength",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mysql.innodbLogWaitsRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mysql.openTables",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mysql.rowLockTimeAvgMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mysql.rowLockWaitsRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mysql.tableCacheHitRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mysql.threadCacheHitRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "mysql.tmpDiskTablesRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "network.bytesIn",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "network.bytesOut",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "network.numRequests",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "ops.command",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "ops.delete",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "ops.insert",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "ops.query",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "ops.update",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.autovacuumWorkersActive",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.buffersBackendRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.buffersCheckpointRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.buffersCleanRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.checkpointsRequestedRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.checkpointsTimedRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.deadTuples",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.idleInTransaction",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.liveTuples",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.longestTransactionSeconds",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.oldestAutovacuumAgeSeconds",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.replicationSlotLagBytes",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.tempFilesRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.walBytesRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pg.xidAgePercent",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.aofLastWriteOk",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.blockedClients",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.commandsFailedRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.commandsRejectedRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.connectedReplicas",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.evictedKeys",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.expiredKeys",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.fragmentationRatio",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.hitRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.keyspaceHits",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.keyspaceMisses",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.masterLinkUp",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.masterReplOffsetLagBytes",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.memClientsMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.memDatasetMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.memoryUsedPercent",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.memOverheadMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.pubsubChannels",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.rdbChangesSinceSave",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.rdbLastBgsaveOk",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "redis.usedMemoryPeak",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "scans.collectionScans",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "scans.indexScans",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.activeQueries",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.blockedQueries",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.cacheHitRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.deadlocks",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.indexScans",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.replicationLagMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.rowsModified",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.rowsReturned",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.slowQueries",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.tableScans",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.tempBytesWritten",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.transactionsCommitted",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.transactionsRolledBack",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sql.waitEvents",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "storage.dataSize",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "storage.indexSize",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "storage.objects",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "storage.storageSize",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "throughput.read",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "throughput.total",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "throughput.write",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "timestamp",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "uptimeSeconds",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.capabilitiesCheckedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.errorMessage",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.instance.aofEnabled",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.instance.clusterEnabled",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.instance.maxConnections",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.instance.maxMemoryMb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.instance.maxMemoryPolicy",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.instance.readOnly",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.instance.role",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.instance.storageEngine",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.interval",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.lastCheck",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.topology.isReplica",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.topology.kind",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.topology.members.healthy",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.topology.members.lagBytes",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.topology.members.lagMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.topology.members.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.topology.members.role",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.topology.members.self",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.topology.members.state",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.topologyCheckedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.type",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.version",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ],
+     "queue": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "completedRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "consumerCount",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "depth.active",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "depth.delayed",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "depth.paused",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "depth.prioritized",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "depth.waiting",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "depth.waitingChildren",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "dlqDepth",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "etaToEmptyMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "failedRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "isPaused",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "netRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "oldestDelayedAgeMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "oldestWaitingAgeMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "pending",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "queueName",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "sourceId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "timestamp",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.backoffUntil",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.consecutiveFailures",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.discoveredQueues",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.errorMessage",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.interval",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.lastCheck",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.managementUrl",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.mode",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.nextPollAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.queueFilter",
+       "type": "array<string>",
+       "desc": "Auto-detected array<string>"
+      },
+      {
+       "field": "service.status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.system",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.version",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ],
+     "uptime": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "createdAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "latency",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "monitorId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "statusCode",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "updatedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.domain.daysRemaining",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.domain.error",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.domain.expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.domain.lastCheckedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.domain.nameServers",
+       "type": "array<string>",
+       "desc": "Auto-detected array<string>"
+      },
+      {
+       "field": "service.domain.registeredAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.domain.registeredDomain",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.domain.registrar",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.domain.status",
+       "type": "array<string>",
+       "desc": "Auto-detected array<string>"
+      },
+      {
+       "field": "service.expectedStatus",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.interval",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.isLocked",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.lastCheck",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.lastDownAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.lockTime",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.method",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.nextCheck",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.ssl.daysRemaining",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.ssl.error",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.ssl.issuer",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.ssl.lastCheckedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.ssl.protocol",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.ssl.subject",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.ssl.valid",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.ssl.validFrom",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.ssl.validTo",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.url",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ],
+     "rum": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "browser",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "city",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "connectionType",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "country",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "createdAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "device",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "deviceMemory",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "duration",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "frustration.deadClicks",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "frustration.errorCount",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "frustration.rageClicks",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "ip",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "os",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "path",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "referrer",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "serviceId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "sessionId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "spans.duration",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "spans.method",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "spans.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "spans.parentSpanId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "spans.size",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "spans.spanId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "spans.startTime",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "spans.status",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "spans.type",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "timestamp",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "timings.dns",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "timings.domComplete",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "timings.domInteractive",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "timings.ssl",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "timings.tcp",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "timings.ttfb",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "traceId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "traceType",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "updatedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "url",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "userAgent",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "vitals.cls",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "vitals.fcp",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "vitals.inp",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "vitals.lcp",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.domains",
+       "type": "array<string>",
+       "desc": "Auto-detected array<string>"
+      },
+      {
+       "field": "service.lastSeen",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.samplingRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      }
+     ],
+     "task": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "attempts",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "duration",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "isDeadLetter",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "queueDelay",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "resourceMetrics.cpuSystemUs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "resourceMetrics.cpuUserUs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "resourceMetrics.memoryDeltaBytes",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "runId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "serviceId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "taskName",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "taskType",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "timestamp",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "triggerTraceId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.lastSeen",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ],
+     "errors": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "errorClass",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "fingerprint",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "firstSeen",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "lastSeen",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "message",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "serviceId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "serviceModel",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "totalCount",
+       "type": "number",
+       "desc": "Auto-detected number"
+      }
+     ],
+     "runtime": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "activeHandles",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "activeRequests",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "arrayBuffersBytes",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "cpuSystemUs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "cpuUserUs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "eventLoopLagMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "eventLoopLagP50Ms",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "eventLoopLagP99Ms",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "eventLoopUtilizationPercent",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "externalBytes",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "gcMajorCount",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "gcMinorCount",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "gcTotalCount",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "gcTotalDurationMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "heapTotalBytes",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "heapUsedBytes",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "heapUsedPercent",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "rssBytes",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "sampleCount",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "serviceId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "timestamp",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "uptimeSeconds",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.framework",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.lastSeen",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ],
+     "web": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "browser",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "channel",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "city",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "country",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "createdAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "device",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "duration",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "eventName",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "language",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "os",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "path",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "referrer",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "region",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "screen",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "sessionId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "title",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "type",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "updatedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "url",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "utm.campaign",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "utm.content",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "utm.medium",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "utm.source",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "utm.term",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "visitorId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "webId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "service.domain",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ],
+     "firebase": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "auth.activeUsersDaily",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "auth.activeUsersMonthly",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "auth.anonymousUsers",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "auth.disabledUsers",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "auth.emailVerifiedCount",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "auth.mfaEnrolledCount",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "auth.newSignups24h",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "auth.recentSignIns1h",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "auth.totalUsers",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "providers.anonymous",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "providers.apple",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "providers.facebook",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "providers.github",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "providers.google",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "providers.microsoft",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "providers.other",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "providers.password",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "providers.phone",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "providers.twitter",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "serviceId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "timestamp",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.errorMessage",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.interval",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.lastCheck",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.projectId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ],
+     "ai": [
+      {
+       "field": "_id",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "costEstimated",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "costUsd",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "createdAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "depth",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "errorMessage",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "errorType",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "expiresAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "finishReason",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "generationId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "latencyMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "operation",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "parentGenerationId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "provider",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "reasoningTokens",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "requestModel",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "responseModel",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "sourceId",
+       "type": "objectId",
+       "desc": "Auto-detected objectId"
+      },
+      {
+       "field": "startTime",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "status",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "statusCode",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "streaming",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "timestamp",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "timeToFirstTokenMs",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "tokensIn",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "tokensOut",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "totalTokens",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "traceId",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "type",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "updatedAt",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.lastSeen",
+       "type": "date",
+       "desc": "Auto-detected date"
+      },
+      {
+       "field": "service.managementUrl",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.name",
+       "type": "string",
+       "desc": "Auto-detected string"
+      },
+      {
+       "field": "service.settings.captureContent",
+       "type": "boolean",
+       "desc": "Auto-detected boolean"
+      },
+      {
+       "field": "service.settings.maskingRules",
+       "type": "array<string>",
+       "desc": "Auto-detected array<string>"
+      },
+      {
+       "field": "service.settings.sampleRate",
+       "type": "number",
+       "desc": "Auto-detected number"
+      },
+      {
+       "field": "service.type",
+       "type": "string",
+       "desc": "Auto-detected string"
+      }
+     ]
+    }
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/dashboard/capabilities",
+  "route": "GET /api/dashboard/capabilities",
+  "status": 200,
+  "body": {
+   "relativeRanges": [
+    "30m",
+    "1h",
+    "3h",
+    "6h",
+    "12h",
+    "24h",
+    "3d",
+    "7d"
+   ],
+   "services": {
+    "apm": 30,
+    "rum": 30,
+    "logs": 30,
+    "task": 30,
+    "web": 30,
+    "database": 30,
+    "firebase": 30,
+    "server": 30,
+    "errors": 30,
+    "monitor": 30,
+    "views": 30,
+    "queue": 30,
+    "ai": 30
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "relativeRanges": [
+     "30m",
+     "1h",
+     "3h",
+     "6h",
+     "12h",
+     "24h",
+     "3d",
+     "7d"
+    ],
+    "services": {
+     "apm": 3,
+     "rum": 3,
+     "logs": 3,
+     "task": 3,
+     "web": 3,
+     "database": 3,
+     "firebase": 3,
+     "server": 3,
+     "errors": 3,
+     "monitor": 3,
+     "views": 3,
+     "queue": 3,
+     "ai": 3
+    }
+   }
+  },
+  "anonymous": 401
+ }
+]

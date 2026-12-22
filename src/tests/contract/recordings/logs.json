@@ -1,0 +1,926 @@
+[
+ {
+  "request": "POST /api/logs/keys",
+  "route": "POST /api/logs/keys",
+  "status": 201,
+  "body": {
+   "key": "sz_log_<key1>",
+   "record": {
+    "id": "<id1>",
+    "name": "alice log key",
+    "prefix": "<varies>",
+    "scopes": [
+     "ingest"
+    ],
+    "lastUsedAt": null,
+    "revokedAt": null,
+    "createdAt": "2026-03-10T12:30:00.000Z"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/logs",
+  "route": "POST /api/ingest/logs",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedLogs": 4,
+   "dropped": 0
+  }
+ },
+ {
+  "request": "POST /api/ingest/logs",
+  "route": "POST /api/ingest/logs",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedLogs": 1,
+   "dropped": 0
+  }
+ },
+ {
+  "request": "POST /api/ingest/logs",
+  "route": "POST /api/ingest/logs",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedLogs": 2,
+   "dropped": 0
+  }
+ },
+ {
+  "request": "POST /api/ingest/logs",
+  "route": "POST /api/ingest/logs",
+  "status": 401,
+  "body": {
+   "error": "Missing or invalid API Key or Web ID for telemetry ingestion."
+  }
+ },
+ {
+  "request": "GET /api/logs?range=1h&limit=2",
+  "route": "GET /api/logs",
+  "status": 200,
+  "body": {
+   "logs": [
+    {
+     "_id": "<id2>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "info",
+     "severityNumber": 9,
+     "level": "info",
+     "source": "external",
+     "message": "alice line 2",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T12:12:00.000Z",
+     "expiresAt": "2026-04-09T12:12:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    },
+    {
+     "_id": "<id3>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "info",
+     "severityNumber": 9,
+     "level": "info",
+     "source": "external",
+     "message": "alice line 1",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T12:11:00.000Z",
+     "expiresAt": "2026-04-09T12:11:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ],
+   "trend": [
+    {
+     "_id": "2026-03-10T11:40:00.000Z",
+     "count": 1
+    },
+    {
+     "_id": "2026-03-10T11:44:00.000Z",
+     "count": 1
+    },
+    {
+     "_id": "2026-03-10T11:45:00.000Z",
+     "count": 1
+    },
+    {
+     "_id": "2026-03-10T11:46:00.000Z",
+     "count": 1
+    },
+    {
+     "_id": "2026-03-10T12:10:00.000Z",
+     "count": 1
+    },
+    {
+     "_id": "2026-03-10T12:11:00.000Z",
+     "count": 1
+    },
+    {
+     "_id": "2026-03-10T12:12:00.000Z",
+     "count": 1
+    }
+   ],
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "hasMore": true,
+   "nextCursor": "<cursor1>",
+   "pagination": {
+    "total": 7,
+    "page": 1,
+    "limit": 2,
+    "pages": 4
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "logs": [],
+    "trend": [],
+    "timeRange": {
+     "effectiveStart": "2026-03-10T11:30:00.000Z",
+     "effectiveEnd": "2026-03-10T12:30:00.000Z",
+     "maxRetentionDays": 3,
+     "granularity": "1m"
+    },
+    "hasMore": false,
+    "nextCursor": null,
+    "pagination": {
+     "total": 0,
+     "page": 1,
+     "limit": 2,
+     "pages": 0
+    }
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/logs?range=1h&limit=2&cursor=<cursor1>",
+  "route": "GET /api/logs",
+  "status": 200,
+  "body": {
+   "logs": [
+    {
+     "_id": "<id4>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "debug",
+     "severityNumber": 5,
+     "level": "debug",
+     "source": "external",
+     "message": "alice single line",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T12:10:00.000Z",
+     "expiresAt": "2026-04-09T12:10:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    },
+    {
+     "_id": "<id5>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "info",
+     "severityNumber": 9,
+     "level": "info",
+     "source": "external",
+     "message": "alice restarted",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T11:46:00.000Z",
+     "expiresAt": "2026-04-09T11:46:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ],
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "hasMore": true,
+   "nextCursor": "<cursor2>",
+   "pagination": {
+    "limit": 2
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "logs": [],
+    "timeRange": {
+     "effectiveStart": "2026-03-10T11:30:00.000Z",
+     "effectiveEnd": "2026-03-10T12:30:00.000Z",
+     "maxRetentionDays": 3,
+     "granularity": "1m"
+    },
+    "hasMore": false,
+    "nextCursor": null,
+    "pagination": {
+     "limit": 2
+    }
+   }
+  }
+ },
+ {
+  "request": "GET /api/logs?range=1h&page=2&limit=2",
+  "route": "GET /api/logs",
+  "status": 200,
+  "body": {
+   "logs": [
+    {
+     "_id": "<id4>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "debug",
+     "severityNumber": 5,
+     "level": "debug",
+     "source": "external",
+     "message": "alice single line",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T12:10:00.000Z",
+     "expiresAt": "2026-04-09T12:10:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    },
+    {
+     "_id": "<id5>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "info",
+     "severityNumber": 9,
+     "level": "info",
+     "source": "external",
+     "message": "alice restarted",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T11:46:00.000Z",
+     "expiresAt": "2026-04-09T11:46:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ],
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "hasMore": true,
+   "nextCursor": "<cursor2>",
+   "pagination": {
+    "total": 7,
+    "page": 2,
+    "limit": 2,
+    "pages": 4
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "logs": [],
+    "timeRange": {
+     "effectiveStart": "2026-03-10T11:30:00.000Z",
+     "effectiveEnd": "2026-03-10T12:30:00.000Z",
+     "maxRetentionDays": 3,
+     "granularity": "1m"
+    },
+    "hasMore": false,
+    "nextCursor": null,
+    "pagination": {
+     "total": 0,
+     "page": 2,
+     "limit": 2,
+     "pages": 0
+    }
+   }
+  }
+ },
+ {
+  "request": "GET /api/logs?range=1h&search=crashed",
+  "route": "GET /api/logs",
+  "status": 200,
+  "body": {
+   "logs": [
+    {
+     "_id": "<id6>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "error",
+     "severityNumber": 17,
+     "level": "error",
+     "source": "external",
+     "message": "alice crashed",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T11:45:00.000Z",
+     "expiresAt": "2026-04-09T11:45:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ],
+   "trend": [
+    {
+     "_id": "2026-03-10T11:45:00.000Z",
+     "count": 1
+    }
+   ],
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "hasMore": false,
+   "nextCursor": "<cursor3>",
+   "pagination": {
+    "total": 1,
+    "page": 1,
+    "limit": 100,
+    "pages": 1
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "logs": [],
+    "trend": [],
+    "timeRange": {
+     "effectiveStart": "2026-03-10T11:30:00.000Z",
+     "effectiveEnd": "2026-03-10T12:30:00.000Z",
+     "maxRetentionDays": 3,
+     "granularity": "1m"
+    },
+    "hasMore": false,
+    "nextCursor": null,
+    "pagination": {
+     "total": 0,
+     "page": 1,
+     "limit": 100,
+     "pages": 0
+    }
+   }
+  }
+ },
+ {
+  "request": "GET /api/logs?range=1h&search=level%3Aerror",
+  "route": "GET /api/logs",
+  "status": 200,
+  "body": {
+   "logs": [
+    {
+     "_id": "<id6>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "error",
+     "severityNumber": 17,
+     "level": "error",
+     "source": "external",
+     "message": "alice crashed",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T11:45:00.000Z",
+     "expiresAt": "2026-04-09T11:45:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    },
+    {
+     "_id": "<id7>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "error",
+     "severityNumber": 17,
+     "level": "error",
+     "source": "external",
+     "message": "alice gave up",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T11:44:00.000Z",
+     "expiresAt": "2026-04-09T11:44:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ],
+   "trend": [
+    {
+     "_id": "2026-03-10T11:44:00.000Z",
+     "count": 1
+    },
+    {
+     "_id": "2026-03-10T11:45:00.000Z",
+     "count": 1
+    }
+   ],
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "hasMore": false,
+   "nextCursor": "<cursor4>",
+   "pagination": {
+    "total": 2,
+    "page": 1,
+    "limit": 100,
+    "pages": 1
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "logs": [],
+    "trend": [],
+    "timeRange": {
+     "effectiveStart": "2026-03-10T11:30:00.000Z",
+     "effectiveEnd": "2026-03-10T12:30:00.000Z",
+     "maxRetentionDays": 3,
+     "granularity": "1m"
+    },
+    "hasMore": false,
+    "nextCursor": null,
+    "pagination": {
+     "total": 0,
+     "page": 1,
+     "limit": 100,
+     "pages": 0
+    }
+   }
+  }
+ },
+ {
+  "request": "GET /api/logs/facets?range=1h&fields=level",
+  "route": "GET /api/logs/facets",
+  "status": 200,
+  "body": {
+   "facets": {
+    "level": [
+     {
+      "value": "info",
+      "count": 4
+     },
+     {
+      "value": "error",
+      "count": 2
+     },
+     {
+      "value": "debug",
+      "count": 1
+     }
+    ]
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "facets": {
+     "level": []
+    }
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/logs/export?range=1h&format=csv",
+  "route": "GET /api/logs/export",
+  "status": 200,
+  "type": "text/csv",
+  "body": "timestamp,level,source,host,environment,traceId,spanId,message,attributes\n2026-03-10T12:12:00.000Z,info,external,,,,,alice line 2,\"{\"\"attributes\"\":{\"\"region\"\":\"\"eu\"\",\"\"attempt\"\":2}}\"\n2026-03-10T12:11:00.000Z,info,external,,,,,alice line 1,\"{\"\"attributes\"\":{\"\"region\"\":\"\"eu\"\",\"\"attempt\"\":2}}\"\n2026-03-10T12:10:00.000Z,debug,external,,,,,alice single line,\"{\"\"attributes\"\":{\"\"region\"\":\"\"eu\"\",\"\"attempt\"\":2}}\"\n2026-03-10T11:46:00.000Z,info,external,,,,,alice restarted,\"{\"\"attributes\"\":{\"\"region\"\":\"\"eu\"\",\"\"attempt\"\":2}}\"\n2026-03-10T11:45:00.000Z,error,external,,,,,alice crashed,\"{\"\"attributes\"\":{\"\"region\"\":\"\"eu\"\",\"\"attempt\"\":2}}\"\n2026-03-10T11:44:00.000Z,error,external,,,,,alice gave up,\"{\"\"attributes\"\":{\"\"region\"\":\"\"eu\"\",\"\"attempt\"\":2}}\"\n2026-03-10T11:40:00.000Z,info,external,,,,,alice started,\"{\"\"attributes\"\":{\"\"region\"\":\"\"eu\"\",\"\"attempt\"\":2}}\"\n",
+  "outsider": {
+   "status": 200,
+   "body": "timestamp,level,source,host,environment,traceId,spanId,message,attributes\n"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/logs/export?range=1h&format=json",
+  "route": "GET /api/logs/export",
+  "status": 200,
+  "type": "application/x-ndjson",
+  "body": [
+   {
+    "timestamp": "2026-03-10T12:12:00.000Z",
+    "level": "info",
+    "severityNumber": 9,
+    "source": "external",
+    "message": "alice line 2",
+    "attributes": {
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     }
+    }
+   },
+   {
+    "timestamp": "2026-03-10T12:11:00.000Z",
+    "level": "info",
+    "severityNumber": 9,
+    "source": "external",
+    "message": "alice line 1",
+    "attributes": {
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     }
+    }
+   },
+   {
+    "timestamp": "2026-03-10T12:10:00.000Z",
+    "level": "debug",
+    "severityNumber": 5,
+    "source": "external",
+    "message": "alice single line",
+    "attributes": {
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     }
+    }
+   },
+   {
+    "timestamp": "2026-03-10T11:46:00.000Z",
+    "level": "info",
+    "severityNumber": 9,
+    "source": "external",
+    "message": "alice restarted",
+    "attributes": {
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     }
+    }
+   },
+   {
+    "timestamp": "2026-03-10T11:45:00.000Z",
+    "level": "error",
+    "severityNumber": 17,
+    "source": "external",
+    "message": "alice crashed",
+    "attributes": {
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     }
+    }
+   },
+   {
+    "timestamp": "2026-03-10T11:44:00.000Z",
+    "level": "error",
+    "severityNumber": 17,
+    "source": "external",
+    "message": "alice gave up",
+    "attributes": {
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     }
+    }
+   },
+   {
+    "timestamp": "2026-03-10T11:40:00.000Z",
+    "level": "info",
+    "severityNumber": 9,
+    "source": "external",
+    "message": "alice started",
+    "attributes": {
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     }
+    }
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ },
+ {
+  "request": "GET /api/logs/ingest-stats",
+  "route": "GET /api/logs/ingest-stats",
+  "status": 200,
+  "body": {
+   "windowHours": 24,
+   "totals": {
+    "accepted": 7,
+    "dropped": 0,
+    "received": 7
+   },
+   "series": [
+    {
+     "bucket": "2026-03-10T12:00:00.000Z",
+     "accepted": 7,
+     "dropped": 0
+    }
+   ],
+   "keys": [
+    {
+     "id": "<id1>",
+     "name": "alice log key",
+     "prefix": "<varies>",
+     "lastUsedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "windowHours": 24,
+    "totals": {
+     "accepted": 0,
+     "dropped": 0,
+     "received": 0
+    },
+    "series": [],
+    "keys": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/logs/key",
+  "route": "GET /api/logs/key",
+  "status": 200,
+  "body": {
+   "key": "<varies>",
+   "prefix": "<varies>",
+   "masked": true
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "key": "<varies>",
+    "prefix": "<varies>",
+    "masked": false
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/logs/keys",
+  "route": "GET /api/logs/keys",
+  "status": 200,
+  "body": {
+   "keys": [
+    {
+     "id": "<id1>",
+     "name": "alice log key",
+     "prefix": "<varies>",
+     "scopes": [
+      "ingest"
+     ],
+     "lastUsedAt": "2026-03-10T12:30:00.000Z",
+     "revokedAt": null,
+     "createdAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "keys": [
+     {
+      "id": "<id8>",
+      "name": "Default Key",
+      "prefix": "<varies>",
+      "scopes": [
+       "ingest"
+      ],
+      "lastUsedAt": null,
+      "revokedAt": null,
+      "createdAt": "2026-03-10T12:30:00.000Z"
+     }
+    ]
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/logs/<id2>",
+  "route": "GET /api/logs/:id",
+  "status": 200,
+  "body": {
+   "log": {
+    "_id": "<id2>",
+    "ownerId": "alice-logs",
+    "serviceModel": "External",
+    "severityText": "info",
+    "severityNumber": 9,
+    "level": "info",
+    "source": "external",
+    "message": "alice line 2",
+    "attributes": {
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     }
+    },
+    "timestamp": "2026-03-10T12:12:00.000Z",
+    "expiresAt": "2026-04-09T12:12:00.000Z",
+    "__v": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Log not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/logs/<id3>/context?limit=2",
+  "route": "GET /api/logs/:id/context",
+  "status": 200,
+  "body": {
+   "before": [
+    {
+     "_id": "<id5>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "info",
+     "severityNumber": 9,
+     "level": "info",
+     "source": "external",
+     "message": "alice restarted",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T11:46:00.000Z",
+     "expiresAt": "2026-04-09T11:46:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    },
+    {
+     "_id": "<id4>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "debug",
+     "severityNumber": 5,
+     "level": "debug",
+     "source": "external",
+     "message": "alice single line",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T12:10:00.000Z",
+     "expiresAt": "2026-04-09T12:10:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ],
+   "anchor": {
+    "_id": "<id3>",
+    "ownerId": "alice-logs",
+    "serviceModel": "External",
+    "severityText": "info",
+    "severityNumber": 9,
+    "level": "info",
+    "source": "external",
+    "message": "alice line 1",
+    "attributes": {
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     }
+    },
+    "timestamp": "2026-03-10T12:11:00.000Z",
+    "expiresAt": "2026-04-09T12:11:00.000Z",
+    "__v": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z"
+   },
+   "after": [
+    {
+     "_id": "<id2>",
+     "ownerId": "alice-logs",
+     "serviceModel": "External",
+     "severityText": "info",
+     "severityNumber": 9,
+     "level": "info",
+     "source": "external",
+     "message": "alice line 2",
+     "attributes": {
+      "attributes": {
+       "region": "eu",
+       "attempt": 2
+      }
+     },
+     "timestamp": "2026-03-10T12:12:00.000Z",
+     "expiresAt": "2026-04-09T12:12:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Log not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/logs/keys/<id1>",
+  "route": "DELETE /api/logs/keys/:id",
+  "status": 200,
+  "body": {
+   "ok": true,
+   "record": {
+    "id": "<id1>",
+    "name": "alice log key",
+    "prefix": "<varies>",
+    "scopes": [
+     "ingest"
+    ],
+    "lastUsedAt": "2026-03-10T12:30:00.000Z",
+    "revokedAt": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Key not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/logs",
+  "route": "POST /api/ingest/logs",
+  "status": 401,
+  "body": {
+   "error": "Missing or invalid API Key or Web ID for telemetry ingestion."
+  }
+ }
+]

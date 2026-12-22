@@ -1,0 +1,615 @@
+[
+ {
+  "request": "GET /api/billing/plans",
+  "route": "GET /api/billing/plans",
+  "status": 200,
+  "body": {
+   "plans": [
+    {
+     "id": "starter",
+     "name": "Starter",
+     "priceMonthly": 0,
+     "priceAnnual": 0,
+     "maxServicesPerType": 1,
+     "maxIngestionBytes": 2147483648,
+     "maxOrganizations": 1,
+     "retentionDays": 3,
+     "dodoProductIdMonthly": null,
+     "dodoProductIdAnnual": null
+    },
+    {
+     "id": "pro",
+     "name": "Pro",
+     "priceMonthly": 29,
+     "priceAnnual": 278,
+     "maxServicesPerType": 5,
+     "maxIngestionBytes": 16106127360,
+     "maxOrganizations": 3,
+     "retentionDays": 15,
+     "dodoProductIdMonthly": "pdt_0NfOCqR7Jh4KxjWipmxdi",
+     "dodoProductIdAnnual": "pdt_0NfOCqHOShtUikkTy0h87"
+    },
+    {
+     "id": "business",
+     "name": "Business",
+     "priceMonthly": 99,
+     "priceAnnual": 950,
+     "maxServicesPerType": 99999,
+     "maxIngestionBytes": 107374182400,
+     "maxOrganizations": 10,
+     "retentionDays": 30,
+     "dodoProductIdMonthly": "pdt_0NfOCpyjpqRvf5QvCdVqn",
+     "dodoProductIdAnnual": "pdt_0NfOCpozTewfGT6bjez95"
+    },
+    {
+     "id": "enterprise",
+     "name": "Enterprise",
+     "priceMonthly": -1,
+     "priceAnnual": -1,
+     "maxServicesPerType": 99999,
+     "maxIngestionBytes": 1073741824000,
+     "maxOrganizations": 99999,
+     "retentionDays": 90,
+     "dodoProductIdMonthly": null,
+     "dodoProductIdAnnual": null
+    }
+   ]
+  }
+ },
+ {
+  "request": "POST /api/apm/register",
+  "route": "POST /api/apm/register",
+  "status": 201,
+  "body": {
+   "message": "Service Created",
+   "serviceId": "<id1>",
+   "apiKey": "sz_apm_<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/apm",
+  "route": "POST /api/ingest/apm",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedTraces": 6,
+   "queuedErrors": 1,
+   "queuedLogs": 1,
+   "queuedRuntimeMetrics": 2
+  }
+ },
+ {
+  "request": "GET /api/billing/storage-stats",
+  "route": "GET /api/billing/storage-stats",
+  "status": 200,
+  "body": {
+   "stats": [
+    {
+     "service": "APM Traces",
+     "count": 6,
+     "color": "#f97316"
+    },
+    {
+     "service": "Logs",
+     "count": 1,
+     "color": "#3b82f6"
+    },
+    {
+     "service": "RUM Events",
+     "count": 0,
+     "color": "#ec4899"
+    },
+    {
+     "service": "Tasks",
+     "count": 0,
+     "color": "#6366f1"
+    }
+   ],
+   "totalCount": 7,
+   "currentMonthBytes": 0,
+   "maxIngestionBytes": 2147483648
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "stats": [
+     {
+      "service": "APM Traces",
+      "count": 0,
+      "color": "#f97316"
+     },
+     {
+      "service": "Logs",
+      "count": 0,
+      "color": "#3b82f6"
+     },
+     {
+      "service": "RUM Events",
+      "count": 0,
+      "color": "#ec4899"
+     },
+     {
+      "service": "Tasks",
+      "count": 0,
+      "color": "#6366f1"
+     }
+    ],
+    "totalCount": 0,
+    "currentMonthBytes": 0,
+    "maxIngestionBytes": 2147483648
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/billing/subscription",
+  "route": "GET /api/billing/subscription",
+  "status": 200,
+  "body": {
+   "subscription": {
+    "_id": "<id3>",
+    "ownerId": "alice-billing",
+    "planId": "starter",
+    "status": "active",
+    "provider": "none",
+    "billingInterval": "monthly",
+    "startedAt": "2026-03-10T12:30:00.000Z",
+    "currentMonthBytes": 0,
+    "quotaResetAt": "2026-04-10T12:30:00.000Z",
+    "billingCycleReset": "2026-04-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "plan": {
+    "name": "Starter",
+    "maxIngestionBytes": 2147483648,
+    "maxServicesPerType": 1
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "subscription": {
+     "_id": "<id2>",
+     "ownerId": "bob-billing",
+     "planId": "starter",
+     "status": "active",
+     "provider": "none",
+     "billingInterval": "monthly",
+     "startedAt": "2026-03-10T12:30:00.000Z",
+     "currentMonthBytes": 0,
+     "quotaResetAt": "2026-04-10T12:30:00.000Z",
+     "billingCycleReset": "2026-04-10T12:30:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    },
+    "plan": {
+     "name": "Starter",
+     "maxIngestionBytes": 2147483648,
+     "maxServicesPerType": 1
+    }
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/billing/cancel",
+  "route": "POST /api/billing/cancel",
+  "status": 400,
+  "body": {
+   "error": "No active paid subscription to cancel."
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/billing/checkout-session",
+  "route": "POST /api/billing/checkout-session",
+  "status": 200,
+  "body": {},
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 200,
+  "type": "text/html",
+  "body": "OK"
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 401,
+  "type": "text/html",
+  "body": "Unauthorized: Timestamp too old or too new"
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 200,
+  "type": "text/html",
+  "body": "OK"
+ },
+ {
+  "request": "GET /api/billing/subscription",
+  "route": "GET /api/billing/subscription",
+  "status": 200,
+  "body": {
+   "subscription": {
+    "_id": "<id3>",
+    "ownerId": "alice-billing",
+    "planId": "pro",
+    "status": "active",
+    "provider": "dodo",
+    "billingInterval": "monthly",
+    "startedAt": "2026-03-10T12:30:00.000Z",
+    "currentMonthBytes": 0,
+    "quotaResetAt": "2026-04-01T00:00:00.000Z",
+    "billingCycleReset": "2026-04-01T00:00:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "cancelEffectiveAt": null,
+    "cancelRequestedAt": null,
+    "onHoldSince": null,
+    "providerCustomerId": "customer-1",
+    "providerSubscriptionId": "subscription-alice-billing"
+   },
+   "plan": {
+    "name": "Pro",
+    "maxIngestionBytes": 16106127360,
+    "maxServicesPerType": 5
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "subscription": {
+     "_id": "<id2>",
+     "ownerId": "bob-billing",
+     "planId": "starter",
+     "status": "active",
+     "provider": "none",
+     "billingInterval": "monthly",
+     "startedAt": "2026-03-10T12:30:00.000Z",
+     "currentMonthBytes": 0,
+     "quotaResetAt": "2026-04-10T12:30:00.000Z",
+     "billingCycleReset": "2026-04-10T12:30:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    },
+    "plan": {
+     "name": "Starter",
+     "maxIngestionBytes": 2147483648,
+     "maxServicesPerType": 1
+    }
+   }
+  }
+ },
+ {
+  "request": "POST /api/billing/checkout-session",
+  "route": "POST /api/billing/checkout-session",
+  "status": 409,
+  "body": {
+   "error": "You already have an active subscription. Use the plan change option in your profile to switch plans.",
+   "code": "ACTIVE_SUBSCRIPTION_EXISTS"
+  }
+ },
+ {
+  "request": "POST /api/billing/change-plan",
+  "route": "POST /api/billing/change-plan",
+  "status": 200,
+  "body": {
+   "message": "Plan change to Business (monthly) initiated successfully.",
+   "targetPlan": "business",
+   "targetPlanName": "Business",
+   "billingInterval": "monthly",
+   "isUpgrade": true
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 200,
+  "type": "text/html",
+  "body": "OK"
+ },
+ {
+  "request": "GET /api/billing/subscription",
+  "route": "GET /api/billing/subscription",
+  "status": 200,
+  "body": {
+   "subscription": {
+    "_id": "<id3>",
+    "ownerId": "alice-billing",
+    "planId": "business",
+    "status": "active",
+    "provider": "dodo",
+    "billingInterval": "monthly",
+    "startedAt": "2026-03-10T12:30:00.000Z",
+    "currentMonthBytes": 0,
+    "quotaResetAt": "2026-04-01T00:00:00.000Z",
+    "billingCycleReset": "2026-04-01T00:00:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "cancelEffectiveAt": null,
+    "cancelRequestedAt": null,
+    "onHoldSince": null,
+    "providerCustomerId": "customer-1",
+    "providerSubscriptionId": "subscription-alice-billing"
+   },
+   "plan": {
+    "name": "Business",
+    "maxIngestionBytes": 107374182400,
+    "maxServicesPerType": 99999
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "subscription": {
+     "_id": "<id2>",
+     "ownerId": "bob-billing",
+     "planId": "starter",
+     "status": "active",
+     "provider": "none",
+     "billingInterval": "monthly",
+     "startedAt": "2026-03-10T12:30:00.000Z",
+     "currentMonthBytes": 0,
+     "quotaResetAt": "2026-04-10T12:30:00.000Z",
+     "billingCycleReset": "2026-04-10T12:30:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    },
+    "plan": {
+     "name": "Starter",
+     "maxIngestionBytes": 2147483648,
+     "maxServicesPerType": 1
+    }
+   }
+  }
+ },
+ {
+  "request": "GET /api/billing/transactions",
+  "route": "GET /api/billing/transactions",
+  "status": 200,
+  "body": {
+   "transactions": [
+    {
+     "transactionId": "payment-1",
+     "provider": "dodo",
+     "amount": 19,
+     "currency": "USD",
+     "status": "completed",
+     "receiptUrl": "https://pay.example.com/1",
+     "billedAt": "2026-03-01T00:00:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "transactions": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/billing/transactions/payment-1/receipt",
+  "route": "GET /api/billing/transactions/:transactionId/receipt",
+  "status": 200,
+  "body": {
+   "url": "https://pay.example.com/1"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Transaction not found."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/billing/cancel",
+  "route": "POST /api/billing/cancel",
+  "status": 200,
+  "body": {
+   "message": "Subscription cancellation requested. Your plan remains active until the end of your current billing cycle.",
+   "cancelEffectiveAt": "2026-04-01T00:00:00.000Z"
+  }
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 200,
+  "type": "text/html",
+  "body": "OK"
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 200,
+  "type": "text/html",
+  "body": "OK"
+ },
+ {
+  "request": "GET /api/billing/subscription",
+  "route": "GET /api/billing/subscription",
+  "status": 200,
+  "body": {
+   "subscription": {
+    "_id": "<id3>",
+    "ownerId": "alice-billing",
+    "planId": "business",
+    "status": "on_hold",
+    "provider": "dodo",
+    "billingInterval": "monthly",
+    "startedAt": "2026-03-10T12:30:00.000Z",
+    "currentMonthBytes": 0,
+    "quotaResetAt": "2026-04-10T12:30:00.000Z",
+    "billingCycleReset": "2026-04-01T00:00:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "cancelEffectiveAt": "2026-04-01T00:00:00.000Z",
+    "cancelRequestedAt": "2026-03-10T12:30:00.000Z",
+    "onHoldSince": "2026-03-10T12:30:00.000Z",
+    "providerCustomerId": "customer-1",
+    "providerSubscriptionId": "subscription-alice-billing"
+   },
+   "plan": {
+    "name": "Business",
+    "maxIngestionBytes": 107374182400,
+    "maxServicesPerType": 99999
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "subscription": {
+     "_id": "<id2>",
+     "ownerId": "bob-billing",
+     "planId": "starter",
+     "status": "active",
+     "provider": "none",
+     "billingInterval": "monthly",
+     "startedAt": "2026-03-10T12:30:00.000Z",
+     "currentMonthBytes": 0,
+     "quotaResetAt": "2026-04-10T12:30:00.000Z",
+     "billingCycleReset": "2026-04-10T12:30:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    },
+    "plan": {
+     "name": "Starter",
+     "maxIngestionBytes": 2147483648,
+     "maxServicesPerType": 1
+    }
+   }
+  }
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 200,
+  "type": "text/html",
+  "body": "OK"
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 200,
+  "type": "text/html",
+  "body": "OK"
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 200,
+  "type": "text/html",
+  "body": "OK"
+ },
+ {
+  "request": "GET /api/billing/transactions",
+  "route": "GET /api/billing/transactions",
+  "status": 200,
+  "body": {
+   "transactions": [
+    {
+     "transactionId": "payment-1",
+     "provider": "dodo",
+     "amount": 19,
+     "currency": "USD",
+     "status": "completed",
+     "receiptUrl": "https://pay.example.com/1",
+     "billedAt": "2026-03-01T00:00:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "transactions": []
+   }
+  }
+ },
+ {
+  "request": "POST /api/billing/dodo-webhook",
+  "route": "POST /api/billing/dodo-webhook",
+  "status": 200,
+  "type": "text/html",
+  "body": "OK"
+ },
+ {
+  "request": "GET /api/billing/subscription",
+  "route": "GET /api/billing/subscription",
+  "status": 200,
+  "body": {
+   "subscription": {
+    "_id": "<id3>",
+    "ownerId": "alice-billing",
+    "planId": "starter",
+    "status": "canceled",
+    "provider": "none",
+    "billingInterval": "monthly",
+    "startedAt": "2026-03-10T12:30:00.000Z",
+    "currentMonthBytes": 0,
+    "quotaResetAt": "2026-04-10T12:30:00.000Z",
+    "billingCycleReset": "2026-04-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "cancelEffectiveAt": "2026-03-10T12:30:00.000Z",
+    "cancelRequestedAt": "2026-03-10T12:30:00.000Z",
+    "onHoldSince": null,
+    "providerCustomerId": null,
+    "providerSubscriptionId": null
+   },
+   "plan": {
+    "name": "Starter",
+    "maxIngestionBytes": 2147483648,
+    "maxServicesPerType": 1
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "subscription": {
+     "_id": "<id2>",
+     "ownerId": "bob-billing",
+     "planId": "starter",
+     "status": "active",
+     "provider": "none",
+     "billingInterval": "monthly",
+     "startedAt": "2026-03-10T12:30:00.000Z",
+     "currentMonthBytes": 0,
+     "quotaResetAt": "2026-04-10T12:30:00.000Z",
+     "billingCycleReset": "2026-04-10T12:30:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    },
+    "plan": {
+     "name": "Starter",
+     "maxIngestionBytes": 2147483648,
+     "maxServicesPerType": 1
+    }
+   }
+  }
+ },
+ {
+  "request": "POST /api/ingest/apm",
+  "route": "POST /api/ingest/apm",
+  "status": 402,
+  "body": {
+   "error": "Subscription is past due or canceled. Please update your billing details."
+  }
+ }
+]

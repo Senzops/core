@@ -1,0 +1,223 @@
+[
+ {
+  "request": "POST /api/user/sync",
+  "route": "",
+  "status": 403,
+  "body": {
+   "error": "Verification required. Please confirm the code sent to your email.",
+   "code": "OTP_REQUIRED"
+  }
+ },
+ {
+  "request": "GET /api/auth/otp/status",
+  "route": "GET /api/auth/otp/status",
+  "status": 200,
+  "body": {
+   "verified": false,
+   "verifiedAt": null,
+   "sessionExpiresAt": null,
+   "maskedEmail": "ne••••@example.com",
+   "code": null,
+   "policy": {
+    "codeLength": 6,
+    "maxAttempts": 5,
+    "resendCooldownSeconds": 60
+   }
+  }
+ },
+ {
+  "request": "GET /api/vps/list",
+  "route": "",
+  "status": 403,
+  "body": {
+   "error": "Verification required. Please confirm the code sent to your email.",
+   "code": "OTP_REQUIRED"
+  }
+ },
+ {
+  "request": "POST /api/auth/otp/send",
+  "route": "POST /api/auth/otp/send",
+  "status": 200,
+  "body": {
+   "message": "Verification code sent.",
+   "reused": false,
+   "expiresAt": "2026-03-10T12:35:00.000Z",
+   "expiresInSeconds": 300,
+   "canResendAt": "2026-03-10T12:31:00.000Z",
+   "resendInSeconds": 60,
+   "attemptsRemaining": 5
+  }
+ },
+ {
+  "request": "POST /api/auth/otp/send",
+  "route": "POST /api/auth/otp/send",
+  "status": 200,
+  "body": {
+   "message": "A verification code is already on its way.",
+   "reused": true,
+   "expiresAt": "2026-03-10T12:35:00.000Z",
+   "expiresInSeconds": 300,
+   "canResendAt": "2026-03-10T12:31:00.000Z",
+   "resendInSeconds": 60,
+   "attemptsRemaining": 5
+  }
+ },
+ {
+  "request": "GET /api/auth/otp/status",
+  "route": "GET /api/auth/otp/status",
+  "status": 200,
+  "body": {
+   "verified": false,
+   "verifiedAt": null,
+   "sessionExpiresAt": null,
+   "maskedEmail": "ne••••@example.com",
+   "code": {
+    "expiresAt": "2026-03-10T12:35:00.000Z",
+    "expiresInSeconds": 300,
+    "canResendAt": "2026-03-10T12:31:00.000Z",
+    "resendInSeconds": 60,
+    "attemptsRemaining": 5
+   },
+   "policy": {
+    "codeLength": 6,
+    "maxAttempts": 5,
+    "resendCooldownSeconds": 60
+   }
+  }
+ },
+ {
+  "request": "POST /api/auth/otp/verify",
+  "route": "POST /api/auth/otp/verify",
+  "status": 400,
+  "body": {
+   "error": "Invalid verification code format.",
+   "code": "BAD_FORMAT"
+  }
+ },
+ {
+  "request": "POST /api/auth/otp/verify",
+  "route": "POST /api/auth/otp/verify",
+  "status": 401,
+  "body": {
+   "error": "Incorrect verification code.",
+   "code": "INCORRECT",
+   "attemptsRemaining": 4
+  }
+ },
+ {
+  "request": "POST /api/auth/otp/verify",
+  "route": "POST /api/auth/otp/verify",
+  "status": 200,
+  "body": {
+   "verified": true,
+   "sessionExpiresAt": "2026-04-09T12:30:00.000Z"
+  }
+ },
+ {
+  "request": "GET /api/auth/session",
+  "route": "GET /api/auth/session",
+  "status": 200,
+  "body": {
+   "verified": true,
+   "isDemo": false,
+   "verifiedAt": "2026-03-10T12:30:00.000Z",
+   "sessionExpiresAt": "2026-04-09T12:30:00.000Z"
+  }
+ },
+ {
+  "request": "POST /api/user/sync",
+  "route": "POST /api/user/sync",
+  "status": 200,
+  "body": {
+   "synced": true
+  }
+ },
+ {
+  "request": "GET /api/vps/list",
+  "route": "GET /api/vps/list",
+  "status": 200,
+  "body": []
+ },
+ {
+  "request": "POST /api/auth/revoke-sessions",
+  "route": "POST /api/auth/revoke-sessions",
+  "status": 200,
+  "body": {
+   "revoked": true
+  }
+ },
+ {
+  "request": "GET /api/vps/list",
+  "route": "",
+  "status": 401,
+  "body": {
+   "error": "Unauthorized: No token provided"
+  }
+ },
+ {
+  "request": "GET /api/vps/list",
+  "route": "",
+  "status": 403,
+  "body": {
+   "error": "Unauthorized: Invalid token"
+  }
+ },
+ {
+  "request": "GET /api/vps/list",
+  "route": "GET /api/vps/list",
+  "status": 200,
+  "body": []
+ },
+ {
+  "request": "POST /api/vps/register",
+  "route": "",
+  "status": 403,
+  "body": {
+   "error": "Demo mode is Read-Only."
+  }
+ },
+ {
+  "request": "POST /api/vps/register",
+  "route": "POST /api/vps/register",
+  "status": 201,
+  "body": {
+   "message": "VPS Registered",
+   "vpsId": "<id1>",
+   "apiKey": "<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/stats",
+  "route": "POST /api/ingest/stats",
+  "status": 200,
+  "body": {
+   "status": "ok"
+  }
+ },
+ {
+  "request": "POST /api/ingest/stats",
+  "route": "POST /api/ingest/stats",
+  "status": 200,
+  "body": {
+   "status": "ok"
+  }
+ },
+ {
+  "request": "DELETE /api/user/account",
+  "route": "DELETE /api/user/account",
+  "status": 400,
+  "body": {
+   "error": "Confirmation email does not match."
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/user/account",
+  "route": "DELETE /api/user/account",
+  "status": 200,
+  "body": {
+   "message": "Account and configuration plane successfully deleted."
+  }
+ }
+]

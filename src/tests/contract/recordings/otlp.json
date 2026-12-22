@@ -1,0 +1,132 @@
+[
+ {
+  "request": "POST /api/apm/register",
+  "route": "POST /api/apm/register",
+  "status": 201,
+  "body": {
+   "message": "Service Created",
+   "serviceId": "<id1>",
+   "apiKey": "sz_apm_<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/apm",
+  "route": "POST /api/ingest/apm",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedTraces": 6,
+   "queuedErrors": 1,
+   "queuedLogs": 1,
+   "queuedRuntimeMetrics": 2
+  }
+ },
+ {
+  "request": "POST /api/otlp/v1/traces",
+  "route": "POST /api/otlp/v1/traces",
+  "status": 202,
+  "body": {
+   "message": "Traces accepted for processing"
+  }
+ },
+ {
+  "request": "POST /api/otlp/v1/logs",
+  "route": "POST /api/otlp/v1/logs",
+  "status": 202,
+  "body": {
+   "message": "Logs accepted for processing"
+  }
+ },
+ {
+  "request": "POST /api/otlp/v1/traces",
+  "route": "",
+  "status": 403,
+  "body": {
+   "error": "Unauthorized. Invalid API Key or service is offline."
+  }
+ },
+ {
+  "request": "GET /api/apm/<id1>/trace/77777777777777777777777777777777",
+  "route": "GET /api/apm/:id/trace/:traceId",
+  "status": 200,
+  "body": {
+   "_id": "<id2>",
+   "traceId": "77777777777777777777777777777777",
+   "serviceId": "<id1>",
+   "__v": 0,
+   "browser": "Unknown",
+   "city": "Unknown",
+   "country": "US",
+   "createdAt": "2026-03-10T12:30:00.000Z",
+   "device": "Desktop",
+   "duration": 89.999755859375,
+   "expiresAt": "2026-04-09T12:10:00.000Z",
+   "ip": "8.8.8.8",
+   "method": "GET",
+   "os": "Unknown",
+   "path": "/otlp",
+   "route": "/otlp",
+   "spans": [
+    {
+     "spanId": "6666666666666666",
+     "parentSpanId": "5555555555555555",
+     "name": "SELECT",
+     "type": "db",
+     "startTime": 9.999755859375,
+     "duration": 30.000244140625,
+     "status": 200,
+     "meta": {
+      "db.system": "postgresql"
+     }
+    }
+   ],
+   "status": 200,
+   "timestamp": "2026-03-10T12:10:00.000Z",
+   "updatedAt": "2026-03-10T12:30:00.000Z",
+   "userAgent": "node",
+   "children": [],
+   "parent": null
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/apm/<id1>/trace/77777777777777777777777777777777/logs",
+  "route": "GET /api/apm/:id/trace/:traceId/logs",
+  "status": 200,
+  "body": {
+   "logs": [
+    {
+     "_id": "<id3>",
+     "ownerId": "alice-otlp",
+     "serviceId": "<id1>",
+     "serviceModel": "ApmService",
+     "traceId": "77777777777777777777777777777777",
+     "severityText": "error",
+     "severityNumber": 17,
+     "level": "error",
+     "source": "alice api",
+     "message": "alice otlp log",
+     "timestamp": "2026-03-10T12:10:00.000Z",
+     "expiresAt": "2026-04-09T12:10:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "logs": []
+   }
+  },
+  "anonymous": 401
+ }
+]

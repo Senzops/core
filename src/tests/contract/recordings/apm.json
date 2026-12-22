@@ -1,0 +1,5600 @@
+[
+ {
+  "request": "POST /api/apm/register",
+  "route": "POST /api/apm/register",
+  "status": 201,
+  "body": {
+   "message": "Service Created",
+   "serviceId": "<id1>",
+   "apiKey": "sz_apm_<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/apm",
+  "route": "POST /api/ingest/apm",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedTraces": 6,
+   "queuedErrors": 1,
+   "queuedLogs": 1,
+   "queuedRuntimeMetrics": 2
+  }
+ },
+ {
+  "request": "POST /api/ingest/apm",
+  "route": "POST /api/ingest/apm",
+  "status": 401,
+  "body": {
+   "error": "Missing or invalid API Key or Web ID for telemetry ingestion."
+  }
+ },
+ {
+  "request": "POST /api/ingest/apm",
+  "route": "POST /api/ingest/apm",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedTraces": 1,
+   "queuedErrors": 0,
+   "queuedLogs": 0,
+   "queuedRuntimeMetrics": 0
+  }
+ },
+ {
+  "request": "GET /api/apm/<id1>/stats?range=1h",
+  "route": "GET /api/apm/:id/stats",
+  "status": 200,
+  "body": {
+   "meta": {
+    "_id": "<id1>",
+    "ownerId": "alice-apm",
+    "name": "alice api",
+    "framework": "express",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "overview": {
+    "totalRequests": 7,
+    "totalErrors": 1,
+    "maxLatency": 300,
+    "minLatency": 0,
+    "avgLatency": 82.14285714285714,
+    "errorRate": 14.285714285714285
+   },
+   "routes": [
+    {
+     "method": "GET",
+     "route": "/orders/:id",
+     "count": 4,
+     "errorRate": 25,
+     "avgLatency": 140
+    },
+    {
+     "method": "GET",
+     "route": "/health",
+     "count": 2,
+     "errorRate": 0,
+     "avgLatency": 2.5
+    },
+    {
+     "method": "POST",
+     "route": "/old",
+     "count": 1,
+     "errorRate": 0,
+     "avgLatency": 10
+    }
+   ],
+   "statusCodes": [
+    {
+     "status": "200",
+     "count": 6
+    },
+    {
+     "status": "500",
+     "count": 1
+    }
+   ],
+   "graph": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "_id": "2026-03-10T11:50:00.000Z",
+     "requests": 1,
+     "errors": 0,
+     "maxLatency": 120,
+     "statusBreakdown": [
+      {
+       "code": 200,
+       "count": 1
+      }
+     ],
+     "time": "2026-03-10T11:50:00.000Z",
+     "avgLatency": 120,
+     "codes2xx": 1,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "_id": "2026-03-10T11:52:00.000Z",
+     "requests": 2,
+     "errors": 0,
+     "maxLatency": 80,
+     "statusBreakdown": [
+      {
+       "code": 200,
+       "count": 2
+      }
+     ],
+     "time": "2026-03-10T11:52:00.000Z",
+     "avgLatency": 70,
+     "codes2xx": 2,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "_id": "2026-03-10T11:55:00.000Z",
+     "requests": 1,
+     "errors": 1,
+     "maxLatency": 300,
+     "statusBreakdown": [
+      {
+       "code": 500,
+       "count": 1
+      }
+     ],
+     "time": "2026-03-10T11:55:00.000Z",
+     "avgLatency": 300,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 1
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "_id": "2026-03-10T12:10:00.000Z",
+     "requests": 2,
+     "errors": 0,
+     "maxLatency": 3,
+     "statusBreakdown": [
+      {
+       "code": 200,
+       "count": 2
+      }
+     ],
+     "time": "2026-03-10T12:10:00.000Z",
+     "avgLatency": 2.5,
+     "codes2xx": 2,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "_id": "2026-03-10T12:15:00.000Z",
+     "requests": 1,
+     "errors": 0,
+     "maxLatency": 10,
+     "statusBreakdown": [
+      {
+       "code": 200,
+       "count": 1
+      }
+     ],
+     "time": "2026-03-10T12:15:00.000Z",
+     "avgLatency": 10,
+     "codes2xx": 1,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    }
+   ],
+   "geo": {
+    "countries": [
+     {
+      "_id": "US",
+      "count": 6
+     },
+     {
+      "_id": "Unknown",
+      "count": 1
+     }
+    ],
+    "cities": []
+   },
+   "system": {
+    "devices": [
+     {
+      "_id": "Desktop",
+      "count": 7
+     }
+    ],
+    "browsers": [
+     {
+      "_id": "Unknown",
+      "count": 7
+     }
+    ],
+    "os": [
+     {
+      "_id": "Unknown",
+      "count": 7
+     }
+    ]
+   },
+   "clients": [],
+   "referrers": [],
+   "channels": []
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/apm/<id1>/stats?start=2026-03-10T09:30:00.000Z&end=2026-03-10T12:30:00.000Z",
+  "route": "GET /api/apm/:id/stats",
+  "status": 200,
+  "body": {
+   "meta": {
+    "_id": "<id1>",
+    "ownerId": "alice-apm",
+    "name": "alice api",
+    "framework": "express",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T09:00:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1h"
+   },
+   "overview": {
+    "totalRequests": 7,
+    "totalErrors": 1,
+    "maxLatency": 300,
+    "minLatency": 0,
+    "avgLatency": 82.14285714285714,
+    "errorRate": 14.285714285714285
+   },
+   "routes": [
+    {
+     "method": "GET",
+     "route": "/orders/:id",
+     "count": 4,
+     "errorRate": 25,
+     "avgLatency": 140
+    },
+    {
+     "method": "GET",
+     "route": "/health",
+     "count": 2,
+     "errorRate": 0,
+     "avgLatency": 2.5
+    },
+    {
+     "method": "POST",
+     "route": "/old",
+     "count": 1,
+     "errorRate": 0,
+     "avgLatency": 10
+    }
+   ],
+   "statusCodes": [
+    {
+     "status": "200",
+     "count": 6
+    },
+    {
+     "status": "500",
+     "count": 1
+    }
+   ],
+   "graph": [
+    {
+     "time": "2026-03-10T09:00:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T10:00:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "_id": "2026-03-10T11:00:00.000Z",
+     "requests": 4,
+     "errors": 1,
+     "maxLatency": 300,
+     "statusBreakdown": [
+      {
+       "code": 200,
+       "count": 3
+      },
+      {
+       "code": 500,
+       "count": 1
+      }
+     ],
+     "time": "2026-03-10T11:00:00.000Z",
+     "avgLatency": 140,
+     "codes2xx": 3,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 1
+    },
+    {
+     "_id": "2026-03-10T12:00:00.000Z",
+     "requests": 3,
+     "errors": 0,
+     "maxLatency": 10,
+     "statusBreakdown": [
+      {
+       "code": 200,
+       "count": 3
+      }
+     ],
+     "time": "2026-03-10T12:00:00.000Z",
+     "avgLatency": 5,
+     "codes2xx": 3,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0
+    }
+   ],
+   "geo": {
+    "countries": [
+     {
+      "_id": "US",
+      "count": 6
+     },
+     {
+      "_id": "Unknown",
+      "count": 1
+     }
+    ],
+    "cities": []
+   },
+   "system": {
+    "devices": [
+     {
+      "_id": "Desktop",
+      "count": 7
+     }
+    ],
+    "browsers": [
+     {
+      "_id": "Unknown",
+      "count": 7
+     }
+    ],
+    "os": [
+     {
+      "_id": "Unknown",
+      "count": 7
+     }
+    ]
+   },
+   "clients": [],
+   "referrers": [],
+   "channels": []
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/apm/<id1>/stats?range=1h&method=GET&route=%2Forders%2F%3Aid",
+  "route": "GET /api/apm/:id/stats",
+  "status": 200,
+  "body": {
+   "meta": {
+    "_id": "<id1>",
+    "ownerId": "alice-apm",
+    "name": "alice api",
+    "framework": "express",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "overview": {
+    "_id": null,
+    "totalRequests": 4,
+    "totalErrors": 1,
+    "maxLatency": 300,
+    "minLatency": 60,
+    "errorRate": 25,
+    "avgLatency": 140
+   },
+   "routes": [],
+   "statusCodes": [
+    {
+     "status": 200,
+     "count": 3
+    },
+    {
+     "status": 500,
+     "count": 1
+    }
+   ],
+   "graph": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "_id": "2026-03-10T11:50:00.000Z",
+     "requests": 1,
+     "errors": 0,
+     "avgLatency": 120,
+     "maxLatency": 120,
+     "minLatency": 120,
+     "codes2xx": 1,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "time": "2026-03-10T11:50:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "_id": "2026-03-10T11:52:00.000Z",
+     "requests": 2,
+     "errors": 0,
+     "avgLatency": 70,
+     "maxLatency": 80,
+     "minLatency": 60,
+     "codes2xx": 2,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "time": "2026-03-10T11:52:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "_id": "2026-03-10T11:55:00.000Z",
+     "requests": 1,
+     "errors": 1,
+     "avgLatency": 300,
+     "maxLatency": 300,
+     "minLatency": 300,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 1,
+     "time": "2026-03-10T11:55:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "requests": 0,
+     "errors": 0,
+     "avgLatency": 0,
+     "maxLatency": 0,
+     "minLatency": 0,
+     "codes2xx": 0,
+     "codes3xx": 0,
+     "codes4xx": 0,
+     "codes5xx": 0,
+     "statusBreakdown": []
+    }
+   ],
+   "geo": {
+    "countries": [
+     {
+      "_id": "US",
+      "count": 4
+     }
+    ],
+    "cities": [
+     {
+      "_id": "Unknown",
+      "count": 4
+     }
+    ]
+   },
+   "system": {
+    "devices": [
+     {
+      "_id": "Desktop",
+      "count": 4
+     }
+    ],
+    "browsers": [
+     {
+      "_id": "Unknown",
+      "count": 4
+     }
+    ],
+    "os": [
+     {
+      "_id": "Unknown",
+      "count": 4
+     }
+    ]
+   },
+   "clients": [
+    {
+     "_id": "curl/8.0",
+     "count": 4
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/apm/<id1>/runtime?range=1h",
+  "route": "GET /api/apm/:id/runtime",
+  "status": 200,
+  "body": {
+   "current": {
+    "eventLoopLagMs": 3,
+    "eventLoopLagP99Ms": 9,
+    "eventLoopUtilizationPercent": 20,
+    "heapUsedBytes": 50000000,
+    "heapTotalBytes": 100000000,
+    "heapUsedPercent": 50,
+    "rssBytes": 200000000,
+    "activeHandles": 5,
+    "uptimeSeconds": 3600
+   },
+   "timeSeries": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "_id": "2026-03-10T11:45:00.000Z",
+     "eventLoopLagMs": 3,
+     "eventLoopLagP50Ms": 2,
+     "eventLoopLagP99Ms": 9,
+     "gcTotalDurationMs": 5,
+     "gcTotalCount": 3,
+     "gcMajorCount": 1,
+     "gcMinorCount": 2,
+     "heapUsedBytes": 50000000,
+     "heapTotalBytes": 100000000,
+     "rssBytes": 200000000,
+     "activeHandles": 5,
+     "activeRequests": 1,
+     "cpuUserUs": 1000,
+     "cpuSystemUs": 500,
+     "uptimeSeconds": 3600,
+     "time": "2026-03-10T11:45:00.000Z",
+     "eventLoopUtilizationPercent": 20,
+     "heapUsedPercent": 50
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:55:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "_id": "2026-03-10T12:00:00.000Z",
+     "eventLoopLagMs": 3,
+     "eventLoopLagP50Ms": 2,
+     "eventLoopLagP99Ms": 9,
+     "gcTotalDurationMs": 5,
+     "gcTotalCount": 3,
+     "gcMajorCount": 1,
+     "gcMinorCount": 2,
+     "heapUsedBytes": 50000000,
+     "heapTotalBytes": 100000000,
+     "rssBytes": 200000000,
+     "activeHandles": 5,
+     "activeRequests": 1,
+     "cpuUserUs": 1000,
+     "cpuSystemUs": 500,
+     "uptimeSeconds": 3600,
+     "time": "2026-03-10T12:00:00.000Z",
+     "eventLoopUtilizationPercent": 20,
+     "heapUsedPercent": 50
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "eventLoopLagMs": 0,
+     "eventLoopLagP50Ms": 0,
+     "eventLoopLagP99Ms": 0,
+     "eventLoopUtilizationPercent": 0,
+     "gcTotalDurationMs": 0,
+     "gcTotalCount": 0,
+     "gcMajorCount": 0,
+     "gcMinorCount": 0,
+     "heapUsedBytes": 0,
+     "heapTotalBytes": 0,
+     "heapUsedPercent": 0,
+     "rssBytes": 0,
+     "activeHandles": 0,
+     "activeRequests": 0,
+     "cpuUserUs": 0,
+     "cpuSystemUs": 0,
+     "uptimeSeconds": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/apm/<id1>/invocations?range=1h&method=GET&route=%2Forders%2F%3Aid",
+  "route": "GET /api/apm/:id/invocations",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id2>",
+    "method": "GET",
+    "route": "/orders/:id",
+    "path": "/orders/7",
+    "status": 500,
+    "duration": 300,
+    "ip": "8.8.8.8",
+    "country": "US",
+    "city": "Unknown",
+    "browser": "Unknown",
+    "os": "Unknown",
+    "device": "Desktop",
+    "timestamp": "2026-03-10T11:55:00.000Z"
+   },
+   {
+    "_id": "<id3>",
+    "method": "GET",
+    "route": "/orders/:id",
+    "path": "/orders/7",
+    "status": 200,
+    "duration": 60,
+    "ip": "8.8.8.8",
+    "country": "US",
+    "city": "Unknown",
+    "browser": "Unknown",
+    "os": "Unknown",
+    "device": "Desktop",
+    "timestamp": "2026-03-10T11:52:00.000Z"
+   },
+   {
+    "_id": "<id4>",
+    "method": "GET",
+    "route": "/orders/:id",
+    "path": "/orders/7",
+    "status": 200,
+    "duration": 80,
+    "ip": "8.8.8.8",
+    "country": "US",
+    "city": "Unknown",
+    "browser": "Unknown",
+    "os": "Unknown",
+    "device": "Desktop",
+    "timestamp": "2026-03-10T11:52:00.000Z"
+   },
+   {
+    "_id": "<id5>",
+    "method": "GET",
+    "route": "/orders/:id",
+    "path": "/orders/7",
+    "status": 200,
+    "duration": 120,
+    "ip": "8.8.8.8",
+    "country": "US",
+    "city": "Unknown",
+    "browser": "Unknown",
+    "os": "Unknown",
+    "device": "Desktop",
+    "timestamp": "2026-03-10T11:50:00.000Z"
+   }
+  ],
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/apm/<id1>/trace/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "route": "GET /api/apm/:id/trace/:traceId",
+  "status": 200,
+  "body": {
+   "_id": "<id5>",
+   "serviceId": "<id1>",
+   "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "method": "GET",
+   "route": "/orders/:id",
+   "path": "/orders/7",
+   "status": 200,
+   "duration": 120,
+   "ip": "8.8.8.8",
+   "country": "US",
+   "city": "Unknown",
+   "userAgent": "curl/8.0",
+   "browser": "Unknown",
+   "os": "Unknown",
+   "device": "Desktop",
+   "spans": [
+    {
+     "spanId": "1111111111111111",
+     "name": "SELECT orders",
+     "type": "db",
+     "startTime": 5,
+     "duration": 60,
+     "status": 200,
+     "meta": {
+      "system": "postgresql",
+      "statement": "SELECT 1"
+     }
+    },
+    {
+     "spanId": "2222222222222222",
+     "parentSpanId": "1111111111111111",
+     "name": "GET stripe",
+     "type": "http",
+     "startTime": 70,
+     "duration": 30,
+     "status": 200
+    }
+   ],
+   "timestamp": "2026-03-10T11:50:00.000Z",
+   "expiresAt": "2026-04-09T12:30:00.000Z",
+   "__v": 0,
+   "createdAt": "2026-03-10T12:30:00.000Z",
+   "updatedAt": "2026-03-10T12:30:00.000Z",
+   "children": [],
+   "parent": null
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/apm/<id1>/trace/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/errors",
+  "route": "GET /api/apm/:id/trace/:traceId/errors",
+  "status": 200,
+  "body": {
+   "errors": [
+    {
+     "_id": "<id6>",
+     "groupId": "<id7>",
+     "serviceId": "<id1>",
+     "serviceModel": "ApmService",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "stackTrace": "TypeError: alice failed\n    at pay (/app/pay.js:3:7)",
+     "context": {
+      "user": 7
+     },
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "expiresAt": "2026-04-09T11:55:00.000Z",
+     "__v": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "errors": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/apm/<id1>/trace/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/logs",
+  "route": "GET /api/apm/:id/trace/:traceId/logs",
+  "status": 200,
+  "body": {
+   "logs": [
+    {
+     "_id": "<id8>",
+     "ownerId": "alice-apm",
+     "serviceId": "<id1>",
+     "serviceModel": "ApmService",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "severityText": "error",
+     "severityNumber": 17,
+     "level": "error",
+     "source": "alice api",
+     "message": "alice could not pay",
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     },
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "expiresAt": "2026-04-09T11:55:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "logs": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/apm/<id1>/trace/99999999999999999999999999999999",
+  "route": "GET /api/apm/:id/trace/:traceId",
+  "status": 404,
+  "body": {
+   "error": "Trace not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/errors?range=1h",
+  "route": "GET /api/errors",
+  "status": 200,
+  "body": {
+   "errors": [
+    {
+     "_id": "<id7>",
+     "fingerprint": "<hash1>",
+     "ownerId": "alice-apm",
+     "__v": 0,
+     "errorClass": "TypeError",
+     "expiresAt": "2026-04-09T11:55:00.000Z",
+     "firstSeen": "2026-03-10T11:55:00.000Z",
+     "lastSeen": "2026-03-10T11:55:00.000Z",
+     "message": "alice failed",
+     "status": "unresolved",
+     "totalCount": 2,
+     "service": {
+      "_id": "<id1>",
+      "name": "alice api",
+      "type": "apm",
+      "framework": "express"
+     }
+    }
+   ],
+   "trend": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "count": 0
+    },
+    {
+     "_id": "2026-03-10T11:55:00.000Z",
+     "count": 2,
+     "time": "2026-03-10T11:55:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "count": 0
+    }
+   ],
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "stats": {
+    "totalErrors": 2,
+    "affectedServices": 1,
+    "unresolvedCount": 1
+   },
+   "pagination": {
+    "total": 1,
+    "page": 1,
+    "limit": 20,
+    "pages": 1
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "errors": [],
+    "trend": [
+     {
+      "time": "2026-03-10T11:30:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:31:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:32:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:33:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:34:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:35:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:36:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:37:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:38:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:39:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:40:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:41:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:42:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:43:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:44:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:45:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:46:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:47:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:48:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:49:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:50:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:51:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:52:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:53:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:54:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:55:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:56:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:57:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:58:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:59:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:00:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:01:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:02:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:03:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:04:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:05:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:06:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:07:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:08:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:09:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:10:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:11:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:12:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:13:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:14:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:15:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:16:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:17:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:18:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:19:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:20:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:21:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:22:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:23:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:24:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:25:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:26:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:27:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:28:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:29:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:30:00.000Z",
+      "count": 0
+     }
+    ],
+    "timeRange": {
+     "effectiveStart": "2026-03-10T11:30:00.000Z",
+     "effectiveEnd": "2026-03-10T12:30:00.000Z",
+     "maxRetentionDays": 3,
+     "granularity": "1m"
+    },
+    "stats": {
+     "totalErrors": 0,
+     "affectedServices": 0,
+     "unresolvedCount": 0
+    },
+    "pagination": {
+     "total": 0,
+     "page": 1,
+     "limit": 20,
+     "pages": 0
+    }
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/errors?range=1h&status=resolved&search=alice",
+  "route": "GET /api/errors",
+  "status": 200,
+  "body": {
+   "errors": [],
+   "trend": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "count": 0
+    },
+    {
+     "_id": "2026-03-10T11:55:00.000Z",
+     "count": 2,
+     "time": "2026-03-10T11:55:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "count": 0
+    }
+   ],
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "stats": {
+    "totalErrors": 2,
+    "affectedServices": 1,
+    "unresolvedCount": 1
+   },
+   "pagination": {
+    "total": 0,
+    "page": 1,
+    "limit": 20,
+    "pages": 0
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "errors": [],
+    "trend": [
+     {
+      "time": "2026-03-10T11:30:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:31:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:32:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:33:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:34:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:35:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:36:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:37:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:38:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:39:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:40:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:41:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:42:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:43:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:44:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:45:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:46:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:47:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:48:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:49:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:50:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:51:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:52:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:53:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:54:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:55:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:56:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:57:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:58:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:59:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:00:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:01:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:02:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:03:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:04:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:05:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:06:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:07:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:08:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:09:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:10:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:11:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:12:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:13:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:14:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:15:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:16:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:17:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:18:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:19:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:20:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:21:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:22:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:23:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:24:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:25:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:26:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:27:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:28:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:29:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:30:00.000Z",
+      "count": 0
+     }
+    ],
+    "timeRange": {
+     "effectiveStart": "2026-03-10T11:30:00.000Z",
+     "effectiveEnd": "2026-03-10T12:30:00.000Z",
+     "maxRetentionDays": 3,
+     "granularity": "1m"
+    },
+    "stats": {
+     "totalErrors": 0,
+     "affectedServices": 0,
+     "unresolvedCount": 0
+    },
+    "pagination": {
+     "total": 0,
+     "page": 1,
+     "limit": 20,
+     "pages": 0
+    }
+   }
+  }
+ },
+ {
+  "request": "GET /api/errors/<id7>?range=1h",
+  "route": "GET /api/errors/:groupId",
+  "status": 200,
+  "body": {
+   "group": {
+    "_id": "<id7>",
+    "fingerprint": "<hash1>",
+    "ownerId": "alice-apm",
+    "__v": 0,
+    "errorClass": "TypeError",
+    "expiresAt": "2026-04-09T11:55:00.000Z",
+    "firstSeen": "2026-03-10T11:55:00.000Z",
+    "lastSeen": "2026-03-10T11:55:00.000Z",
+    "message": "alice failed",
+    "status": "unresolved",
+    "totalCount": 2,
+    "service": {
+     "_id": "<id1>",
+     "name": "alice api",
+     "type": "apm",
+     "framework": "express"
+    }
+   },
+   "events": [
+    {
+     "_id": "<id9>",
+     "groupId": "<id7>",
+     "serviceId": "<id1>",
+     "serviceModel": "ApmService",
+     "traceId": "dddddddddddddddddddddddddddddddd",
+     "stackTrace": "TypeError: alice failed\n    at pay (/app/pay.js:3:7)",
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "expiresAt": "2026-04-09T11:55:00.000Z",
+     "__v": 0
+    },
+    {
+     "_id": "<id6>",
+     "groupId": "<id7>",
+     "serviceId": "<id1>",
+     "serviceModel": "ApmService",
+     "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "stackTrace": "TypeError: alice failed\n    at pay (/app/pay.js:3:7)",
+     "context": {
+      "user": 7
+     },
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "expiresAt": "2026-04-09T11:55:00.000Z",
+     "__v": 0
+    }
+   ],
+   "trend": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "count": 0
+    },
+    {
+     "_id": "2026-03-10T11:55:00.000Z",
+     "count": 2,
+     "time": "2026-03-10T11:55:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "count": 0
+    }
+   ],
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Error group not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PATCH /api/errors/<id7>/status",
+  "route": "PATCH /api/errors/:groupId/status",
+  "status": 200,
+  "body": {
+   "message": "Status updated",
+   "group": {
+    "_id": "<id7>",
+    "fingerprint": "<hash1>",
+    "ownerId": "alice-apm",
+    "__v": 0,
+    "errorClass": "TypeError",
+    "expiresAt": "2026-04-09T11:55:00.000Z",
+    "firstSeen": "2026-03-10T11:55:00.000Z",
+    "lastSeen": "2026-03-10T11:55:00.000Z",
+    "message": "alice failed",
+    "serviceId": "<id1>",
+    "serviceModel": "ApmService",
+    "status": "resolved",
+    "totalCount": 2
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Error group not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PATCH /api/errors/<id7>/status",
+  "route": "PATCH /api/errors/:groupId/status",
+  "status": 400,
+  "body": {
+   "error": "Invalid status"
+  },
+  "outsider": {
+   "status": 400,
+   "body": {
+    "error": "Invalid status"
+   }
+  }
+ },
+ {
+  "request": "GET /api/errors?range=1h&status=resolved",
+  "route": "GET /api/errors",
+  "status": 200,
+  "body": {
+   "errors": [
+    {
+     "_id": "<id7>",
+     "fingerprint": "<hash1>",
+     "ownerId": "alice-apm",
+     "__v": 0,
+     "errorClass": "TypeError",
+     "expiresAt": "2026-04-09T11:55:00.000Z",
+     "firstSeen": "2026-03-10T11:55:00.000Z",
+     "lastSeen": "2026-03-10T11:55:00.000Z",
+     "message": "alice failed",
+     "status": "resolved",
+     "totalCount": 2,
+     "service": {
+      "_id": "<id1>",
+      "name": "alice api",
+      "type": "apm",
+      "framework": "express"
+     }
+    }
+   ],
+   "trend": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "count": 0
+    },
+    {
+     "_id": "2026-03-10T11:55:00.000Z",
+     "count": 2,
+     "time": "2026-03-10T11:55:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "count": 0
+    }
+   ],
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "stats": {
+    "totalErrors": 2,
+    "affectedServices": 1,
+    "unresolvedCount": 0
+   },
+   "pagination": {
+    "total": 1,
+    "page": 1,
+    "limit": 20,
+    "pages": 1
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "errors": [],
+    "trend": [
+     {
+      "time": "2026-03-10T11:30:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:31:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:32:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:33:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:34:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:35:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:36:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:37:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:38:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:39:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:40:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:41:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:42:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:43:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:44:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:45:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:46:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:47:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:48:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:49:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:50:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:51:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:52:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:53:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:54:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:55:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:56:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:57:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:58:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T11:59:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:00:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:01:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:02:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:03:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:04:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:05:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:06:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:07:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:08:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:09:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:10:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:11:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:12:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:13:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:14:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:15:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:16:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:17:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:18:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:19:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:20:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:21:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:22:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:23:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:24:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:25:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:26:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:27:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:28:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:29:00.000Z",
+      "count": 0
+     },
+     {
+      "time": "2026-03-10T12:30:00.000Z",
+      "count": 0
+     }
+    ],
+    "timeRange": {
+     "effectiveStart": "2026-03-10T11:30:00.000Z",
+     "effectiveEnd": "2026-03-10T12:30:00.000Z",
+     "maxRetentionDays": 3,
+     "granularity": "1m"
+    },
+    "stats": {
+     "totalErrors": 0,
+     "affectedServices": 0,
+     "unresolvedCount": 0
+    },
+    "pagination": {
+     "total": 0,
+     "page": 1,
+     "limit": 20,
+     "pages": 0
+    }
+   }
+  }
+ },
+ {
+  "request": "GET /api/apm/list",
+  "route": "GET /api/apm/list",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id1>",
+    "ownerId": "alice-apm",
+    "name": "alice api",
+    "framework": "express",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/apm/<id1>",
+  "route": "PUT /api/apm/:id",
+  "status": 200,
+  "body": {
+   "message": "Service Updated",
+   "service": {
+    "_id": "<id1>",
+    "ownerId": "alice-apm",
+    "name": "alice api 2",
+    "framework": "express",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/apm/<id10>",
+  "route": "PUT /api/apm/:id",
+  "status": 404,
+  "body": {
+   "error": "Service not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/apm/<id1>",
+  "route": "DELETE /api/apm/:id",
+  "status": 200,
+  "body": {
+   "message": "Service and all associated telemetry successfully purged."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/apm/list",
+  "route": "GET /api/apm/list",
+  "status": 200,
+  "body": [],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ }
+]

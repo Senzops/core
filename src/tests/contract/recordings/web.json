@@ -1,0 +1,2474 @@
+[
+ {
+  "request": "POST /api/web/register",
+  "route": "POST /api/web/register",
+  "status": 201,
+  "body": {
+   "message": "Website Registered",
+   "webId": "<id1>",
+   "name": "alice site",
+   "domain": "alice.example.com"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/web",
+  "route": "POST /api/ingest/web",
+  "status": 200,
+  "type": "text/html",
+  "body": "ok"
+ },
+ {
+  "request": "POST /api/ingest/web",
+  "route": "POST /api/ingest/web",
+  "status": 200,
+  "type": "text/html",
+  "body": "ok"
+ },
+ {
+  "request": "POST /api/ingest/web",
+  "route": "POST /api/ingest/web",
+  "status": 200,
+  "type": "text/html",
+  "body": "ok"
+ },
+ {
+  "request": "POST /api/ingest/web",
+  "route": "POST /api/ingest/web",
+  "status": 200,
+  "type": "text/html",
+  "body": "ok"
+ },
+ {
+  "request": "POST /api/ingest/web",
+  "route": "POST /api/ingest/web",
+  "status": 200,
+  "type": "text/html",
+  "body": "ok"
+ },
+ {
+  "request": "POST /api/ingest/web",
+  "route": "POST /api/ingest/web",
+  "status": 200,
+  "type": "text/html",
+  "body": "ok"
+ },
+ {
+  "request": "POST /api/ingest/web",
+  "route": "POST /api/ingest/web",
+  "status": 200,
+  "type": "text/html",
+  "body": "ok"
+ },
+ {
+  "request": "POST /api/ingest/web",
+  "route": "POST /api/ingest/web",
+  "status": 200,
+  "type": "text/html",
+  "body": "ok"
+ },
+ {
+  "request": "POST /api/web/register",
+  "route": "POST /web/register",
+  "status": 500,
+  "body": {
+   "error": "Internal Server Error",
+   "message": "[\n  {\n    \"validation\": \"regex\",\n    \"code\": \"invalid_string\",\n    \"message\": \"Invalid domain or subdomain format\",\n    \"path\": [\n      \"domain\"\n    ]\n  }\n]"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/web",
+  "route": "POST /api/ingest/web",
+  "status": 400,
+  "body": {
+   "error": "Invalid payload",
+   "details": {
+    "visitorId": [
+     "Required"
+    ],
+    "sessionId": [
+     "Required"
+    ],
+    "type": [
+     "Required"
+    ]
+   }
+  }
+ },
+ {
+  "request": "GET /api/web/<id1>/stats?range=1h",
+  "route": "GET /api/web/:id/stats",
+  "status": 200,
+  "body": {
+   "meta": {
+    "_id": "<id1>",
+    "ownerId": "alice-web",
+    "name": "alice site",
+    "domain": "alice.example.com",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "filters": {},
+   "comparison": null,
+   "liveVisitors": 4,
+   "overview": {
+    "totalViews": 5,
+    "uniqueVisitors": 4,
+    "avgDuration": 7.5,
+    "bounceRate": 75,
+    "totalEvents": 2
+   },
+   "pages": {
+    "path": [
+     {
+      "_id": "/",
+      "count": 4
+     },
+     {
+      "_id": "/pricing",
+      "count": 1
+     }
+    ],
+    "title": [
+     {
+      "_id": "Home",
+      "count": 4
+     },
+     {
+      "_id": "Pricing",
+      "count": 1
+     }
+    ]
+   },
+   "sources": {
+    "referrers": [
+     {
+      "_id": "Direct",
+      "count": 3
+     },
+     {
+      "_id": "https://www.google.com/",
+      "count": 2
+     }
+    ],
+    "channels": [
+     {
+      "_id": "Direct",
+      "count": 3
+     },
+     {
+      "_id": "Search",
+      "count": 2
+     }
+    ]
+   },
+   "geo": {
+    "countries": [
+     {
+      "_id": "US",
+      "count": 5
+     }
+    ],
+    "regions": [
+     {
+      "_id": "Unknown",
+      "count": 5
+     }
+    ],
+    "cities": [
+     {
+      "_id": "Unknown",
+      "count": 5
+     }
+    ]
+   },
+   "system": {
+    "devices": [
+     {
+      "_id": "Desktop",
+      "count": 5
+     }
+    ],
+    "browsers": [
+     {
+      "_id": "Chrome",
+      "count": 5
+     }
+    ],
+    "os": [
+     {
+      "_id": "Windows",
+      "count": 5
+     }
+    ],
+    "languages": [
+     {
+      "_id": "en-US",
+      "count": 5
+     }
+    ],
+    "screens": [
+     {
+      "_id": "1920x1080",
+      "count": 5
+     }
+    ]
+   },
+   "graph": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:55:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "_id": "2026-03-10T12:30:00.000Z",
+     "views": 5,
+     "time": "2026-03-10T12:30:00.000Z",
+     "visitors": 4
+    }
+   ],
+   "traffic": {
+    "days": [
+     {
+      "name": "Sun",
+      "count": 0
+     },
+     {
+      "name": "Mon",
+      "count": 0
+     },
+     {
+      "name": "Tue",
+      "count": 5
+     },
+     {
+      "name": "Wed",
+      "count": 0
+     },
+     {
+      "name": "Thu",
+      "count": 0
+     },
+     {
+      "name": "Fri",
+      "count": 0
+     },
+     {
+      "name": "Sat",
+      "count": 0
+     }
+    ],
+    "hours": [
+     {
+      "name": "0:00",
+      "count": 0
+     },
+     {
+      "name": "1:00",
+      "count": 0
+     },
+     {
+      "name": "2:00",
+      "count": 0
+     },
+     {
+      "name": "3:00",
+      "count": 0
+     },
+     {
+      "name": "4:00",
+      "count": 0
+     },
+     {
+      "name": "5:00",
+      "count": 0
+     },
+     {
+      "name": "6:00",
+      "count": 0
+     },
+     {
+      "name": "7:00",
+      "count": 0
+     },
+     {
+      "name": "8:00",
+      "count": 0
+     },
+     {
+      "name": "9:00",
+      "count": 0
+     },
+     {
+      "name": "10:00",
+      "count": 0
+     },
+     {
+      "name": "11:00",
+      "count": 0
+     },
+     {
+      "name": "12:00",
+      "count": 5
+     },
+     {
+      "name": "13:00",
+      "count": 0
+     },
+     {
+      "name": "14:00",
+      "count": 0
+     },
+     {
+      "name": "15:00",
+      "count": 0
+     },
+     {
+      "name": "16:00",
+      "count": 0
+     },
+     {
+      "name": "17:00",
+      "count": 0
+     },
+     {
+      "name": "18:00",
+      "count": 0
+     },
+     {
+      "name": "19:00",
+      "count": 0
+     },
+     {
+      "name": "20:00",
+      "count": 0
+     },
+     {
+      "name": "21:00",
+      "count": 0
+     },
+     {
+      "name": "22:00",
+      "count": 0
+     },
+     {
+      "name": "23:00",
+      "count": 0
+     }
+    ]
+   },
+   "events": [
+    {
+     "_id": "signup",
+     "count": 2
+    }
+   ],
+   "campaigns": {
+    "sources": [
+     {
+      "_id": "mail",
+      "count": 1
+     }
+    ],
+    "mediums": [],
+    "campaigns": []
+   },
+   "entryExit": {
+    "entry": [
+     {
+      "_id": "/",
+      "count": 4
+     }
+    ],
+    "exit": [
+     {
+      "_id": "/",
+      "count": 3
+     },
+     {
+      "_id": "/pricing",
+      "count": 1
+     }
+    ]
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/web/<id1>/stats?range=1h&path=/pricing",
+  "route": "GET /api/web/:id/stats",
+  "status": 200,
+  "body": {
+   "meta": {
+    "_id": "<id1>",
+    "ownerId": "alice-web",
+    "name": "alice site",
+    "domain": "alice.example.com",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "filters": {},
+   "comparison": null,
+   "liveVisitors": 4,
+   "overview": {
+    "totalViews": 5,
+    "uniqueVisitors": 4,
+    "avgDuration": 7.5,
+    "bounceRate": 75,
+    "totalEvents": 2
+   },
+   "pages": {
+    "path": [
+     {
+      "_id": "/",
+      "count": 4
+     },
+     {
+      "_id": "/pricing",
+      "count": 1
+     }
+    ],
+    "title": [
+     {
+      "_id": "Home",
+      "count": 4
+     },
+     {
+      "_id": "Pricing",
+      "count": 1
+     }
+    ]
+   },
+   "sources": {
+    "referrers": [
+     {
+      "_id": "Direct",
+      "count": 3
+     },
+     {
+      "_id": "https://www.google.com/",
+      "count": 2
+     }
+    ],
+    "channels": [
+     {
+      "_id": "Direct",
+      "count": 3
+     },
+     {
+      "_id": "Search",
+      "count": 2
+     }
+    ]
+   },
+   "geo": {
+    "countries": [
+     {
+      "_id": "US",
+      "count": 5
+     }
+    ],
+    "regions": [
+     {
+      "_id": "Unknown",
+      "count": 5
+     }
+    ],
+    "cities": [
+     {
+      "_id": "Unknown",
+      "count": 5
+     }
+    ]
+   },
+   "system": {
+    "devices": [
+     {
+      "_id": "Desktop",
+      "count": 5
+     }
+    ],
+    "browsers": [
+     {
+      "_id": "Chrome",
+      "count": 5
+     }
+    ],
+    "os": [
+     {
+      "_id": "Windows",
+      "count": 5
+     }
+    ],
+    "languages": [
+     {
+      "_id": "en-US",
+      "count": 5
+     }
+    ],
+    "screens": [
+     {
+      "_id": "1920x1080",
+      "count": 5
+     }
+    ]
+   },
+   "graph": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:55:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "views": 0,
+     "visitors": 0
+    },
+    {
+     "_id": "2026-03-10T12:30:00.000Z",
+     "views": 5,
+     "time": "2026-03-10T12:30:00.000Z",
+     "visitors": 4
+    }
+   ],
+   "traffic": {
+    "days": [
+     {
+      "name": "Sun",
+      "count": 0
+     },
+     {
+      "name": "Mon",
+      "count": 0
+     },
+     {
+      "name": "Tue",
+      "count": 5
+     },
+     {
+      "name": "Wed",
+      "count": 0
+     },
+     {
+      "name": "Thu",
+      "count": 0
+     },
+     {
+      "name": "Fri",
+      "count": 0
+     },
+     {
+      "name": "Sat",
+      "count": 0
+     }
+    ],
+    "hours": [
+     {
+      "name": "0:00",
+      "count": 0
+     },
+     {
+      "name": "1:00",
+      "count": 0
+     },
+     {
+      "name": "2:00",
+      "count": 0
+     },
+     {
+      "name": "3:00",
+      "count": 0
+     },
+     {
+      "name": "4:00",
+      "count": 0
+     },
+     {
+      "name": "5:00",
+      "count": 0
+     },
+     {
+      "name": "6:00",
+      "count": 0
+     },
+     {
+      "name": "7:00",
+      "count": 0
+     },
+     {
+      "name": "8:00",
+      "count": 0
+     },
+     {
+      "name": "9:00",
+      "count": 0
+     },
+     {
+      "name": "10:00",
+      "count": 0
+     },
+     {
+      "name": "11:00",
+      "count": 0
+     },
+     {
+      "name": "12:00",
+      "count": 5
+     },
+     {
+      "name": "13:00",
+      "count": 0
+     },
+     {
+      "name": "14:00",
+      "count": 0
+     },
+     {
+      "name": "15:00",
+      "count": 0
+     },
+     {
+      "name": "16:00",
+      "count": 0
+     },
+     {
+      "name": "17:00",
+      "count": 0
+     },
+     {
+      "name": "18:00",
+      "count": 0
+     },
+     {
+      "name": "19:00",
+      "count": 0
+     },
+     {
+      "name": "20:00",
+      "count": 0
+     },
+     {
+      "name": "21:00",
+      "count": 0
+     },
+     {
+      "name": "22:00",
+      "count": 0
+     },
+     {
+      "name": "23:00",
+      "count": 0
+     }
+    ]
+   },
+   "events": [
+    {
+     "_id": "signup",
+     "count": 2
+    }
+   ],
+   "campaigns": {
+    "sources": [
+     {
+      "_id": "mail",
+      "count": 1
+     }
+    ],
+    "mediums": [],
+    "campaigns": []
+   },
+   "entryExit": {
+    "entry": [
+     {
+      "_id": "/",
+      "count": 4
+     }
+    ],
+    "exit": [
+     {
+      "_id": "/",
+      "count": 3
+     },
+     {
+      "_id": "/pricing",
+      "count": 1
+     }
+    ]
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/web/<id1>/events?range=1h&event=signup",
+  "route": "GET /api/web/:id/events",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "events": [
+    {
+     "_id": "signup",
+     "count": 2
+    }
+   ],
+   "selected": "signup",
+   "summary": {
+    "total": 2,
+    "uniqueVisitors": 1
+   },
+   "properties": [
+    {
+     "total": 2,
+     "key": "plan",
+     "values": [
+      {
+       "value": "pro",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "total": 1,
+     "key": "seats",
+     "values": [
+      {
+       "value": "3",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "trend": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:55:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "count": 0
+    },
+    {
+     "count": 2,
+     "time": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/web/<id1>/realtime",
+  "route": "GET /api/web/:id/realtime",
+  "status": 200,
+  "body": {
+   "activeVisitors": 4,
+   "pulse": [
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "count": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "count": 5
+    }
+   ],
+   "topPages": [
+    {
+     "_id": "/",
+     "count": 4
+    },
+    {
+     "_id": "/pricing",
+     "count": 1
+    }
+   ],
+   "topReferrers": [
+    {
+     "_id": "Direct",
+     "count": 3
+    },
+    {
+     "_id": "https://www.google.com/",
+     "count": 2
+    }
+   ],
+   "recentEvents": [
+    {
+     "_id": "<id2>",
+     "eventName": "signup",
+     "path": "/",
+     "country": "US",
+     "createdAt": "2026-03-10T12:30:00.000Z"
+    },
+    {
+     "_id": "<id3>",
+     "eventName": "signup",
+     "path": "/",
+     "country": "US",
+     "createdAt": "2026-03-10T12:30:00.000Z"
+    }
+   ],
+   "serverTime": "2026-03-10T12:30:00.000Z"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/web/<id1>/retention?range=7d",
+  "route": "GET /api/web/:id/retention",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-03T00:00:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1d"
+   },
+   "cached": false,
+   "unit": "day",
+   "maxOffset": 11,
+   "cohorts": [
+    {
+     "cohort": "2026-03-10T00:00:00.000Z",
+     "size": 4,
+     "cells": [
+      {
+       "offset": 0,
+       "visitors": 4,
+       "percent": 100
+      }
+     ]
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/web/<id1>/paths?range=1h",
+  "route": "GET /api/web/:id/paths",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "cached": false,
+   "paths": [
+    {
+     "path": [
+      "/"
+     ],
+     "count": 3,
+     "percent": 75
+    },
+    {
+     "path": [
+      "/",
+      "/pricing"
+     ],
+     "count": 1,
+     "percent": 25
+    }
+   ],
+   "totalSessions": 4
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/web/<id1>/funnels",
+  "route": "POST /api/web/:id/funnels",
+  "status": 201,
+  "body": {
+   "message": "Funnel created",
+   "funnel": {
+    "ownerId": "alice-web",
+    "webId": "<id1>",
+    "name": "alice signup",
+    "steps": [
+     {
+      "type": "page",
+      "value": "/",
+      "match": "exact"
+     },
+     {
+      "type": "page",
+      "value": "/pricing",
+      "match": "exact"
+     },
+     {
+      "type": "event",
+      "value": "signup",
+      "match": "exact"
+     }
+    ],
+    "_id": "<id4>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/web/<id1>/funnels",
+  "route": "GET /api/web/:id/funnels",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id4>",
+    "ownerId": "alice-web",
+    "webId": "<id1>",
+    "name": "alice signup",
+    "steps": [
+     {
+      "type": "page",
+      "value": "/",
+      "match": "exact"
+     },
+     {
+      "type": "page",
+      "value": "/pricing",
+      "match": "exact"
+     },
+     {
+      "type": "event",
+      "value": "signup",
+      "match": "exact"
+     }
+    ],
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ],
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/web/<id1>/funnels/<id4>/analyze?range=1h",
+  "route": "GET /api/web/:id/funnels/:funnelId/analyze",
+  "status": 200,
+  "body": {
+   "funnel": {
+    "_id": "<id4>",
+    "name": "alice signup",
+    "steps": [
+     {
+      "type": "page",
+      "value": "/",
+      "match": "exact"
+     },
+     {
+      "type": "page",
+      "value": "/pricing",
+      "match": "exact"
+     },
+     {
+      "type": "event",
+      "value": "signup",
+      "match": "exact"
+     }
+    ]
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "cached": false,
+   "results": [
+    {
+     "step": 0,
+     "type": "page",
+     "value": "/",
+     "visitors": 4,
+     "conversionFromStart": 100,
+     "conversionFromPrev": 100,
+     "dropOff": 0
+    },
+    {
+     "step": 1,
+     "type": "page",
+     "value": "/pricing",
+     "visitors": 1,
+     "conversionFromStart": 25,
+     "conversionFromPrev": 25,
+     "dropOff": 3
+    },
+    {
+     "step": 2,
+     "type": "event",
+     "value": "signup",
+     "visitors": 1,
+     "conversionFromStart": 25,
+     "conversionFromPrev": 100,
+     "dropOff": 0
+    }
+   ],
+   "totalEntered": 4,
+   "totalConverted": 1,
+   "overallConversion": 25
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/web/<id1>/funnels/<id4>",
+  "route": "PUT /api/web/:id/funnels/:funnelId",
+  "status": 200,
+  "body": {
+   "message": "Funnel updated",
+   "funnel": {
+    "_id": "<id4>",
+    "ownerId": "alice-web",
+    "webId": "<id1>",
+    "name": "alice signup 2",
+    "steps": [
+     {
+      "type": "page",
+      "value": "/",
+      "match": "exact"
+     },
+     {
+      "type": "page",
+      "value": "/pricing",
+      "match": "exact"
+     },
+     {
+      "type": "event",
+      "value": "signup",
+      "match": "exact"
+     }
+    ],
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/web/<id1>/funnels/<id4>",
+  "route": "DELETE /api/web/:id/funnels/:funnelId",
+  "status": 200,
+  "body": {
+   "message": "Funnel deleted"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/web/<id1>/annotations",
+  "route": "POST /api/web/:id/annotations",
+  "status": 201,
+  "body": {
+   "message": "Annotation created",
+   "annotation": {
+    "ownerId": "alice-web",
+    "webId": "<id1>",
+    "date": "2026-03-10T12:00:00.000Z",
+    "text": "alice launched",
+    "color": "#ff0000",
+    "createdBy": "alice-web",
+    "_id": "<id5>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/web/<id1>/annotations?range=1h",
+  "route": "GET /api/web/:id/annotations",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id5>",
+    "ownerId": "alice-web",
+    "webId": "<id1>",
+    "date": "2026-03-10T12:00:00.000Z",
+    "text": "alice launched",
+    "color": "#ff0000",
+    "createdBy": "alice-web",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ],
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/web/<id1>/annotations/<id5>",
+  "route": "PUT /api/web/:id/annotations/:annotationId",
+  "status": 200,
+  "body": {
+   "message": "Annotation updated",
+   "annotation": {
+    "_id": "<id5>",
+    "ownerId": "alice-web",
+    "webId": "<id1>",
+    "date": "2026-03-10T12:00:00.000Z",
+    "text": "alice launched again",
+    "color": "#ff0000",
+    "createdBy": "alice-web",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/web/<id1>/annotations/<id5>",
+  "route": "DELETE /api/web/:id/annotations/:annotationId",
+  "status": 200,
+  "body": {
+   "message": "Annotation deleted"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/web/<id1>/keys",
+  "route": "POST /api/web/:id/keys",
+  "status": 201,
+  "body": {
+   "message": "API key created",
+   "key": "szw_<key1>",
+   "prefix": "<varies>",
+   "name": "alice reports"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/v1/web/overview?range=1h",
+  "route": "GET /api/v1/web/overview",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "overview": {
+    "totalViews": 5,
+    "uniqueVisitors": 4,
+    "avgDuration": 7.5,
+    "bounceRate": 75
+   }
+  }
+ },
+ {
+  "request": "GET /api/v1/web/timeseries?range=1h",
+  "route": "GET /api/v1/web/timeseries",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "series": [
+    {
+     "views": 5,
+     "time": "2026-03-10T12:30:00.000Z",
+     "visitors": 4
+    }
+   ]
+  }
+ },
+ {
+  "request": "GET /api/v1/web/breakdown?range=1h&dimension=path",
+  "route": "GET /api/v1/web/breakdown",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "dimension": "path",
+   "results": [
+    {
+     "count": 4,
+     "name": "/"
+    },
+    {
+     "count": 1,
+     "name": "/pricing"
+    }
+   ]
+  }
+ },
+ {
+  "request": "GET /api/v1/web/breakdown?range=1h&dimension=country",
+  "route": "GET /api/v1/web/breakdown",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "dimension": "country",
+   "results": [
+    {
+     "count": 5,
+     "name": "US"
+    }
+   ]
+  }
+ },
+ {
+  "request": "GET /api/v1/web/breakdown?range=1h&dimension=browser",
+  "route": "GET /api/v1/web/breakdown",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "dimension": "browser",
+   "results": [
+    {
+     "count": 5,
+     "name": "Chrome"
+    }
+   ]
+  }
+ },
+ {
+  "request": "GET /api/v1/web/breakdown?range=1h&dimension=referrer",
+  "route": "GET /api/v1/web/breakdown",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "dimension": "referrer",
+   "results": [
+    {
+     "count": 3,
+     "name": "Direct"
+    },
+    {
+     "count": 2,
+     "name": "https://www.google.com/"
+    }
+   ]
+  }
+ },
+ {
+  "request": "GET /api/v1/web/breakdown?range=1h&dimension=path&format=csv",
+  "route": "GET /api/v1/web/breakdown",
+  "status": 200,
+  "type": "text/csv",
+  "body": "name,count\r\n/,4\r\n/pricing,1"
+ },
+ {
+  "request": "GET /api/v1/web/events?range=1h",
+  "route": "GET /api/v1/web/events",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "events": [
+    {
+     "count": 2,
+     "name": "signup"
+    }
+   ]
+  }
+ },
+ {
+  "request": "GET /api/v1/web/overview?range=1h",
+  "route": "",
+  "status": 403,
+  "body": {
+   "error": "Invalid or revoked API key."
+  }
+ },
+ {
+  "request": "GET /api/web/<id1>/keys",
+  "route": "GET /api/web/:id/keys",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id6>",
+    "name": "alice reports",
+    "prefix": "<varies>",
+    "status": "active",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "lastUsedAt": "2026-03-10T12:30:00.000Z"
+   }
+  ],
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/web/<id1>/keys/<id6>",
+  "route": "DELETE /api/web/:id/keys/:keyId",
+  "status": 200,
+  "body": {
+   "message": "API key revoked"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/v1/web/overview?range=1h",
+  "route": "",
+  "status": 403,
+  "body": {
+   "error": "Invalid or revoked API key."
+  }
+ },
+ {
+  "request": "GET /api/web/list",
+  "route": "GET /api/web/list",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id1>",
+    "ownerId": "alice-web",
+    "name": "alice site",
+    "domain": "alice.example.com",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/web/<id1>",
+  "route": "PUT /api/web/:id",
+  "status": 200,
+  "body": {
+   "message": "Website Updated",
+   "website": {
+    "_id": "<id1>",
+    "ownerId": "alice-web",
+    "name": "alice site 2",
+    "domain": "alice.example.com",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/web/<id7>",
+  "route": "PUT /api/web/:id",
+  "status": 404,
+  "body": {
+   "error": "Website not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/web/<id1>",
+  "route": "DELETE /api/web/:id",
+  "status": 200,
+  "body": {
+   "message": "Website and all associated analytics data successfully purged."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Website not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/web/list",
+  "route": "GET /api/web/list",
+  "status": 200,
+  "body": [],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ }
+]

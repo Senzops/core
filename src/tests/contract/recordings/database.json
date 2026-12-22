@@ -1,0 +1,1114 @@
+[
+ {
+  "request": "POST /api/database/register",
+  "route": "POST /api/database/register",
+  "status": 201,
+  "body": {
+   "message": "Database Connected & Registered",
+   "dbId": "<id1>",
+   "name": "alice db",
+   "type": "mongodb",
+   "capabilities": {
+    "serverStats": {
+     "available": true
+    },
+    "storageStats": {
+     "available": true
+    },
+    "collectionStats": {
+     "available": true
+    },
+    "indexStats": {
+     "available": true
+    },
+    "queryStats": {
+     "available": true
+    },
+    "slowLog": {
+     "available": false,
+     "reason": "Database profiler is disabled on this database.",
+     "remediation": "Enable the profiler on the target database (db.setProfilingLevel(1, { slowms: 100 })) and grant read on system.profile. Senzor never changes this setting for you."
+    },
+    "currentOps": {
+     "available": true
+    }
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/database/<id1>/stats?range=1h",
+  "route": "GET /api/database/:id/stats",
+  "status": 200,
+  "body": {
+   "database": {
+    "topology": {
+     "members": []
+    },
+    "_id": "<id1>",
+    "ownerId": "alice-database",
+    "name": "alice db",
+    "type": "mongodb",
+    "interval": 5,
+    "status": "online",
+    "lastCheck": "2026-03-10T12:30:00.000Z",
+    "capabilities": {
+     "serverStats": {
+      "available": true
+     },
+     "storageStats": {
+      "available": true
+     },
+     "collectionStats": {
+      "available": true
+     },
+     "indexStats": {
+      "available": true
+     },
+     "queryStats": {
+      "available": true
+     },
+     "slowLog": {
+      "available": false,
+      "reason": "Database profiler is disabled on this database.",
+      "remediation": "Enable the profiler on the target database (db.setProfilingLevel(1, { slowms: 100 })) and grant read on system.profile. Senzor never changes this setting for you."
+     },
+     "currentOps": {
+      "available": true
+     }
+    },
+    "capabilitiesCheckedAt": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "latest": {},
+   "history": [],
+   "collections": [],
+   "collectionsCheckedAt": null,
+   "capabilities": {
+    "serverStats": {
+     "available": true
+    },
+    "storageStats": {
+     "available": true
+    },
+    "collectionStats": {
+     "available": true
+    },
+    "indexStats": {
+     "available": true
+    },
+    "queryStats": {
+     "available": true
+    },
+    "slowLog": {
+     "available": false,
+     "reason": "Database profiler is disabled on this database.",
+     "remediation": "Enable the profiler on the target database (db.setProfilingLevel(1, { slowms: 100 })) and grant read on system.profile. Senzor never changes this setting for you."
+    },
+    "currentOps": {
+     "available": true
+    }
+   },
+   "capabilitiesCheckedAt": "2026-03-10T12:30:00.000Z",
+   "instance": {},
+   "health": {
+    "score": 100,
+    "advisories": []
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Database not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/database/<id1>/stats?range=1h",
+  "route": "GET /api/database/:id/stats",
+  "status": 200,
+  "body": {
+   "database": {
+    "instance": {
+     "role": "primary",
+     "maxConnections": 800,
+     "storageEngine": "wiredTiger",
+     "readOnly": false
+    },
+    "topology": {
+     "kind": "replicaSet",
+     "isReplica": false,
+     "members": [
+      {
+       "name": "db-1",
+       "role": "primary",
+       "state": "PRIMARY",
+       "healthy": true,
+       "lagMs": 0,
+       "lagBytes": 0,
+       "self": true
+      }
+     ]
+    },
+    "_id": "<id1>",
+    "ownerId": "alice-database",
+    "name": "alice db",
+    "type": "mongodb",
+    "interval": 5,
+    "status": "online",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "capabilities": {
+     "serverStats": {
+      "available": true
+     },
+     "storageStats": {
+      "available": true
+     },
+     "collectionStats": {
+      "available": true
+     },
+     "indexStats": {
+      "available": true
+     },
+     "queryStats": {
+      "available": true
+     },
+     "slowLog": {
+      "available": false,
+      "reason": "Database profiler is disabled on this database.",
+      "remediation": "Enable the profiler on the target database (db.setProfilingLevel(1, { slowms: 100 })) and grant read on system.profile. Senzor never changes this setting for you."
+     },
+     "currentOps": {
+      "available": true
+     }
+    },
+    "capabilitiesCheckedAt": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "topologyCheckedAt": "2026-03-10T12:00:00.000Z",
+    "version": "7.0"
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "latest": {
+    "_id": "<id2>",
+    "dbId": "<id1>",
+    "timestamp": "2026-03-10T12:00:00.000Z",
+    "throughput": {
+     "read": 12,
+     "write": 5,
+     "total": 17
+    },
+    "latency": {
+     "read": {
+      "avg": 4,
+      "max": 20
+     },
+     "write": {
+      "avg": 3,
+      "max": 30
+     },
+     "ping": 1
+    },
+    "uptimeSeconds": 86400,
+    "connections": {
+     "current": 20,
+     "available": 780,
+     "totalCreated": 100
+    },
+    "memory": {
+     "resident": 500,
+     "virtual": 1500,
+     "mapped": 0
+    },
+    "network": {
+     "bytesIn": 1000,
+     "bytesOut": 5000,
+     "numRequests": 50
+    },
+    "ops": {
+     "insert": 1,
+     "query": 10,
+     "update": 3,
+     "delete": 1,
+     "command": 20
+    },
+    "scans": {
+     "collectionScans": 2,
+     "indexScans": 30
+    },
+    "storage": {
+     "dataSize": 100,
+     "indexSize": 20,
+     "storageSize": 80,
+     "objects": 5000
+    },
+    "locks": {
+     "activeReaders": 1,
+     "activeWriters": 0,
+     "queuedReaders": 0,
+     "queuedWriters": 0
+    },
+    "redis": {
+     "keyspaceHits": 0,
+     "keyspaceMisses": 0,
+     "hitRate": 0,
+     "evictedKeys": 0,
+     "expiredKeys": 0,
+     "usedMemoryPeak": 0,
+     "fragmentationRatio": 0,
+     "blockedClients": 0
+    },
+    "sql": {
+     "activeQueries": 0,
+     "blockedQueries": 0,
+     "deadlocks": 0,
+     "cacheHitRate": 0,
+     "tempBytesWritten": 0,
+     "replicationLagMs": -1,
+     "tableScans": 0,
+     "indexScans": 0,
+     "rowsReturned": 0,
+     "rowsModified": 0,
+     "transactionsCommitted": 0,
+     "transactionsRolledBack": 0,
+     "waitEvents": 0,
+     "slowQueries": 0
+    },
+    "mongo": {
+     "cacheUsedMb": 200,
+     "cacheDirtyMb": 5,
+     "cacheMaxMb": 1000,
+     "cacheUsedPercent": 20,
+     "ticketsAvailableRead": 128,
+     "ticketsAvailableWrite": 128,
+     "docsExaminedRate": 30,
+     "docsReturnedRate": 20,
+     "scanRatio": 1.5
+    },
+    "expiresAt": "2026-04-09T12:30:00.000Z",
+    "__v": 0
+   },
+   "history": [
+    {
+     "throughputRead": 10,
+     "throughputWrite": 5,
+     "throughputTotal": 15,
+     "latencyReadAvg": 2,
+     "latencyReadMax": 20,
+     "latencyWriteAvg": 3,
+     "latencyWriteMax": 30,
+     "latencyPing": 1,
+     "memResident": 500,
+     "memVirtual": 1500,
+     "memMapped": 0,
+     "scansCollection": 2,
+     "scansIndex": 30,
+     "storageData": 100,
+     "storageIndex": 20,
+     "storageTotal": 80,
+     "storageObjects": 5000,
+     "locksAR": 1,
+     "locksAW": 0,
+     "locksQR": 0,
+     "locksQW": 0,
+     "connections": 20,
+     "connectionsAvailable": 780,
+     "netIn": 1000,
+     "netOut": 5000,
+     "netRequests": 50,
+     "redisHits": 0,
+     "redisMisses": 0,
+     "redisHitRate": 0,
+     "redisEvicted": 0,
+     "redisExpired": 0,
+     "redisMemPeak": 0,
+     "redisFragRatio": 0,
+     "redisBlockedClients": 0,
+     "redisMemDataset": null,
+     "redisMemOverhead": null,
+     "redisMemClients": null,
+     "redisMemoryUsedPercent": null,
+     "redisConnectedReplicas": null,
+     "redisMasterLagBytes": null,
+     "redisPubsubChannels": null,
+     "redisCommandsFailed": null,
+     "redisCommandsRejected": null,
+     "redisChangesSinceSave": null,
+     "sqlActiveQueries": 0,
+     "sqlBlockedQueries": 0,
+     "sqlDeadlocks": 0,
+     "sqlCacheHitRate": 0,
+     "sqlTempBytes": 0,
+     "sqlReplicationLag": -1,
+     "sqlTableScans": 0,
+     "sqlIndexScans": 0,
+     "sqlRowsReturned": 0,
+     "sqlRowsModified": 0,
+     "sqlTxCommitted": 0,
+     "sqlTxRolledBack": 0,
+     "sqlWaitEvents": 0,
+     "sqlSlowQueries": 0,
+     "mongoCacheUsed": 200,
+     "mongoCacheDirty": 5,
+     "mongoCacheMax": 1000,
+     "mongoCacheUsedPercent": 20,
+     "mongoCacheEvictions": null,
+     "mongoTicketsRead": 128,
+     "mongoTicketsWrite": 128,
+     "mongoCursorsOpen": null,
+     "mongoCursorsTimedOut": null,
+     "mongoAsserts": null,
+     "mongoKeysExamined": null,
+     "mongoDocsExamined": 30,
+     "mongoDocsReturned": 20,
+     "mongoScanRatio": 1.5,
+     "mongoScanAndOrder": null,
+     "mongoOplogWindow": null,
+     "mongoReplicationLag": null,
+     "mongoLogicalDataSize": null,
+     "mongoCompressionRatio": null,
+     "mongoDiskUsed": null,
+     "mongoDiskTotal": null,
+     "mongoDiskUsedPercent": null,
+     "pgCheckpointsTimed": null,
+     "pgCheckpointsRequested": null,
+     "pgBuffersCheckpoint": null,
+     "pgBuffersClean": null,
+     "pgBuffersBackend": null,
+     "pgWalBytes": null,
+     "pgTempFiles": null,
+     "pgDeadTuples": null,
+     "pgLiveTuples": null,
+     "pgXidAgePercent": null,
+     "pgIdleInTransaction": null,
+     "pgLongestTransaction": null,
+     "pgOldestAutovacuum": null,
+     "pgAutovacuumWorkers": null,
+     "pgSlotLagBytes": null,
+     "mysqlHistoryList": null,
+     "mysqlRowLockWaits": null,
+     "mysqlRowLockTimeAvg": null,
+     "mysqlTmpDiskTables": null,
+     "mysqlThreadCacheHitRate": null,
+     "mysqlAbortedConnects": null,
+     "mysqlTableCacheHitRate": null,
+     "mysqlLogWaits": null,
+     "mysqlOpenTables": null,
+     "time": "2026-03-10T11:40:00.000Z"
+    },
+    {
+     "throughputRead": 11,
+     "throughputWrite": 5,
+     "throughputTotal": 16,
+     "latencyReadAvg": 3,
+     "latencyReadMax": 20,
+     "latencyWriteAvg": 3,
+     "latencyWriteMax": 30,
+     "latencyPing": 1,
+     "memResident": 500,
+     "memVirtual": 1500,
+     "memMapped": 0,
+     "scansCollection": 2,
+     "scansIndex": 30,
+     "storageData": 100,
+     "storageIndex": 20,
+     "storageTotal": 80,
+     "storageObjects": 5000,
+     "locksAR": 1,
+     "locksAW": 0,
+     "locksQR": 0,
+     "locksQW": 0,
+     "connections": 20,
+     "connectionsAvailable": 780,
+     "netIn": 1000,
+     "netOut": 5000,
+     "netRequests": 50,
+     "redisHits": 0,
+     "redisMisses": 0,
+     "redisHitRate": 0,
+     "redisEvicted": 0,
+     "redisExpired": 0,
+     "redisMemPeak": 0,
+     "redisFragRatio": 0,
+     "redisBlockedClients": 0,
+     "redisMemDataset": null,
+     "redisMemOverhead": null,
+     "redisMemClients": null,
+     "redisMemoryUsedPercent": null,
+     "redisConnectedReplicas": null,
+     "redisMasterLagBytes": null,
+     "redisPubsubChannels": null,
+     "redisCommandsFailed": null,
+     "redisCommandsRejected": null,
+     "redisChangesSinceSave": null,
+     "sqlActiveQueries": 0,
+     "sqlBlockedQueries": 0,
+     "sqlDeadlocks": 0,
+     "sqlCacheHitRate": 0,
+     "sqlTempBytes": 0,
+     "sqlReplicationLag": -1,
+     "sqlTableScans": 0,
+     "sqlIndexScans": 0,
+     "sqlRowsReturned": 0,
+     "sqlRowsModified": 0,
+     "sqlTxCommitted": 0,
+     "sqlTxRolledBack": 0,
+     "sqlWaitEvents": 0,
+     "sqlSlowQueries": 0,
+     "mongoCacheUsed": 200,
+     "mongoCacheDirty": 5,
+     "mongoCacheMax": 1000,
+     "mongoCacheUsedPercent": 20,
+     "mongoCacheEvictions": null,
+     "mongoTicketsRead": 128,
+     "mongoTicketsWrite": 128,
+     "mongoCursorsOpen": null,
+     "mongoCursorsTimedOut": null,
+     "mongoAsserts": null,
+     "mongoKeysExamined": null,
+     "mongoDocsExamined": 30,
+     "mongoDocsReturned": 20,
+     "mongoScanRatio": 1.5,
+     "mongoScanAndOrder": null,
+     "mongoOplogWindow": null,
+     "mongoReplicationLag": null,
+     "mongoLogicalDataSize": null,
+     "mongoCompressionRatio": null,
+     "mongoDiskUsed": null,
+     "mongoDiskTotal": null,
+     "mongoDiskUsedPercent": null,
+     "pgCheckpointsTimed": null,
+     "pgCheckpointsRequested": null,
+     "pgBuffersCheckpoint": null,
+     "pgBuffersClean": null,
+     "pgBuffersBackend": null,
+     "pgWalBytes": null,
+     "pgTempFiles": null,
+     "pgDeadTuples": null,
+     "pgLiveTuples": null,
+     "pgXidAgePercent": null,
+     "pgIdleInTransaction": null,
+     "pgLongestTransaction": null,
+     "pgOldestAutovacuum": null,
+     "pgAutovacuumWorkers": null,
+     "pgSlotLagBytes": null,
+     "mysqlHistoryList": null,
+     "mysqlRowLockWaits": null,
+     "mysqlRowLockTimeAvg": null,
+     "mysqlTmpDiskTables": null,
+     "mysqlThreadCacheHitRate": null,
+     "mysqlAbortedConnects": null,
+     "mysqlTableCacheHitRate": null,
+     "mysqlLogWaits": null,
+     "mysqlOpenTables": null,
+     "time": "2026-03-10T11:50:00.000Z"
+    },
+    {
+     "throughputRead": 12,
+     "throughputWrite": 5,
+     "throughputTotal": 17,
+     "latencyReadAvg": 4,
+     "latencyReadMax": 20,
+     "latencyWriteAvg": 3,
+     "latencyWriteMax": 30,
+     "latencyPing": 1,
+     "memResident": 500,
+     "memVirtual": 1500,
+     "memMapped": 0,
+     "scansCollection": 2,
+     "scansIndex": 30,
+     "storageData": 100,
+     "storageIndex": 20,
+     "storageTotal": 80,
+     "storageObjects": 5000,
+     "locksAR": 1,
+     "locksAW": 0,
+     "locksQR": 0,
+     "locksQW": 0,
+     "connections": 20,
+     "connectionsAvailable": 780,
+     "netIn": 1000,
+     "netOut": 5000,
+     "netRequests": 50,
+     "redisHits": 0,
+     "redisMisses": 0,
+     "redisHitRate": 0,
+     "redisEvicted": 0,
+     "redisExpired": 0,
+     "redisMemPeak": 0,
+     "redisFragRatio": 0,
+     "redisBlockedClients": 0,
+     "redisMemDataset": null,
+     "redisMemOverhead": null,
+     "redisMemClients": null,
+     "redisMemoryUsedPercent": null,
+     "redisConnectedReplicas": null,
+     "redisMasterLagBytes": null,
+     "redisPubsubChannels": null,
+     "redisCommandsFailed": null,
+     "redisCommandsRejected": null,
+     "redisChangesSinceSave": null,
+     "sqlActiveQueries": 0,
+     "sqlBlockedQueries": 0,
+     "sqlDeadlocks": 0,
+     "sqlCacheHitRate": 0,
+     "sqlTempBytes": 0,
+     "sqlReplicationLag": -1,
+     "sqlTableScans": 0,
+     "sqlIndexScans": 0,
+     "sqlRowsReturned": 0,
+     "sqlRowsModified": 0,
+     "sqlTxCommitted": 0,
+     "sqlTxRolledBack": 0,
+     "sqlWaitEvents": 0,
+     "sqlSlowQueries": 0,
+     "mongoCacheUsed": 200,
+     "mongoCacheDirty": 5,
+     "mongoCacheMax": 1000,
+     "mongoCacheUsedPercent": 20,
+     "mongoCacheEvictions": null,
+     "mongoTicketsRead": 128,
+     "mongoTicketsWrite": 128,
+     "mongoCursorsOpen": null,
+     "mongoCursorsTimedOut": null,
+     "mongoAsserts": null,
+     "mongoKeysExamined": null,
+     "mongoDocsExamined": 30,
+     "mongoDocsReturned": 20,
+     "mongoScanRatio": 1.5,
+     "mongoScanAndOrder": null,
+     "mongoOplogWindow": null,
+     "mongoReplicationLag": null,
+     "mongoLogicalDataSize": null,
+     "mongoCompressionRatio": null,
+     "mongoDiskUsed": null,
+     "mongoDiskTotal": null,
+     "mongoDiskUsedPercent": null,
+     "pgCheckpointsTimed": null,
+     "pgCheckpointsRequested": null,
+     "pgBuffersCheckpoint": null,
+     "pgBuffersClean": null,
+     "pgBuffersBackend": null,
+     "pgWalBytes": null,
+     "pgTempFiles": null,
+     "pgDeadTuples": null,
+     "pgLiveTuples": null,
+     "pgXidAgePercent": null,
+     "pgIdleInTransaction": null,
+     "pgLongestTransaction": null,
+     "pgOldestAutovacuum": null,
+     "pgAutovacuumWorkers": null,
+     "pgSlotLagBytes": null,
+     "mysqlHistoryList": null,
+     "mysqlRowLockWaits": null,
+     "mysqlRowLockTimeAvg": null,
+     "mysqlTmpDiskTables": null,
+     "mysqlThreadCacheHitRate": null,
+     "mysqlAbortedConnects": null,
+     "mysqlTableCacheHitRate": null,
+     "mysqlLogWaits": null,
+     "mysqlOpenTables": null,
+     "time": "2026-03-10T12:00:00.000Z"
+    }
+   ],
+   "collections": [
+    {
+     "name": "alice-orders",
+     "count": 5000,
+     "size": 100,
+     "storageSize": 80,
+     "indexSize": 20,
+     "_id": "<id3>"
+    }
+   ],
+   "collectionsCheckedAt": "2026-03-10T12:00:00.000Z",
+   "capabilities": {
+    "serverStats": {
+     "available": true
+    },
+    "storageStats": {
+     "available": true
+    },
+    "collectionStats": {
+     "available": true
+    },
+    "indexStats": {
+     "available": true
+    },
+    "queryStats": {
+     "available": true
+    },
+    "slowLog": {
+     "available": false,
+     "reason": "Database profiler is disabled on this database.",
+     "remediation": "Enable the profiler on the target database (db.setProfilingLevel(1, { slowms: 100 })) and grant read on system.profile. Senzor never changes this setting for you."
+    },
+    "currentOps": {
+     "available": true
+    }
+   },
+   "capabilitiesCheckedAt": "2026-03-10T12:30:00.000Z",
+   "instance": {
+    "role": "primary",
+    "maxConnections": 800,
+    "storageEngine": "wiredTiger",
+    "readOnly": false
+   },
+   "health": {
+    "score": 100,
+    "advisories": []
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Database not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/database/<id1>/insights?range=1h",
+  "route": "GET /api/database/:id/insights",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "summary": {
+    "executions": 30,
+    "totalTimeMs": 6003,
+    "shapeCount": 1
+   },
+   "shapes": [
+    {
+     "queryText": "{\"find\":\"alice-orders\",\"filter\":{\"status\":\"?\"}}",
+     "namespace": "shop.alice-orders",
+     "operation": "select",
+     "planSummary": "COLLSCAN",
+     "executions": 30,
+     "totalTimeMs": 6003,
+     "maxTimeMs": 900,
+     "rowsReturned": 30,
+     "rowsExamined": 15000,
+     "blocksHit": 0,
+     "blocksRead": 0,
+     "tempBlocks": 0,
+     "lastSeen": "2026-03-10T12:00:00.000Z",
+     "digestHash": "digest-1",
+     "meanTimeMs": 200.1,
+     "examinedPerReturned": 500
+    }
+   ],
+   "slowOps": [
+    {
+     "_id": "<id4>",
+     "dbId": "<id1>",
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "durationMs": 900,
+     "operation": "select",
+     "namespace": "shop.alice-orders",
+     "queryText": "{\"find\":\"alice-orders\"}",
+     "digestHash": "digest-1",
+     "planSummary": "COLLSCAN",
+     "docsExamined": 5000,
+     "docsReturned": 10,
+     "keysExamined": 0,
+     "source": "profiler",
+     "expiresAt": "2026-04-09T12:30:00.000Z",
+     "__v": 0
+    }
+   ],
+   "textRedacted": false
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Plan upgrade required",
+    "requiredPlan": "pro",
+    "currentPlan": "starter",
+    "message": "This feature requires the Pro plan or higher."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/database/<id1>/insights/digest-1?range=1h",
+  "route": "GET /api/database/:id/insights/:digestHash",
+  "status": 200,
+  "body": {
+   "shape": {
+    "_id": "<id5>",
+    "dbId": "<id1>",
+    "timestamp": "2026-03-10T12:00:00.000Z",
+    "digestHash": "digest-1",
+    "queryText": "{\"find\":\"alice-orders\",\"filter\":{\"status\":\"?\"}}",
+    "namespace": "shop.alice-orders",
+    "operation": "select",
+    "executions": 10,
+    "totalTimeMs": 2002,
+    "meanTimeMs": 200,
+    "maxTimeMs": 900,
+    "p95TimeMs": 600,
+    "rowsReturned": 10,
+    "rowsExamined": 5000,
+    "examinedPerReturned": 500,
+    "planSummary": "COLLSCAN",
+    "expiresAt": "2026-04-09T12:30:00.000Z",
+    "__v": 0
+   },
+   "trend": [
+    {
+     "executions": 10,
+     "totalTimeMs": 2000,
+     "maxTimeMs": 900,
+     "rowsExamined": 5000,
+     "rowsReturned": 10,
+     "meanTimeMs": 200,
+     "time": "2026-03-10T11:40:00.000Z"
+    },
+    {
+     "executions": 10,
+     "totalTimeMs": 2001,
+     "maxTimeMs": 900,
+     "rowsExamined": 5000,
+     "rowsReturned": 10,
+     "meanTimeMs": 200.1,
+     "time": "2026-03-10T11:50:00.000Z"
+    },
+    {
+     "executions": 10,
+     "totalTimeMs": 2002,
+     "maxTimeMs": 900,
+     "rowsExamined": 5000,
+     "rowsReturned": 10,
+     "meanTimeMs": 200.2,
+     "time": "2026-03-10T12:00:00.000Z"
+    }
+   ],
+   "executions": [
+    {
+     "_id": "<id4>",
+     "dbId": "<id1>",
+     "timestamp": "2026-03-10T11:55:00.000Z",
+     "durationMs": 900,
+     "operation": "select",
+     "namespace": "shop.alice-orders",
+     "queryText": "{\"find\":\"alice-orders\"}",
+     "digestHash": "digest-1",
+     "planSummary": "COLLSCAN",
+     "docsExamined": 5000,
+     "docsReturned": 10,
+     "keysExamined": 0,
+     "source": "profiler",
+     "expiresAt": "2026-04-09T12:30:00.000Z",
+     "__v": 0
+    }
+   ],
+   "textRedacted": false
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Plan upgrade required",
+    "requiredPlan": "pro",
+    "currentPlan": "starter",
+    "message": "This feature requires the Pro plan or higher."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/database/<id1>/indexes",
+  "route": "GET /api/database/:id/indexes",
+  "status": 200,
+  "body": {
+   "collectedAt": "2026-03-10T12:00:00.000Z",
+   "serverUptimeSeconds": 8640000,
+   "totalIndexes": 2,
+   "totalSizeBytes": 3000,
+   "unusedSizeBytes": 2000,
+   "indexes": [
+    {
+     "namespace": "shop.alice-orders",
+     "name": "_id_",
+     "definition": "{\"_id\":1}",
+     "keys": [
+      "_id"
+     ],
+     "unique": true,
+     "primary": true,
+     "partial": false,
+     "sizeBytes": 1000,
+     "scans": 50,
+     "flags": []
+    },
+    {
+     "namespace": "shop.alice-orders",
+     "name": "old_1",
+     "definition": "{\"old\":1}",
+     "keys": [
+      "old"
+     ],
+     "unique": false,
+     "primary": false,
+     "partial": false,
+     "sizeBytes": 2000,
+     "scans": 0,
+     "flags": [
+      "unused"
+     ]
+    }
+   ],
+   "advisories": [
+    {
+     "id": "index-unused",
+     "severity": "info",
+     "title": "1 unused index",
+     "detail": "2 KB across 1 index with no recorded scans in 100 days of uptime.",
+     "remediation": "Each one still costs write throughput and disk. Confirm against your own workload before removing — usage counters reset when the server restarts. db.getCollection(\"alice-orders\").dropIndex(\"old_1\")"
+    },
+    {
+     "id": "index-missing-digest-1",
+     "severity": "warning",
+     "title": "Query scans 500× more rows than it returns",
+     "detail": "shop.alice-orders — 30 executions in this window.",
+     "remediation": "An index on { \"status\": 1 } would let this shape seek instead of scan. Verify with explain() before creating it — Senzor never modifies your database."
+    }
+   ],
+   "textRedacted": false
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Plan upgrade required",
+    "requiredPlan": "pro",
+    "currentPlan": "starter",
+    "message": "This feature requires the Pro plan or higher."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/database/<id1>/operations",
+  "route": "GET /api/database/:id/operations",
+  "status": 200,
+  "body": {
+   "operations": "<varies>",
+   "supported": true,
+   "collectedAt": "2026-03-10T12:30:00.000Z"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Database not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/database/list",
+  "route": "GET /api/database/list",
+  "status": 200,
+  "body": [
+   {
+    "instance": {
+     "role": "primary",
+     "maxConnections": 800,
+     "storageEngine": "wiredTiger",
+     "readOnly": false
+    },
+    "topology": {
+     "kind": "replicaSet",
+     "isReplica": false,
+     "members": [
+      {
+       "name": "db-1",
+       "role": "primary",
+       "state": "PRIMARY",
+       "healthy": true,
+       "lagMs": 0,
+       "lagBytes": 0,
+       "self": true
+      }
+     ]
+    },
+    "_id": "<id1>",
+    "ownerId": "alice-database",
+    "name": "alice db",
+    "type": "mongodb",
+    "interval": 5,
+    "status": "online",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "capabilities": {
+     "serverStats": {
+      "available": true
+     },
+     "storageStats": {
+      "available": true
+     },
+     "collectionStats": {
+      "available": true
+     },
+     "indexStats": {
+      "available": true
+     },
+     "queryStats": {
+      "available": true
+     },
+     "slowLog": {
+      "available": false,
+      "reason": "Database profiler is disabled on this database.",
+      "remediation": "Enable the profiler on the target database (db.setProfilingLevel(1, { slowms: 100 })) and grant read on system.profile. Senzor never changes this setting for you."
+     },
+     "currentOps": {
+      "available": true
+     }
+    },
+    "capabilitiesCheckedAt": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "topologyCheckedAt": "2026-03-10T12:00:00.000Z",
+    "version": "7.0"
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/database/<id1>",
+  "route": "PUT /api/database/:id",
+  "status": 200,
+  "body": {
+   "message": "Database Updated",
+   "database": {
+    "instance": {
+     "role": "primary",
+     "maxConnections": 800,
+     "storageEngine": "wiredTiger",
+     "readOnly": false
+    },
+    "topology": {
+     "kind": "replicaSet",
+     "isReplica": false,
+     "members": [
+      {
+       "name": "db-1",
+       "role": "primary",
+       "state": "PRIMARY",
+       "healthy": true,
+       "lagMs": 0,
+       "lagBytes": 0,
+       "self": true
+      }
+     ]
+    },
+    "_id": "<id1>",
+    "ownerId": "alice-database",
+    "name": "alice db 2",
+    "type": "mongodb",
+    "interval": 5,
+    "status": "online",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "capabilities": {
+     "serverStats": {
+      "available": true
+     },
+     "storageStats": {
+      "available": true
+     },
+     "collectionStats": {
+      "available": true
+     },
+     "indexStats": {
+      "available": true
+     },
+     "queryStats": {
+      "available": true
+     },
+     "slowLog": {
+      "available": false,
+      "reason": "Database profiler is disabled on this database.",
+      "remediation": "Enable the profiler on the target database (db.setProfilingLevel(1, { slowms: 100 })) and grant read on system.profile. Senzor never changes this setting for you."
+     },
+     "currentOps": {
+      "available": true
+     }
+    },
+    "capabilitiesCheckedAt": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "topologyCheckedAt": "2026-03-10T12:00:00.000Z",
+    "version": "7.0"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Database not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/database/<id6>",
+  "route": "PUT /api/database/:id",
+  "status": 404,
+  "body": {
+   "error": "Database not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Database not found"
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/database/<id1>",
+  "route": "DELETE /api/database/:id",
+  "status": 200,
+  "body": {
+   "message": "Database and all metric history deleted"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Database not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/database/list",
+  "route": "GET /api/database/list",
+  "status": 200,
+  "body": [],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ }
+]

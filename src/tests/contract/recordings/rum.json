@@ -1,0 +1,2293 @@
+[
+ {
+  "request": "POST /api/rum/register",
+  "route": "POST /api/rum/register",
+  "status": 201,
+  "body": {
+   "message": "RUM Service Created",
+   "serviceId": "<id1>",
+   "apiKey": "sz_rum_<key1>",
+   "domains": [
+    "alice.example.com"
+   ]
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/rum",
+  "route": "POST /api/ingest/rum",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedTraces": 2,
+   "queuedErrors": 1,
+   "queuedLogs": 1
+  }
+ },
+ {
+  "request": "POST /api/rum/register",
+  "route": "POST /api/rum/register",
+  "status": 400,
+  "body": {
+   "error": "Name and Domains are required."
+  }
+ },
+ {
+  "request": "POST /api/ingest/rum",
+  "route": "POST /api/ingest/rum",
+  "status": 401,
+  "body": {
+   "error": "Missing or invalid API Key or Web ID for telemetry ingestion."
+  }
+ },
+ {
+  "request": "GET /api/rum/<id1>/dashboard?range=1h",
+  "route": "GET /api/rum/:id/dashboard",
+  "status": 200,
+  "body": {
+   "service": {
+    "_id": "<id1>",
+    "ownerId": "alice-rum",
+    "name": "alice shop",
+    "domains": [
+     "alice.example.com"
+    ],
+    "samplingRate": 1,
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "stats": {
+    "pageViews": 2,
+    "sessions": 2,
+    "lcpAvg": 3000,
+    "inpAvg": 120,
+    "clsAvg": 0.05,
+    "frustrations": {
+     "rageClicks": 2,
+     "deadClicks": 0,
+     "errors": 2
+    }
+   },
+   "trend": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "_id": "2026-03-10T11:45:00.000Z",
+     "pageViews": 1,
+     "sessions": 1,
+     "rageClicks": 1,
+     "deadClicks": 0,
+     "errors": 1,
+     "lcpAvg": 2100,
+     "inpAvg": 120,
+     "clsAvg": 0.05,
+     "fcpAvg": 900,
+     "ttfbAvg": 150,
+     "time": "2026-03-10T11:45:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "_id": "2026-03-10T11:50:00.000Z",
+     "pageViews": 1,
+     "sessions": 1,
+     "rageClicks": 1,
+     "deadClicks": 0,
+     "errors": 1,
+     "lcpAvg": 3900,
+     "inpAvg": 120,
+     "clsAvg": 0.05,
+     "fcpAvg": 900,
+     "ttfbAvg": 150,
+     "time": "2026-03-10T11:50:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:55:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    }
+   ],
+   "recentTraces": [
+    {
+     "_id": "<id2>",
+     "serviceId": "<id1>",
+     "traceId": "ffffffffffffffffffffffffffffffff",
+     "sessionId": "rum-session-1",
+     "traceType": "route_change",
+     "url": "https://alice.example.com/cart",
+     "path": "/cart",
+     "referrer": "",
+     "vitals": {
+      "lcp": 3900,
+      "inp": 120,
+      "cls": 0.05,
+      "fcp": 900
+     },
+     "timings": {
+      "dns": 5,
+      "tcp": 10,
+      "ssl": 12,
+      "ttfb": 150,
+      "domInteractive": 700,
+      "domComplete": 1500
+     },
+     "frustration": {
+      "rageClicks": 1,
+      "deadClicks": 0,
+      "errorCount": 1
+     },
+     "connectionType": "4g",
+     "deviceMemory": 8,
+     "ip": "8.8.8.8",
+     "country": "US",
+     "city": "Unknown",
+     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+     "browser": "Mobile Safari",
+     "os": "iOS",
+     "device": "mobile",
+     "duration": 1500,
+     "timestamp": "2026-03-10T11:50:00.000Z",
+     "expiresAt": "2026-04-09T11:50:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    },
+    {
+     "_id": "<id3>",
+     "serviceId": "<id1>",
+     "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "sessionId": "rum-session-1",
+     "traceType": "initial_load",
+     "url": "https://alice.example.com/",
+     "path": "/",
+     "referrer": "",
+     "vitals": {
+      "lcp": 2100,
+      "inp": 120,
+      "cls": 0.05,
+      "fcp": 900
+     },
+     "timings": {
+      "dns": 5,
+      "tcp": 10,
+      "ssl": 12,
+      "ttfb": 150,
+      "domInteractive": 700,
+      "domComplete": 1500
+     },
+     "frustration": {
+      "rageClicks": 1,
+      "deadClicks": 0,
+      "errorCount": 1
+     },
+     "connectionType": "4g",
+     "deviceMemory": 8,
+     "ip": "8.8.8.8",
+     "country": "US",
+     "city": "Unknown",
+     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+     "browser": "Mobile Safari",
+     "os": "iOS",
+     "device": "mobile",
+     "duration": 1500,
+     "timestamp": "2026-03-10T11:45:00.000Z",
+     "expiresAt": "2026-04-09T11:45:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/rum/<id1>/dashboard?range=1h&path=/cart",
+  "route": "GET /api/rum/:id/dashboard",
+  "status": 200,
+  "body": {
+   "service": {
+    "_id": "<id1>",
+    "ownerId": "alice-rum",
+    "name": "alice shop",
+    "domains": [
+     "alice.example.com"
+    ],
+    "samplingRate": 1,
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "stats": {
+    "pageViews": 1,
+    "sessions": 1,
+    "lcpAvg": 3900,
+    "inpAvg": 120,
+    "clsAvg": 0.05,
+    "frustrations": {
+     "rageClicks": 1,
+     "deadClicks": 0,
+     "errors": 1
+    }
+   },
+   "trend": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:40:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "_id": "2026-03-10T11:50:00.000Z",
+     "pageViews": 1,
+     "rageClicks": 1,
+     "deadClicks": 0,
+     "errors": 1,
+     "sessions": 1,
+     "lcpAvg": 3900,
+     "inpAvg": 120,
+     "clsAvg": 0.05,
+     "fcpAvg": 900,
+     "ttfbAvg": 150,
+     "time": "2026-03-10T11:50:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:55:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:05:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "pageViews": 0,
+     "sessions": 0,
+     "lcpAvg": 0,
+     "inpAvg": 0,
+     "clsAvg": 0,
+     "fcpAvg": 0,
+     "ttfbAvg": 0,
+     "rageClicks": 0,
+     "deadClicks": 0,
+     "errors": 0
+    }
+   ],
+   "recentTraces": [
+    {
+     "_id": "<id2>",
+     "serviceId": "<id1>",
+     "traceId": "ffffffffffffffffffffffffffffffff",
+     "sessionId": "rum-session-1",
+     "traceType": "route_change",
+     "url": "https://alice.example.com/cart",
+     "path": "/cart",
+     "referrer": "",
+     "vitals": {
+      "lcp": 3900,
+      "inp": 120,
+      "cls": 0.05,
+      "fcp": 900
+     },
+     "timings": {
+      "dns": 5,
+      "tcp": 10,
+      "ssl": 12,
+      "ttfb": 150,
+      "domInteractive": 700,
+      "domComplete": 1500
+     },
+     "frustration": {
+      "rageClicks": 1,
+      "deadClicks": 0,
+      "errorCount": 1
+     },
+     "connectionType": "4g",
+     "deviceMemory": 8,
+     "ip": "8.8.8.8",
+     "country": "US",
+     "city": "Unknown",
+     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+     "browser": "Mobile Safari",
+     "os": "iOS",
+     "device": "mobile",
+     "duration": 1500,
+     "timestamp": "2026-03-10T11:50:00.000Z",
+     "expiresAt": "2026-04-09T11:50:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/rum/<id1>/sessions?range=1h",
+  "route": "GET /api/rum/:id/sessions",
+  "status": 200,
+  "body": {
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "page": 0,
+   "pageSize": 12,
+   "total": 1,
+   "totalPages": 1,
+   "sessions": [
+    {
+     "_id": "rum-session-1",
+     "start": "2026-03-10T11:45:00.000Z",
+     "end": "2026-03-10T11:50:01.000Z",
+     "pageViews": 2,
+     "errors": 2,
+     "rageClicks": 2,
+     "deadClicks": 0,
+     "entryPath": "/",
+     "exitPath": "/cart",
+     "device": "mobile",
+     "browser": "Mobile Safari",
+     "os": "iOS",
+     "country": "US",
+     "lcpAvg": 3000,
+     "durationMs": 301500
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/rum/<id1>/sessions/rum-session-1",
+  "route": "GET /api/rum/:id/sessions/:sessionId",
+  "status": 200,
+  "body": {
+   "summary": {
+    "sessionId": "rum-session-1",
+    "start": "2026-03-10T11:45:00.000Z",
+    "end": "2026-03-10T11:50:01.000Z",
+    "durationMs": 301500,
+    "pageViews": 2,
+    "device": "mobile",
+    "browser": "Mobile Safari",
+    "os": "iOS",
+    "country": "US",
+    "errors": 2
+   },
+   "traces": [
+    {
+     "_id": "<id3>",
+     "serviceId": "<id1>",
+     "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "sessionId": "rum-session-1",
+     "traceType": "initial_load",
+     "url": "https://alice.example.com/",
+     "path": "/",
+     "referrer": "",
+     "vitals": {
+      "lcp": 2100,
+      "inp": 120,
+      "cls": 0.05,
+      "fcp": 900
+     },
+     "timings": {
+      "dns": 5,
+      "tcp": 10,
+      "ssl": 12,
+      "ttfb": 150,
+      "domInteractive": 700,
+      "domComplete": 1500
+     },
+     "frustration": {
+      "rageClicks": 1,
+      "deadClicks": 0,
+      "errorCount": 1
+     },
+     "connectionType": "4g",
+     "deviceMemory": 8,
+     "ip": "8.8.8.8",
+     "country": "US",
+     "city": "Unknown",
+     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+     "browser": "Mobile Safari",
+     "os": "iOS",
+     "device": "mobile",
+     "duration": 1500,
+     "timestamp": "2026-03-10T11:45:00.000Z",
+     "expiresAt": "2026-04-09T11:45:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    },
+    {
+     "_id": "<id2>",
+     "serviceId": "<id1>",
+     "traceId": "ffffffffffffffffffffffffffffffff",
+     "sessionId": "rum-session-1",
+     "traceType": "route_change",
+     "url": "https://alice.example.com/cart",
+     "path": "/cart",
+     "referrer": "",
+     "vitals": {
+      "lcp": 3900,
+      "inp": 120,
+      "cls": 0.05,
+      "fcp": 900
+     },
+     "timings": {
+      "dns": 5,
+      "tcp": 10,
+      "ssl": 12,
+      "ttfb": 150,
+      "domInteractive": 700,
+      "domComplete": 1500
+     },
+     "frustration": {
+      "rageClicks": 1,
+      "deadClicks": 0,
+      "errorCount": 1
+     },
+     "connectionType": "4g",
+     "deviceMemory": 8,
+     "ip": "8.8.8.8",
+     "country": "US",
+     "city": "Unknown",
+     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+     "browser": "Mobile Safari",
+     "os": "iOS",
+     "device": "mobile",
+     "duration": 1500,
+     "timestamp": "2026-03-10T11:50:00.000Z",
+     "expiresAt": "2026-04-09T11:50:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/rum/<id1>/trace/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "route": "GET /api/rum/:id/trace/:traceId",
+  "status": 200,
+  "body": {
+   "trace": {
+    "_id": "<id3>",
+    "serviceId": "<id1>",
+    "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sessionId": "rum-session-1",
+    "traceType": "initial_load",
+    "url": "https://alice.example.com/",
+    "path": "/",
+    "referrer": "",
+    "vitals": {
+     "lcp": 2100,
+     "inp": 120,
+     "cls": 0.05,
+     "fcp": 900
+    },
+    "timings": {
+     "dns": 5,
+     "tcp": 10,
+     "ssl": 12,
+     "ttfb": 150,
+     "domInteractive": 700,
+     "domComplete": 1500
+    },
+    "frustration": {
+     "rageClicks": 1,
+     "deadClicks": 0,
+     "errorCount": 1
+    },
+    "connectionType": "4g",
+    "deviceMemory": 8,
+    "ip": "8.8.8.8",
+    "country": "US",
+    "city": "Unknown",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    "browser": "Mobile Safari",
+    "os": "iOS",
+    "device": "mobile",
+    "spans": [
+     {
+      "spanId": "4444444444444444",
+      "name": "GET /api/cart",
+      "type": "fetch",
+      "method": "GET",
+      "status": 200,
+      "size": 512,
+      "startTime": 100,
+      "duration": 80
+     }
+    ],
+    "duration": 1500,
+    "timestamp": "2026-03-10T11:45:00.000Z",
+    "expiresAt": "2026-04-09T11:45:00.000Z",
+    "__v": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z"
+   },
+   "childrenTraces": []
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Trace not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/rum/<id1>/trace/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/logs",
+  "route": "GET /api/rum/:id/trace/:traceId/logs",
+  "status": 200,
+  "body": {
+   "logs": [
+    {
+     "_id": "<id4>",
+     "ownerId": "alice-rum",
+     "serviceId": "<id1>",
+     "serviceModel": "RumService",
+     "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "severityText": "info",
+     "severityNumber": 9,
+     "level": "info",
+     "source": "alice shop",
+     "message": "alice clicked",
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     },
+     "timestamp": "2026-03-10T11:47:00.000Z",
+     "expiresAt": "2026-04-09T11:47:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "logs": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/rum/sourcemap",
+  "route": "POST /api/ingest/rum/sourcemap",
+  "status": 201,
+  "body": {
+   "message": "Source map uploaded",
+   "fileName": "app.js",
+   "release": "1.0",
+   "size": 114
+  }
+ },
+ {
+  "request": "GET /api/rum/<id1>/sourcemaps",
+  "route": "GET /api/rum/:id/sourcemaps",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id5>",
+    "release": "1.0",
+    "fileName": "app.js",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "size": 114,
+    "updatedAt": "2026-03-10T12:30:00.000Z"
+   }
+  ],
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/rum/<id1>/symbolicate",
+  "route": "POST /api/rum/:id/symbolicate",
+  "status": 200,
+  "body": {
+   "frames": [
+    {
+     "raw": "at buy (https://alice.example.com/app.js:1:1)",
+     "function": "buy",
+     "file": "app.js",
+     "line": 1,
+     "column": 1,
+     "resolved": false
+    }
+   ],
+   "resolvedCount": 0
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/rum/<id1>/sourcemaps/<id5>",
+  "route": "DELETE /api/rum/:id/sourcemaps/:mapId",
+  "status": 200,
+  "body": {
+   "message": "Source map deleted"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/rum/list",
+  "route": "GET /api/rum/list",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id1>",
+    "ownerId": "alice-rum",
+    "name": "alice shop",
+    "domains": [
+     "alice.example.com"
+    ],
+    "samplingRate": 1,
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/rum/<id1>",
+  "route": "PUT /api/rum/:id",
+  "status": 200,
+  "body": {
+   "message": "RUM Service Updated",
+   "service": {
+    "_id": "<id1>",
+    "ownerId": "alice-rum",
+    "name": "alice shop 2",
+    "domains": [
+     "alice.example.com"
+    ],
+    "samplingRate": 0.5,
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/rum/<id6>",
+  "route": "PUT /api/rum/:id",
+  "status": 404,
+  "body": {
+   "error": "RUM Service not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/rum/<id1>",
+  "route": "DELETE /api/rum/:id",
+  "status": 200,
+  "body": {
+   "message": "RUM Service and all associated telemetry successfully purged."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "RUM Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/rum/list",
+  "route": "GET /api/rum/list",
+  "status": 200,
+  "body": [],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ }
+]

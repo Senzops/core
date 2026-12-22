@@ -1,0 +1,482 @@
+[
+ {
+  "request": "POST /api/queue/register",
+  "route": "POST /api/queue/register",
+  "status": 201,
+  "body": {
+   "message": "Queue Collector Registered",
+   "sourceId": "<id1>",
+   "name": "alice queue",
+   "system": "bullmq",
+   "mode": "collector",
+   "apiKey": "sqk_<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/queue",
+  "route": "POST /api/ingest/queue",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queued": 1
+  }
+ },
+ {
+  "request": "GET /api/queue/list",
+  "route": "GET /api/queue/list",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id1>",
+    "ownerId": "alice-queue",
+    "name": "alice queue",
+    "system": "bullmq",
+    "mode": "collector",
+    "queueFilter": [],
+    "interval": 1,
+    "status": "online",
+    "discoveredQueues": 1,
+    "nextPollAt": "2126-02-14T12:30:00.000Z",
+    "consecutiveFailures": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "lastCheck": "2026-03-10T12:30:00.000Z",
+    "version": "7.2"
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/task/register",
+  "route": "POST /api/task/register",
+  "status": 201,
+  "body": {
+   "message": "Task Service Registered",
+   "serviceId": "<id2>",
+   "apiKey": "<key2>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/task",
+  "route": "POST /api/ingest/task",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedRuns": 2,
+   "queuedLogs": 1
+  }
+ },
+ {
+  "request": "POST /api/queue/register",
+  "route": "POST /api/queue/register",
+  "status": 400,
+  "body": {
+   "error": "A connection is required for agentless mode."
+  }
+ },
+ {
+  "request": "POST /api/queue/register",
+  "route": "POST /api/queue/register",
+  "status": 201,
+  "body": {
+   "message": "Queue Source Connected & Registered",
+   "sourceId": "<id3>",
+   "name": "alice direct",
+   "system": "bullmq",
+   "mode": "agentless",
+   "discoveredQueues": "<varies>"
+  }
+ },
+ {
+  "request": "GET /api/queue/discovered",
+  "route": "GET /api/queue/discovered",
+  "status": 200,
+  "body": {
+   "discovered": []
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "discovered": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/queue/<id1>/stats?range=1h",
+  "route": "GET /api/queue/:id/stats",
+  "status": 200,
+  "body": {
+   "source": {
+    "_id": "<id1>",
+    "ownerId": "alice-queue",
+    "name": "alice queue",
+    "system": "bullmq",
+    "mode": "collector",
+    "queueFilter": [],
+    "interval": 1,
+    "status": "online",
+    "discoveredQueues": 1,
+    "nextPollAt": "2126-02-14T12:30:00.000Z",
+    "consecutiveFailures": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "lastCheck": "2026-03-10T12:30:00.000Z",
+    "version": "7.2"
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "resolution": "raw",
+   "totals": {
+    "pending": 8,
+    "active": 1,
+    "dlqDepth": 1,
+    "consumers": 2,
+    "queueCount": 1
+   },
+   "queues": [
+    {
+     "queueName": "alice-emails",
+     "pending": 8,
+     "active": 1,
+     "dlqDepth": 1,
+     "consumerCount": 2,
+     "isPaused": false,
+     "oldestWaitingAgeMs": 3000,
+     "netRate": 0,
+     "processedTotal": 100,
+     "_id": "<id4>"
+    }
+   ],
+   "history": [
+    {
+     "pending": 8,
+     "dlqDepth": 1,
+     "active": 1,
+     "consumerCount": 2,
+     "completedRate": 1.5,
+     "failedRate": 0.1,
+     "time": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Queue source not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/queue/<id1>/stats?range=3d",
+  "route": "GET /api/queue/:id/stats",
+  "status": 200,
+  "body": {
+   "source": {
+    "_id": "<id1>",
+    "ownerId": "alice-queue",
+    "name": "alice queue",
+    "system": "bullmq",
+    "mode": "collector",
+    "queueFilter": [],
+    "interval": 1,
+    "status": "online",
+    "discoveredQueues": 1,
+    "nextPollAt": "2126-02-14T12:30:00.000Z",
+    "consecutiveFailures": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "lastCheck": "2026-03-10T12:30:00.000Z",
+    "version": "7.2"
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-07T00:00:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1d"
+   },
+   "resolution": "hourly",
+   "totals": {
+    "pending": 8,
+    "active": 1,
+    "dlqDepth": 1,
+    "consumers": 2,
+    "queueCount": 1
+   },
+   "queues": [
+    {
+     "queueName": "alice-emails",
+     "pending": 8,
+     "active": 1,
+     "dlqDepth": 1,
+     "consumerCount": 2,
+     "isPaused": false,
+     "oldestWaitingAgeMs": 3000,
+     "netRate": 0,
+     "processedTotal": 100,
+     "_id": "<id4>"
+    }
+   ],
+   "history": [
+    {
+     "pending": 8,
+     "dlqDepth": 0,
+     "active": 2,
+     "consumerCount": 4,
+     "completedRate": 2,
+     "failedRate": 0,
+     "time": "2026-03-09"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Queue source not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/queue/<id1>/entity/alice-emails?range=1h",
+  "route": "GET /api/queue/:id/entity/:queueName",
+  "status": 200,
+  "body": {
+   "source": {
+    "_id": "<id1>",
+    "name": "alice queue",
+    "system": "bullmq",
+    "mode": "collector"
+   },
+   "queueName": "alice-emails",
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "resolution": "raw",
+   "latest": {
+    "_id": "<id5>",
+    "sourceId": "<id1>",
+    "queueName": "alice-emails",
+    "timestamp": "2026-03-10T12:30:00.000Z",
+    "depth": {
+     "waiting": 5,
+     "active": 1,
+     "delayed": 2,
+     "prioritized": 0,
+     "waitingChildren": 0,
+     "paused": 0
+    },
+    "pending": 8,
+    "dlqDepth": 1,
+    "oldestWaitingAgeMs": 3000,
+    "oldestDelayedAgeMs": 0,
+    "consumerCount": 2,
+    "isPaused": false,
+    "netRate": 0,
+    "completedRate": 1.5,
+    "failedRate": 0.1,
+    "etaToEmptyMs": -1,
+    "expiresAt": "2026-04-09T12:30:00.000Z",
+    "__v": 0
+   },
+   "history": [
+    {
+     "pending": 8,
+     "active": 1,
+     "delayed": 2,
+     "dlqDepth": 1,
+     "oldestWaitingAgeMs": 3000,
+     "consumerCount": 2,
+     "netRate": 0,
+     "completedRate": 1.5,
+     "failedRate": 0.1,
+     "time": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Queue source not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/queue/<id1>/executions?range=1h&queueName=alice-emails",
+  "route": "GET /api/queue/:id/executions",
+  "status": 200,
+  "body": {
+   "summary": null,
+   "recent": [],
+   "correlated": false
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Queue source not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/queue/list",
+  "route": "GET /api/queue/list",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id3>",
+    "ownerId": "alice-queue",
+    "name": "alice direct",
+    "system": "bullmq",
+    "mode": "agentless",
+    "connectionMeta": {
+     "prefix": "<varies>"
+    },
+    "queueFilter": [],
+    "interval": 1,
+    "status": "online",
+    "lastCheck": "2026-03-10T12:30:00.000Z",
+    "version": "7.4.12",
+    "discoveredQueues": 10,
+    "nextPollAt": "2026-03-10T12:30:00.000Z",
+    "consecutiveFailures": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   {
+    "_id": "<id1>",
+    "ownerId": "alice-queue",
+    "name": "alice queue",
+    "system": "bullmq",
+    "mode": "collector",
+    "queueFilter": [],
+    "interval": 1,
+    "status": "online",
+    "discoveredQueues": 1,
+    "nextPollAt": "2126-02-14T12:30:00.000Z",
+    "consecutiveFailures": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "lastCheck": "2026-03-10T12:30:00.000Z",
+    "version": "7.2"
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ },
+ {
+  "request": "PUT /api/queue/<id1>",
+  "route": "PUT /api/queue/:id",
+  "status": 200,
+  "body": {
+   "message": "Queue Source Updated",
+   "source": {
+    "_id": "<id1>",
+    "ownerId": "alice-queue",
+    "name": "alice queue 2",
+    "system": "bullmq",
+    "mode": "collector",
+    "queueFilter": [],
+    "interval": 1,
+    "status": "online",
+    "discoveredQueues": 1,
+    "nextPollAt": "2126-02-14T12:30:00.000Z",
+    "consecutiveFailures": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "lastCheck": "2026-03-10T12:30:00.000Z",
+    "version": "7.2"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Queue source not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/queue/<id6>",
+  "route": "PUT /api/queue/:id",
+  "status": 404,
+  "body": {
+   "error": "Queue source not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Queue source not found"
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/queue/<id1>",
+  "route": "DELETE /api/queue/:id",
+  "status": 200,
+  "body": {
+   "message": "Queue source and all metric history deleted"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Queue source not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/queue/list",
+  "route": "GET /api/queue/list",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id3>",
+    "ownerId": "alice-queue",
+    "name": "alice direct",
+    "system": "bullmq",
+    "mode": "agentless",
+    "connectionMeta": {
+     "prefix": "<varies>"
+    },
+    "queueFilter": [],
+    "interval": 1,
+    "status": "online",
+    "lastCheck": "2026-03-10T12:30:00.000Z",
+    "version": "7.4.12",
+    "discoveredQueues": 10,
+    "nextPollAt": "2026-03-10T12:30:00.000Z",
+    "consecutiveFailures": 0,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ }
+]

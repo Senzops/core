@@ -6,7 +6,8 @@ API, telemetry ingest and background workers. Express 4, Mongoose, BullMQ on Red
 
 | | |
 |---|---|
-| `npm run verify` | Harness check, types and tests. Must pass before work is called done. |
+| `npm run verify` | Harness check, types, tests and contract tests. Must pass before work is called done. Needs Docker. |
+| `npm run contract` | Runs the real server and queue consumers on MongoDB and Redis in Docker and compares every route's answers with `src/tests/contract/recordings/`. `-- vps web` runs single suites. |
 | `npm test` | Tests only. No database or network needed. |
 | `npm run openapi` | Rewrites the API specs. Needed after changing a route or a request schema. |
 | `npm run dev` | API and worker. Needs `src/config/.env` (see README). |
@@ -17,6 +18,7 @@ API, telemetry ingest and background workers. Express 4, Mongoose, BullMQ on Red
 - `src/worker/index.ts`: cron jobs and queue consumers, a separate process
 - `src/controllers/<domain>/`: `main` is CRUD, `ingest` is writes, `stats` is reads
 - `src/openapi/`: the API docs. `describe.ts` holds the public routes, dashboard routes are read from the code. Tests compare both with the real routes. CI fails on a breaking change unless `harness/api-breaking-changes.md` approves it
+- `src/tests/contract/suites/`: a request for every route. After a wanted change of an answer: `npm run contract -- --update <suite>`, and read the diff. An old field that disappears breaks clients
 - `src/mcp/tools.ts`: MCP tools call the same controllers with a fake request, so a changed response changes MCP too
 - `docs/architecture.md`: how data flows, and what lives only in memory
 

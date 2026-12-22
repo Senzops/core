@@ -1,0 +1,792 @@
+[
+ {
+  "request": "POST /api/uptime/register",
+  "route": "POST /api/uptime/register",
+  "status": 201,
+  "body": {
+   "ownerId": "alice-uptime",
+   "name": "alice site check",
+   "url": "https://alice.example.com/",
+   "interval": 5,
+   "status": "pending",
+   "lastCheck": null,
+   "method": "GET",
+   "headers": {
+    "x-check": "1"
+   },
+   "body": "",
+   "expectedStatus": 0,
+   "lastDownAt": null,
+   "isLocked": false,
+   "lockTime": null,
+   "_id": "<id1>",
+   "nextCheck": "2026-03-10T12:30:00.000Z",
+   "ssl": {
+    "valid": false,
+    "issuer": "",
+    "subject": "",
+    "validFrom": null,
+    "validTo": null,
+    "daysRemaining": -1,
+    "protocol": "",
+    "lastCheckedAt": null,
+    "error": null
+   },
+   "domain": {
+    "registeredDomain": "",
+    "registrar": "",
+    "expiresAt": null,
+    "registeredAt": null,
+    "daysRemaining": -1,
+    "nameServers": [],
+    "status": [],
+    "lastCheckedAt": null,
+    "error": null
+   },
+   "createdAt": "2026-03-10T12:30:00.000Z",
+   "updatedAt": "2026-03-10T12:30:00.000Z",
+   "__v": 0
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/uptime/register",
+  "route": "POST /uptime/register",
+  "status": 500,
+  "body": {
+   "error": "Internal Server Error",
+   "message": "[\n  {\n    \"validation\": \"url\",\n    \"code\": \"invalid_string\",\n    \"message\": \"Invalid url\",\n    \"path\": [\n      \"url\"\n    ]\n  }\n]"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/uptime/<id1>/stats?range=1h",
+  "route": "GET /api/uptime/:id/stats",
+  "status": 200,
+  "body": {
+   "monitor": {
+    "_id": "<id1>",
+    "ownerId": "alice-uptime",
+    "name": "alice site check",
+    "url": "https://alice.example.com/",
+    "interval": 5,
+    "status": "pending",
+    "lastCheck": null,
+    "method": "GET",
+    "headers": {
+     "x-check": "1"
+    },
+    "body": "",
+    "expectedStatus": 0,
+    "lastDownAt": null,
+    "isLocked": false,
+    "lockTime": null,
+    "nextCheck": "2026-03-10T12:30:00.000Z",
+    "ssl": {
+     "valid": false,
+     "issuer": "",
+     "subject": "",
+     "validFrom": null,
+     "validTo": null,
+     "daysRemaining": -1,
+     "protocol": "",
+     "lastCheckedAt": null,
+     "error": null
+    },
+    "domain": {
+     "registeredDomain": "",
+     "registrar": "",
+     "expiresAt": null,
+     "registeredAt": null,
+     "daysRemaining": -1,
+     "nameServers": [],
+     "status": [],
+     "lastCheckedAt": null,
+     "error": null
+    },
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "stats": {
+    "uptime": 100,
+    "avgLatency": 0,
+    "totalChecks": 0,
+    "p50": 0,
+    "p95": 0,
+    "p99": 0,
+    "lastLatency": 0,
+    "lastStatus": "pending",
+    "lastCheckTime": null,
+    "lastStatusCode": 0
+   },
+   "history": [],
+   "incidents": []
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Monitor not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/uptime/<id1>/stats?range=1h",
+  "route": "GET /api/uptime/:id/stats",
+  "status": 200,
+  "body": {
+   "monitor": {
+    "_id": "<id1>",
+    "ownerId": "alice-uptime",
+    "name": "alice site check",
+    "url": "https://alice.example.com/",
+    "interval": 5,
+    "status": "down",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "method": "GET",
+    "headers": {
+     "x-check": "1"
+    },
+    "body": "",
+    "expectedStatus": 0,
+    "lastDownAt": "2026-03-10T12:00:00.000Z",
+    "isLocked": false,
+    "lockTime": null,
+    "nextCheck": "2026-03-10T12:05:00.000Z",
+    "ssl": {
+     "valid": true,
+     "issuer": "Test CA",
+     "subject": "alice.example.com",
+     "validFrom": "2026-03-04T06:30:00.000Z",
+     "validTo": "2026-04-09T12:30:00.000Z",
+     "daysRemaining": 30,
+     "protocol": "TLSv1.3",
+     "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+     "error": null
+    },
+    "domain": {
+     "registeredDomain": "example.com",
+     "registrar": "Test",
+     "expiresAt": "2026-04-09T12:30:00.000Z",
+     "registeredAt": "2026-01-07T00:30:00.000Z",
+     "daysRemaining": 30,
+     "nameServers": [
+      "ns1.example.com"
+     ],
+     "status": [
+      "active"
+     ],
+     "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+     "error": null
+    },
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "stats": {
+    "uptime": 66.66666666666666,
+    "avgLatency": 150,
+    "totalChecks": 3,
+    "p50": 150,
+    "p95": 200,
+    "p99": 200,
+    "lastLatency": 200,
+    "lastStatus": "down",
+    "lastCheckTime": "2026-03-10T12:00:00.000Z",
+    "lastStatusCode": 503
+   },
+   "history": [
+    {
+     "_id": "<id2>",
+     "monitorId": "<id1>",
+     "status": "down",
+     "latency": 200,
+     "statusCode": 503,
+     "createdAt": "2026-03-10T12:00:00.000Z",
+     "updatedAt": "2026-03-10T12:00:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z"
+    },
+    {
+     "_id": "<id3>",
+     "monitorId": "<id1>",
+     "status": "up",
+     "latency": 150,
+     "statusCode": 200,
+     "createdAt": "2026-03-10T11:50:00.000Z",
+     "updatedAt": "2026-03-10T11:50:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z"
+    },
+    {
+     "_id": "<id4>",
+     "monitorId": "<id1>",
+     "status": "up",
+     "latency": 100,
+     "statusCode": 200,
+     "createdAt": "2026-03-10T11:40:00.000Z",
+     "updatedAt": "2026-03-10T11:40:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z"
+    }
+   ],
+   "incidents": [
+    {
+     "_id": "<id5>",
+     "monitorId": "<id1>",
+     "ownerId": "alice-uptime",
+     "startedAt": "2026-03-10T12:00:00.000Z",
+     "resolvedAt": null,
+     "duration": null,
+     "cause": "down",
+     "statusCode": 503,
+     "createdAt": "2026-03-10T12:00:00.000Z",
+     "updatedAt": "2026-03-10T12:00:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Monitor not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/uptime/<id1>/stats?start=2026-03-10T09:30:00.000Z&end=2026-03-10T12:30:00.000Z",
+  "route": "GET /api/uptime/:id/stats",
+  "status": 200,
+  "body": {
+   "monitor": {
+    "_id": "<id1>",
+    "ownerId": "alice-uptime",
+    "name": "alice site check",
+    "url": "https://alice.example.com/",
+    "interval": 5,
+    "status": "down",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "method": "GET",
+    "headers": {
+     "x-check": "1"
+    },
+    "body": "",
+    "expectedStatus": 0,
+    "lastDownAt": "2026-03-10T12:00:00.000Z",
+    "isLocked": false,
+    "lockTime": null,
+    "nextCheck": "2026-03-10T12:05:00.000Z",
+    "ssl": {
+     "valid": true,
+     "issuer": "Test CA",
+     "subject": "alice.example.com",
+     "validFrom": "2026-03-04T06:30:00.000Z",
+     "validTo": "2026-04-09T12:30:00.000Z",
+     "daysRemaining": 30,
+     "protocol": "TLSv1.3",
+     "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+     "error": null
+    },
+    "domain": {
+     "registeredDomain": "example.com",
+     "registrar": "Test",
+     "expiresAt": "2026-04-09T12:30:00.000Z",
+     "registeredAt": "2026-01-07T00:30:00.000Z",
+     "daysRemaining": 30,
+     "nameServers": [
+      "ns1.example.com"
+     ],
+     "status": [
+      "active"
+     ],
+     "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+     "error": null
+    },
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "stats": {
+    "uptime": 66.66666666666666,
+    "avgLatency": 150,
+    "totalChecks": 3,
+    "p50": 150,
+    "p95": 200,
+    "p99": 200,
+    "lastLatency": 200,
+    "lastStatus": "down",
+    "lastCheckTime": "2026-03-10T12:00:00.000Z",
+    "lastStatusCode": 503
+   },
+   "history": [
+    {
+     "_id": "<id2>",
+     "monitorId": "<id1>",
+     "status": "down",
+     "latency": 200,
+     "statusCode": 503,
+     "createdAt": "2026-03-10T12:00:00.000Z",
+     "updatedAt": "2026-03-10T12:00:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z"
+    },
+    {
+     "_id": "<id3>",
+     "monitorId": "<id1>",
+     "status": "up",
+     "latency": 150,
+     "statusCode": 200,
+     "createdAt": "2026-03-10T11:50:00.000Z",
+     "updatedAt": "2026-03-10T11:50:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z"
+    },
+    {
+     "_id": "<id4>",
+     "monitorId": "<id1>",
+     "status": "up",
+     "latency": 100,
+     "statusCode": 200,
+     "createdAt": "2026-03-10T11:40:00.000Z",
+     "updatedAt": "2026-03-10T11:40:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z"
+    }
+   ],
+   "incidents": [
+    {
+     "_id": "<id5>",
+     "monitorId": "<id1>",
+     "ownerId": "alice-uptime",
+     "startedAt": "2026-03-10T12:00:00.000Z",
+     "resolvedAt": null,
+     "duration": null,
+     "cause": "down",
+     "statusCode": 503,
+     "createdAt": "2026-03-10T12:00:00.000Z",
+     "updatedAt": "2026-03-10T12:00:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z"
+    },
+    {
+     "_id": "<id6>",
+     "monitorId": "<id1>",
+     "ownerId": "alice-uptime",
+     "startedAt": "2026-03-10T10:00:00.000Z",
+     "resolvedAt": "2026-03-10T10:10:00.000Z",
+     "duration": 600000,
+     "cause": "timeout",
+     "statusCode": 0,
+     "createdAt": "2026-03-10T10:00:00.000Z",
+     "updatedAt": "2026-03-10T10:10:00.000Z",
+     "expiresAt": "2026-04-09T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Monitor not found"
+   }
+  }
+ },
+ {
+  "request": "POST /api/monitor-board",
+  "route": "POST /api/monitor-board",
+  "status": 201,
+  "body": {
+   "board": {
+    "ownerId": "alice-uptime",
+    "name": "alice board",
+    "layout": [],
+    "_id": "<id7>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/monitor-board/<id7>",
+  "route": "PUT /api/monitor-board/:id",
+  "status": 200,
+  "body": {
+   "board": {
+    "_id": "<id7>",
+    "ownerId": "alice-uptime",
+    "name": "alice board",
+    "layout": [
+     {
+      "i": "<id1>",
+      "x": 0,
+      "y": 0,
+      "w": 4,
+      "h": 2
+     }
+    ],
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Board not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/monitor-board",
+  "route": "GET /api/monitor-board",
+  "status": 200,
+  "body": {
+   "boards": [
+    {
+     "_id": "<id7>",
+     "name": "alice board",
+     "description": "",
+     "monitorCount": 1,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "boards": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/monitor-board/<id7>",
+  "route": "GET /api/monitor-board/:id",
+  "status": 200,
+  "body": {
+   "board": {
+    "_id": "<id7>",
+    "ownerId": "alice-uptime",
+    "name": "alice board",
+    "layout": [
+     {
+      "i": "<id1>",
+      "x": 0,
+      "y": 0,
+      "w": 4,
+      "h": 2
+     }
+    ],
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Board not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/monitor-board/<id7>/summary?monitors=<id1>&range=1h",
+  "route": "GET /api/monitor-board/:id/summary",
+  "status": 200,
+  "body": {
+   "monitors": [
+    {
+     "monitorId": "<id1>",
+     "name": "alice site check",
+     "url": "https://alice.example.com/",
+     "interval": 5,
+     "status": "down",
+     "lastDownAt": "2026-03-10T12:00:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "lastCheck": "2026-03-10T12:00:00.000Z",
+     "ssl": {
+      "valid": true,
+      "daysRemaining": 30,
+      "validTo": "2026-04-09T12:30:00.000Z",
+      "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+      "error": null
+     },
+     "domain": {
+      "daysRemaining": 30,
+      "expiresAt": "2026-04-09T12:30:00.000Z",
+      "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+      "error": null
+     },
+     "stats": {
+      "uptime": 66.66666666666666,
+      "avgLatency": 150,
+      "totalChecks": 3
+     },
+     "openIncident": {
+      "startedAt": "2026-03-10T12:00:00.000Z",
+      "cause": "down",
+      "statusCode": 503
+     },
+     "stripe": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+       "status": "up",
+       "latency": 100,
+       "count": 1,
+       "t": 1773141480033
+      },
+      {
+       "status": "down",
+       "latency": 175,
+       "count": 2,
+       "t": 1773142920033
+      },
+      null
+     ]
+    }
+   ],
+   "bucketMs": 1440000,
+   "rangeStart": "2026-03-09T12:30:00.000Z",
+   "rangeEnd": "2026-03-10T12:30:00.000Z"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Board not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/monitor-board/<id7>",
+  "route": "DELETE /api/monitor-board/:id",
+  "status": 200,
+  "body": {
+   "success": true,
+   "message": "Board deleted."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Board not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/uptime/list",
+  "route": "GET /api/uptime/list",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id1>",
+    "ownerId": "alice-uptime",
+    "name": "alice site check",
+    "url": "https://alice.example.com/",
+    "interval": 5,
+    "status": "down",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "method": "GET",
+    "headers": {
+     "x-check": "1"
+    },
+    "body": "",
+    "expectedStatus": 0,
+    "lastDownAt": "2026-03-10T12:00:00.000Z",
+    "isLocked": false,
+    "lockTime": null,
+    "nextCheck": "2026-03-10T12:05:00.000Z",
+    "ssl": {
+     "valid": true,
+     "issuer": "Test CA",
+     "subject": "alice.example.com",
+     "validFrom": "2026-03-04T06:30:00.000Z",
+     "validTo": "2026-04-09T12:30:00.000Z",
+     "daysRemaining": 30,
+     "protocol": "TLSv1.3",
+     "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+     "error": null
+    },
+    "domain": {
+     "registeredDomain": "example.com",
+     "registrar": "Test",
+     "expiresAt": "2026-04-09T12:30:00.000Z",
+     "registeredAt": "2026-01-07T00:30:00.000Z",
+     "daysRemaining": 30,
+     "nameServers": [
+      "ns1.example.com"
+     ],
+     "status": [
+      "active"
+     ],
+     "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+     "error": null
+    },
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/uptime/<id1>",
+  "route": "PUT /api/uptime/:id",
+  "status": 200,
+  "body": {
+   "message": "Monitor Updated",
+   "monitor": {
+    "_id": "<id1>",
+    "ownerId": "alice-uptime",
+    "name": "alice site check 2",
+    "url": "https://alice.example.com/",
+    "interval": 10,
+    "status": "down",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "method": "GET",
+    "headers": {
+     "x-check": "1"
+    },
+    "body": "",
+    "expectedStatus": 0,
+    "lastDownAt": "2026-03-10T12:00:00.000Z",
+    "isLocked": false,
+    "lockTime": null,
+    "nextCheck": "2026-03-10T12:05:00.000Z",
+    "ssl": {
+     "valid": true,
+     "issuer": "Test CA",
+     "subject": "alice.example.com",
+     "validFrom": "2026-03-04T06:30:00.000Z",
+     "validTo": "2026-04-09T12:30:00.000Z",
+     "daysRemaining": 30,
+     "protocol": "TLSv1.3",
+     "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+     "error": null
+    },
+    "domain": {
+     "registeredDomain": "example.com",
+     "registrar": "Test",
+     "expiresAt": "2026-04-09T12:30:00.000Z",
+     "registeredAt": "2026-01-07T00:30:00.000Z",
+     "daysRemaining": 30,
+     "nameServers": [
+      "ns1.example.com"
+     ],
+     "status": [
+      "active"
+     ],
+     "lastCheckedAt": "2026-03-10T12:00:00.000Z",
+     "error": null
+    },
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Monitor not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/uptime/<id8>",
+  "route": "PUT /api/uptime/:id",
+  "status": 404,
+  "body": {
+   "error": "Monitor not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Monitor not found"
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/uptime/<id1>",
+  "route": "DELETE /api/uptime/:id",
+  "status": 200,
+  "body": {
+   "message": "Monitor deleted"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Monitor not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/uptime/list",
+  "route": "GET /api/uptime/list",
+  "status": 200,
+  "body": [],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ }
+]

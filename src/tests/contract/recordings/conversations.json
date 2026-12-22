@@ -1,0 +1,174 @@
+[
+ {
+  "request": "POST /api/ai/conversations",
+  "route": "POST /api/ai/conversations",
+  "status": 201,
+  "body": {
+   "message": "Conversation created",
+   "conversation": {
+    "_id": "<id1>",
+    "title": "alice question",
+    "provider": "gemini",
+    "model": "test",
+    "messageCount": 2,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/ai/conversations?limit=10&offset=0",
+  "route": "GET /api/ai/conversations",
+  "status": 200,
+  "body": {
+   "conversations": [
+    {
+     "_id": "<id1>",
+     "title": "alice question",
+     "provider": "gemini",
+     "messageCount": 2,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "model": "test"
+    }
+   ],
+   "total": 1,
+   "limit": 10,
+   "offset": 0
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "conversations": [],
+    "total": 0,
+    "limit": 10,
+    "offset": 0
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/ai/conversations/<id1>",
+  "route": "GET /api/ai/conversations/:id",
+  "status": 200,
+  "body": {
+   "conversation": {
+    "_id": "<id1>",
+    "ownerId": "alice-conversations",
+    "title": "alice question",
+    "provider": "gemini",
+    "messages": [
+     {
+      "role": "user",
+      "content": "What broke?",
+      "createdAt": "2026-03-10T12:30:00.000Z",
+      "_id": "<id2>"
+     },
+     {
+      "role": "assistant",
+      "content": "The disk is full",
+      "provider": "gemini",
+      "model": "test",
+      "trace": {
+       "steps": 1
+      },
+      "createdAt": "2026-03-10T12:30:00.000Z",
+      "_id": "<id3>"
+     }
+    ],
+    "messageCount": 2,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "model": "test"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Conversation not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PATCH /api/ai/conversations/<id1>",
+  "route": "PATCH /api/ai/conversations/:id",
+  "status": 200,
+  "body": {
+   "message": "Conversation updated",
+   "conversation": {
+    "_id": "<id1>",
+    "title": "alice question 2",
+    "provider": "gemini",
+    "model": "test",
+    "messageCount": 2,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Conversation not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ai/conversations/<id1>/messages",
+  "route": "POST /api/ai/conversations/:id/messages",
+  "status": 200,
+  "body": {
+   "message": "Messages appended",
+   "conversation": {
+    "_id": "<id1>",
+    "title": "alice question 2",
+    "provider": "gemini",
+    "model": "test",
+    "messageCount": 3,
+    "updatedAt": "2026-03-10T12:30:00.000Z"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Conversation not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ai/conversations/<id1>/messages",
+  "route": "POST /ai/conversations/:id/messages",
+  "status": 500,
+  "body": {
+   "error": "Internal Server Error",
+   "message": "[\n  {\n    \"received\": \"system\",\n    \"code\": \"invalid_enum_value\",\n    \"options\": [\n      \"user\",\n      \"assistant\"\n    ],\n    \"path\": [\n      \"messages\",\n      0,\n      \"role\"\n    ],\n    \"message\": \"Invalid enum value. Expected 'user' | 'assistant', received 'system'\"\n  }\n]"
+  },
+  "outsider": {
+   "status": 500,
+   "body": {
+    "error": "Internal Server Error",
+    "message": "[\n  {\n    \"received\": \"system\",\n    \"code\": \"invalid_enum_value\",\n    \"options\": [\n      \"user\",\n      \"assistant\"\n    ],\n    \"path\": [\n      \"messages\",\n      0,\n      \"role\"\n    ],\n    \"message\": \"Invalid enum value. Expected 'user' | 'assistant', received 'system'\"\n  }\n]"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/ai/conversations/<id1>",
+  "route": "DELETE /api/ai/conversations/:id",
+  "status": 200,
+  "body": {
+   "message": "Conversation deleted"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Conversation not found"
+   }
+  },
+  "anonymous": 401
+ }
+]

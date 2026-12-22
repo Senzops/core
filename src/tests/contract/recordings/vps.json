@@ -1,0 +1,3742 @@
+[
+ {
+  "request": "GET /api/vps/list",
+  "route": "GET /api/vps/list",
+  "status": 200,
+  "body": [],
+  "outsider": {
+   "status": 200,
+   "body": []
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/vps/register",
+  "route": "POST /api/vps/register",
+  "status": 201,
+  "body": {
+   "message": "VPS Registered",
+   "vpsId": "<id1>",
+   "apiKey": "<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/stats",
+  "route": "POST /api/ingest/stats",
+  "status": 200,
+  "body": {
+   "status": "ok"
+  }
+ },
+ {
+  "request": "POST /api/ingest/stats",
+  "route": "POST /api/ingest/stats",
+  "status": 200,
+  "body": {
+   "status": "ok"
+  }
+ },
+ {
+  "request": "POST /api/vps/register",
+  "route": "POST /vps/register",
+  "status": 500,
+  "body": {
+   "error": "Internal Server Error",
+   "message": "[\n  {\n    \"code\": \"too_small\",\n    \"minimum\": 1,\n    \"type\": \"string\",\n    \"inclusive\": true,\n    \"exact\": false,\n    \"message\": \"String must contain at least 1 character(s)\",\n    \"path\": [\n      \"name\"\n    ]\n  }\n]"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/stats",
+  "route": "POST /api/ingest/stats",
+  "status": 401,
+  "body": {
+   "error": "Invalid Credentials"
+  }
+ },
+ {
+  "request": "POST /api/ingest/stats",
+  "route": "POST /stats",
+  "status": 500,
+  "body": {
+   "error": "Internal Server Error",
+   "message": "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"object\",\n    \"received\": \"undefined\",\n    \"path\": [],\n    \"message\": \"Required\"\n  }\n]"
+  }
+ },
+ {
+  "request": "GET /api/vps/<id1>/stats?range=1h",
+  "route": "GET /api/vps/:id/stats",
+  "status": 200,
+  "body": {
+   "vps": {
+    "activeIntegrations": {
+     "nginx": true,
+     "traefik": false,
+     "terminal": false
+    },
+    "_id": "<id1>",
+    "ownerId": "alice-vps",
+    "name": "alice server",
+    "status": "online",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "metadata": {
+     "os": "Ubuntu 24.04",
+     "hostname": "alice-host",
+     "arch": "x64"
+    }
+   },
+   "history": [
+    {
+     "_id": "gap-1773142200000",
+     "createdAt": "2026-03-10T11:30:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142260000",
+     "createdAt": "2026-03-10T11:31:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142320000",
+     "createdAt": "2026-03-10T11:32:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142380000",
+     "createdAt": "2026-03-10T11:33:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142440000",
+     "createdAt": "2026-03-10T11:34:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142500000",
+     "createdAt": "2026-03-10T11:35:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142560000",
+     "createdAt": "2026-03-10T11:36:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142620000",
+     "createdAt": "2026-03-10T11:37:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142680000",
+     "createdAt": "2026-03-10T11:38:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142740000",
+     "createdAt": "2026-03-10T11:39:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142800000",
+     "createdAt": "2026-03-10T11:40:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142860000",
+     "createdAt": "2026-03-10T11:41:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142920000",
+     "createdAt": "2026-03-10T11:42:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773142980000",
+     "createdAt": "2026-03-10T11:43:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143040000",
+     "createdAt": "2026-03-10T11:44:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143100000",
+     "createdAt": "2026-03-10T11:45:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143160000",
+     "createdAt": "2026-03-10T11:46:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143220000",
+     "createdAt": "2026-03-10T11:47:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143280000",
+     "createdAt": "2026-03-10T11:48:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143340000",
+     "createdAt": "2026-03-10T11:49:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143400000",
+     "createdAt": "2026-03-10T11:50:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143460000",
+     "createdAt": "2026-03-10T11:51:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143520000",
+     "createdAt": "2026-03-10T11:52:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143580000",
+     "createdAt": "2026-03-10T11:53:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143640000",
+     "createdAt": "2026-03-10T11:54:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143700000",
+     "createdAt": "2026-03-10T11:55:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143760000",
+     "createdAt": "2026-03-10T11:56:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143820000",
+     "createdAt": "2026-03-10T11:57:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143880000",
+     "createdAt": "2026-03-10T11:58:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773143940000",
+     "createdAt": "2026-03-10T11:59:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144000000",
+     "createdAt": "2026-03-10T12:00:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144060000",
+     "createdAt": "2026-03-10T12:01:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144120000",
+     "createdAt": "2026-03-10T12:02:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144180000",
+     "createdAt": "2026-03-10T12:03:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144240000",
+     "createdAt": "2026-03-10T12:04:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144300000",
+     "createdAt": "2026-03-10T12:05:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144360000",
+     "createdAt": "2026-03-10T12:06:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144420000",
+     "createdAt": "2026-03-10T12:07:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144480000",
+     "createdAt": "2026-03-10T12:08:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144540000",
+     "createdAt": "2026-03-10T12:09:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144600000",
+     "createdAt": "2026-03-10T12:10:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144660000",
+     "createdAt": "2026-03-10T12:11:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144720000",
+     "createdAt": "2026-03-10T12:12:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144780000",
+     "createdAt": "2026-03-10T12:13:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144840000",
+     "createdAt": "2026-03-10T12:14:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144900000",
+     "createdAt": "2026-03-10T12:15:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773144960000",
+     "createdAt": "2026-03-10T12:16:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145020000",
+     "createdAt": "2026-03-10T12:17:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145080000",
+     "createdAt": "2026-03-10T12:18:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145140000",
+     "createdAt": "2026-03-10T12:19:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145200000",
+     "createdAt": "2026-03-10T12:20:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145260000",
+     "createdAt": "2026-03-10T12:21:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145320000",
+     "createdAt": "2026-03-10T12:22:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145380000",
+     "createdAt": "2026-03-10T12:23:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145440000",
+     "createdAt": "2026-03-10T12:24:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145500000",
+     "createdAt": "2026-03-10T12:25:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145560000",
+     "createdAt": "2026-03-10T12:26:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145620000",
+     "createdAt": "2026-03-10T12:27:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145680000",
+     "createdAt": "2026-03-10T12:28:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773145740000",
+     "createdAt": "2026-03-10T12:29:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "<id2>",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "isOnline": true,
+     "uptimeRatio": 1,
+     "metrics": {
+      "os": {
+       "platform": "linux",
+       "distro": "Ubuntu",
+       "hostname": "alice-host",
+       "release": "24.04",
+       "arch": "x64"
+      },
+      "cpu": {
+       "usagePercent": 30,
+       "cores": 4
+      },
+      "memory": {
+       "total": 8000000000,
+       "used": 4000000000,
+       "usagePercent": 50,
+       "active": 0,
+       "free": 0
+      },
+      "disk": [
+       {
+        "total": 100000000000,
+        "used": 40000000000,
+        "usagePercent": 40,
+        "name": "/dev/sda1"
+       }
+      ],
+      "hardware": {
+       "temperature": 55,
+       "powerDraw": 30
+      },
+      "gpus": [
+       {
+        "id": "0",
+        "model": "T4",
+        "utilization": 10,
+        "temperature": 40,
+        "powerDraw": 20,
+        "vramUsed": 1,
+        "vramTotal": 16
+       }
+      ],
+      "network": {
+       "bytesRecvSec": 1000,
+       "bytesSentSec": 500,
+       "latencyMs": 0
+      },
+      "processes": {
+       "total": 100,
+       "running": 2,
+       "blocked": 0,
+       "sleeping": 98
+      },
+      "docker": [
+       {
+        "name": "alice-container",
+        "state": "running",
+        "cpuPercent": 3,
+        "memoryUsage": 100000000
+       }
+      ],
+      "nginx": {
+       "activeConnections": 5,
+       "accepts": 10,
+       "handled": 10,
+       "requests": 20,
+       "reading": 0,
+       "writing": 1,
+       "waiting": 4,
+       "reqPerSec": 2
+      },
+      "terminalEnabled": false,
+      "uptimeSeconds": 86400,
+      "timestamp": "2026-03-10T12:00:00.000Z"
+     }
+    }
+   ],
+   "latest": {
+    "_id": "<id2>",
+    "vpsId": "<id1>",
+    "metrics": {
+     "os": {
+      "platform": "linux",
+      "distro": "Ubuntu",
+      "hostname": "alice-host",
+      "release": "24.04",
+      "arch": "x64"
+     },
+     "cpu": {
+      "usagePercent": 40,
+      "cores": 4
+     },
+     "memory": {
+      "total": 8000000000,
+      "used": 4000000000,
+      "usagePercent": 50
+     },
+     "disk": [
+      {
+       "total": 100000000000,
+       "used": 40000000000,
+       "usagePercent": 40,
+       "name": "/dev/sda1"
+      }
+     ],
+     "hardware": {
+      "temperature": 55,
+      "powerDraw": 30
+     },
+     "gpus": [
+      {
+       "id": "0",
+       "model": "T4",
+       "utilization": 10,
+       "temperature": 40,
+       "powerDraw": 20,
+       "vramUsed": 1,
+       "vramTotal": 16
+      }
+     ],
+     "network": {
+      "bytesRecvSec": 1000,
+      "bytesSentSec": 500
+     },
+     "processes": {
+      "total": 100,
+      "running": 2,
+      "blocked": 0,
+      "sleeping": 98
+     },
+     "docker": [
+      {
+       "name": "alice-container",
+       "state": "running",
+       "cpuPercent": 3,
+       "memoryUsage": 100000000
+      }
+     ],
+     "nginx": {
+      "activeConnections": 5,
+      "accepts": 10,
+      "handled": 10,
+      "requests": 20,
+      "reading": 0,
+      "writing": 1,
+      "waiting": 4,
+      "reqPerSec": 2
+     },
+     "terminalEnabled": false,
+     "uptimeSeconds": 86400,
+     "timestamp": "2026-03-10T12:00:00.000Z"
+    },
+    "expiresAt": "2026-04-09T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "uptime": [
+    {
+     "_id": "gap-1773142200000",
+     "createdAt": "2026-03-10T11:30:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142260000",
+     "createdAt": "2026-03-10T11:31:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142320000",
+     "createdAt": "2026-03-10T11:32:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142380000",
+     "createdAt": "2026-03-10T11:33:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142440000",
+     "createdAt": "2026-03-10T11:34:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142500000",
+     "createdAt": "2026-03-10T11:35:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142560000",
+     "createdAt": "2026-03-10T11:36:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142620000",
+     "createdAt": "2026-03-10T11:37:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142680000",
+     "createdAt": "2026-03-10T11:38:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142740000",
+     "createdAt": "2026-03-10T11:39:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142800000",
+     "createdAt": "2026-03-10T11:40:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142860000",
+     "createdAt": "2026-03-10T11:41:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142920000",
+     "createdAt": "2026-03-10T11:42:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142980000",
+     "createdAt": "2026-03-10T11:43:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143040000",
+     "createdAt": "2026-03-10T11:44:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143100000",
+     "createdAt": "2026-03-10T11:45:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143160000",
+     "createdAt": "2026-03-10T11:46:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143220000",
+     "createdAt": "2026-03-10T11:47:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143280000",
+     "createdAt": "2026-03-10T11:48:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143340000",
+     "createdAt": "2026-03-10T11:49:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143400000",
+     "createdAt": "2026-03-10T11:50:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143460000",
+     "createdAt": "2026-03-10T11:51:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143520000",
+     "createdAt": "2026-03-10T11:52:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143580000",
+     "createdAt": "2026-03-10T11:53:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143640000",
+     "createdAt": "2026-03-10T11:54:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143700000",
+     "createdAt": "2026-03-10T11:55:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143760000",
+     "createdAt": "2026-03-10T11:56:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143820000",
+     "createdAt": "2026-03-10T11:57:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143880000",
+     "createdAt": "2026-03-10T11:58:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143940000",
+     "createdAt": "2026-03-10T11:59:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144000000",
+     "createdAt": "2026-03-10T12:00:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144060000",
+     "createdAt": "2026-03-10T12:01:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144120000",
+     "createdAt": "2026-03-10T12:02:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144180000",
+     "createdAt": "2026-03-10T12:03:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144240000",
+     "createdAt": "2026-03-10T12:04:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144300000",
+     "createdAt": "2026-03-10T12:05:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144360000",
+     "createdAt": "2026-03-10T12:06:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144420000",
+     "createdAt": "2026-03-10T12:07:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144480000",
+     "createdAt": "2026-03-10T12:08:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144540000",
+     "createdAt": "2026-03-10T12:09:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144600000",
+     "createdAt": "2026-03-10T12:10:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144660000",
+     "createdAt": "2026-03-10T12:11:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144720000",
+     "createdAt": "2026-03-10T12:12:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144780000",
+     "createdAt": "2026-03-10T12:13:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144840000",
+     "createdAt": "2026-03-10T12:14:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144900000",
+     "createdAt": "2026-03-10T12:15:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144960000",
+     "createdAt": "2026-03-10T12:16:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145020000",
+     "createdAt": "2026-03-10T12:17:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145080000",
+     "createdAt": "2026-03-10T12:18:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145140000",
+     "createdAt": "2026-03-10T12:19:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145200000",
+     "createdAt": "2026-03-10T12:20:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145260000",
+     "createdAt": "2026-03-10T12:21:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145320000",
+     "createdAt": "2026-03-10T12:22:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145380000",
+     "createdAt": "2026-03-10T12:23:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145440000",
+     "createdAt": "2026-03-10T12:24:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145500000",
+     "createdAt": "2026-03-10T12:25:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145560000",
+     "createdAt": "2026-03-10T12:26:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145620000",
+     "createdAt": "2026-03-10T12:27:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145680000",
+     "createdAt": "2026-03-10T12:28:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145740000",
+     "createdAt": "2026-03-10T12:29:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "<id2>",
+     "metrics": {},
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "isOnline": true
+    }
+   ],
+   "granularity": "1m"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "VPS not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/vps/<id1>/stats?start=2026-03-10T09:30:00.000Z&end=2026-03-10T12:30:00.000Z",
+  "route": "GET /api/vps/:id/stats",
+  "status": 200,
+  "body": {
+   "vps": {
+    "activeIntegrations": {
+     "nginx": true,
+     "traefik": false,
+     "terminal": false
+    },
+    "_id": "<id1>",
+    "ownerId": "alice-vps",
+    "name": "alice server",
+    "status": "online",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "metadata": {
+     "os": "Ubuntu 24.04",
+     "hostname": "alice-host",
+     "arch": "x64"
+    }
+   },
+   "history": [
+    {
+     "_id": "gap-1773133200000",
+     "createdAt": "2026-03-10T09:00:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773136800000",
+     "createdAt": "2026-03-10T10:00:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    },
+    {
+     "_id": "gap-1773140400000",
+     "createdAt": "2026-03-10T11:00:00.000Z",
+     "isOnline": false,
+     "metrics": {
+      "cpu": {
+       "usagePercent": 0,
+       "cores": 0,
+       "brand": ""
+      },
+      "memory": {
+       "used": 0,
+       "total": 0,
+       "free": 0,
+       "active": 0,
+       "usagePercent": 0
+      },
+      "disk": [],
+      "hardware": {
+       "temperature": 0,
+       "powerDraw": 0
+      },
+      "gpus": [],
+      "network": {
+       "bytesRecvSec": 0,
+       "bytesSentSec": 0,
+       "latencyMs": 0
+      },
+      "processes": {
+       "running": 0,
+       "sleeping": 0,
+       "blocked": 0,
+       "total": 0
+      },
+      "uptimeSeconds": 0,
+      "docker": [],
+      "nginx": null,
+      "traefik": null
+     }
+    }
+   ],
+   "latest": {
+    "_id": "<id2>",
+    "vpsId": "<id1>",
+    "metrics": {
+     "os": {
+      "platform": "linux",
+      "distro": "Ubuntu",
+      "hostname": "alice-host",
+      "release": "24.04",
+      "arch": "x64"
+     },
+     "cpu": {
+      "usagePercent": 40,
+      "cores": 4
+     },
+     "memory": {
+      "total": 8000000000,
+      "used": 4000000000,
+      "usagePercent": 50
+     },
+     "disk": [
+      {
+       "total": 100000000000,
+       "used": 40000000000,
+       "usagePercent": 40,
+       "name": "/dev/sda1"
+      }
+     ],
+     "hardware": {
+      "temperature": 55,
+      "powerDraw": 30
+     },
+     "gpus": [
+      {
+       "id": "0",
+       "model": "T4",
+       "utilization": 10,
+       "temperature": 40,
+       "powerDraw": 20,
+       "vramUsed": 1,
+       "vramTotal": 16
+      }
+     ],
+     "network": {
+      "bytesRecvSec": 1000,
+      "bytesSentSec": 500
+     },
+     "processes": {
+      "total": 100,
+      "running": 2,
+      "blocked": 0,
+      "sleeping": 98
+     },
+     "docker": [
+      {
+       "name": "alice-container",
+       "state": "running",
+       "cpuPercent": 3,
+       "memoryUsage": 100000000
+      }
+     ],
+     "nginx": {
+      "activeConnections": 5,
+      "accepts": 10,
+      "handled": 10,
+      "requests": 20,
+      "reading": 0,
+      "writing": 1,
+      "waiting": 4,
+      "reqPerSec": 2
+     },
+     "terminalEnabled": false,
+     "uptimeSeconds": 86400,
+     "timestamp": "2026-03-10T12:00:00.000Z"
+    },
+    "expiresAt": "2026-04-09T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "uptime": [
+    {
+     "_id": "gap-1773142200000",
+     "createdAt": "2026-03-10T11:30:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142260000",
+     "createdAt": "2026-03-10T11:31:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142320000",
+     "createdAt": "2026-03-10T11:32:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142380000",
+     "createdAt": "2026-03-10T11:33:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142440000",
+     "createdAt": "2026-03-10T11:34:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142500000",
+     "createdAt": "2026-03-10T11:35:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142560000",
+     "createdAt": "2026-03-10T11:36:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142620000",
+     "createdAt": "2026-03-10T11:37:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142680000",
+     "createdAt": "2026-03-10T11:38:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142740000",
+     "createdAt": "2026-03-10T11:39:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142800000",
+     "createdAt": "2026-03-10T11:40:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142860000",
+     "createdAt": "2026-03-10T11:41:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142920000",
+     "createdAt": "2026-03-10T11:42:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773142980000",
+     "createdAt": "2026-03-10T11:43:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143040000",
+     "createdAt": "2026-03-10T11:44:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143100000",
+     "createdAt": "2026-03-10T11:45:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143160000",
+     "createdAt": "2026-03-10T11:46:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143220000",
+     "createdAt": "2026-03-10T11:47:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143280000",
+     "createdAt": "2026-03-10T11:48:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143340000",
+     "createdAt": "2026-03-10T11:49:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143400000",
+     "createdAt": "2026-03-10T11:50:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143460000",
+     "createdAt": "2026-03-10T11:51:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143520000",
+     "createdAt": "2026-03-10T11:52:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143580000",
+     "createdAt": "2026-03-10T11:53:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143640000",
+     "createdAt": "2026-03-10T11:54:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143700000",
+     "createdAt": "2026-03-10T11:55:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143760000",
+     "createdAt": "2026-03-10T11:56:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143820000",
+     "createdAt": "2026-03-10T11:57:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143880000",
+     "createdAt": "2026-03-10T11:58:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773143940000",
+     "createdAt": "2026-03-10T11:59:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144000000",
+     "createdAt": "2026-03-10T12:00:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144060000",
+     "createdAt": "2026-03-10T12:01:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144120000",
+     "createdAt": "2026-03-10T12:02:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144180000",
+     "createdAt": "2026-03-10T12:03:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144240000",
+     "createdAt": "2026-03-10T12:04:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144300000",
+     "createdAt": "2026-03-10T12:05:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144360000",
+     "createdAt": "2026-03-10T12:06:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144420000",
+     "createdAt": "2026-03-10T12:07:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144480000",
+     "createdAt": "2026-03-10T12:08:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144540000",
+     "createdAt": "2026-03-10T12:09:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144600000",
+     "createdAt": "2026-03-10T12:10:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144660000",
+     "createdAt": "2026-03-10T12:11:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144720000",
+     "createdAt": "2026-03-10T12:12:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144780000",
+     "createdAt": "2026-03-10T12:13:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144840000",
+     "createdAt": "2026-03-10T12:14:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144900000",
+     "createdAt": "2026-03-10T12:15:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773144960000",
+     "createdAt": "2026-03-10T12:16:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145020000",
+     "createdAt": "2026-03-10T12:17:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145080000",
+     "createdAt": "2026-03-10T12:18:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145140000",
+     "createdAt": "2026-03-10T12:19:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145200000",
+     "createdAt": "2026-03-10T12:20:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145260000",
+     "createdAt": "2026-03-10T12:21:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145320000",
+     "createdAt": "2026-03-10T12:22:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145380000",
+     "createdAt": "2026-03-10T12:23:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145440000",
+     "createdAt": "2026-03-10T12:24:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145500000",
+     "createdAt": "2026-03-10T12:25:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145560000",
+     "createdAt": "2026-03-10T12:26:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145620000",
+     "createdAt": "2026-03-10T12:27:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145680000",
+     "createdAt": "2026-03-10T12:28:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "gap-1773145740000",
+     "createdAt": "2026-03-10T12:29:00.000Z",
+     "isOnline": false,
+     "metrics": {}
+    },
+    {
+     "_id": "<id2>",
+     "metrics": {},
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "isOnline": true
+    }
+   ],
+   "granularity": "1h"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "VPS not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/vps/list",
+  "route": "GET /api/vps/list",
+  "status": 200,
+  "body": [
+   {
+    "activeIntegrations": {
+     "nginx": true,
+     "traefik": false,
+     "terminal": false
+    },
+    "_id": "<id1>",
+    "ownerId": "alice-vps",
+    "name": "alice server",
+    "status": "online",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "metadata": {
+     "os": "Ubuntu 24.04",
+     "hostname": "alice-host",
+     "arch": "x64"
+    }
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ },
+ {
+  "request": "PUT /api/vps/<id1>",
+  "route": "PUT /api/vps/:id",
+  "status": 200,
+  "body": {
+   "message": "VPS Updated",
+   "vps": {
+    "activeIntegrations": {
+     "nginx": true,
+     "traefik": false,
+     "terminal": false
+    },
+    "_id": "<id1>",
+    "ownerId": "alice-vps",
+    "name": "alice server 2",
+    "status": "online",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "metadata": {
+     "os": "Ubuntu 24.04",
+     "hostname": "alice-host",
+     "arch": "x64"
+    }
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "VPS not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/vps/<id3>",
+  "route": "PUT /api/vps/:id",
+  "status": 404,
+  "body": {
+   "error": "VPS not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "VPS not found"
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/vps/<id1>",
+  "route": "DELETE /api/vps/:id",
+  "status": 200,
+  "body": {
+   "message": "VPS Deleted"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "VPS not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/vps/list",
+  "route": "GET /api/vps/list",
+  "status": 200,
+  "body": [],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ }
+]

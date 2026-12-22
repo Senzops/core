@@ -1,0 +1,1405 @@
+[
+ {
+  "request": "POST /api/apm/register",
+  "route": "POST /api/apm/register",
+  "status": 201,
+  "body": {
+   "message": "Service Created",
+   "serviceId": "<id1>",
+   "apiKey": "sz_apm_<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/apm",
+  "route": "POST /api/ingest/apm",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedTraces": 6,
+   "queuedErrors": 1,
+   "queuedLogs": 1,
+   "queuedRuntimeMetrics": 2
+  }
+ },
+ {
+  "request": "POST /api/alerts/destinations",
+  "route": "POST /api/alerts/destinations",
+  "status": 201,
+  "body": {
+   "destination": {
+    "ownerId": "alice-alerts",
+    "name": "alice hook",
+    "type": "webhook",
+    "config": {
+     "webhookUrl": "https://hooks.example.com/1"
+    },
+    "_id": "<id2>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/alerts/destinations",
+  "route": "POST /api/alerts/destinations",
+  "status": 400,
+  "body": {
+   "error": "The webhook URL must not point to a private address"
+  }
+ },
+ {
+  "request": "PUT /api/alerts/destinations/<id2>",
+  "route": "PUT /api/alerts/destinations/:id",
+  "status": 200,
+  "body": {
+   "destination": {
+    "_id": "<id2>",
+    "ownerId": "alice-alerts",
+    "name": "alice hook 2",
+    "type": "webhook",
+    "config": {
+     "webhookUrl": "https://hooks.example.com/1"
+    },
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Destination not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/alerts/destinations",
+  "route": "GET /api/alerts/destinations",
+  "status": 200,
+  "body": {
+   "destinations": [
+    {
+     "_id": "<id2>",
+     "ownerId": "alice-alerts",
+     "name": "alice hook 2",
+     "type": "webhook",
+     "config": {
+      "webhookUrl": "https://hooks.example.com/1"
+     },
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "destinations": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/alerts/policies",
+  "route": "POST /api/alerts/policies",
+  "status": 201,
+  "body": {
+   "policy": {
+    "ownerId": "alice-alerts",
+    "name": "alice policy",
+    "description": "Orders",
+    "destinations": [
+     "<id2>"
+    ],
+    "_id": "<id3>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/alerts/policies",
+  "route": "POST /api/alerts/policies",
+  "status": 400,
+  "body": {
+   "error": "Unknown alert destination"
+  }
+ },
+ {
+  "request": "PUT /api/alerts/policies/<id3>",
+  "route": "PUT /api/alerts/policies/:id",
+  "status": 200,
+  "body": {
+   "policy": {
+    "_id": "<id3>",
+    "ownerId": "alice-alerts",
+    "name": "alice policy 2",
+    "description": "Orders",
+    "destinations": [
+     "<id2>"
+    ],
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Policy not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/alerts/conditions",
+  "route": "POST /api/alerts/conditions",
+  "status": 201,
+  "body": {
+   "condition": {
+    "ownerId": "alice-alerts",
+    "policyId": "<id3>",
+    "name": "alice errors",
+    "description": "",
+    "target": "apm",
+    "query": {
+     "status": {
+      "$gte": 500
+     }
+    },
+    "threshold": {
+     "operator": "gt",
+     "value": 0,
+     "windowMins": 60
+    },
+    "severity": "high",
+    "frequency": "once",
+    "labels": [
+     "shop"
+    ],
+    "muteUntil": null,
+    "isActive": true,
+    "_id": "<id4>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/alerts/conditions",
+  "route": "POST /api/alerts/conditions",
+  "status": 403,
+  "body": {
+   "error": "Invalid Policy ID"
+  }
+ },
+ {
+  "request": "POST /api/alerts/conditions",
+  "route": "POST /api/alerts/conditions",
+  "status": 400,
+  "body": {
+   "error": "Unsafe operators detected in query: $where"
+  }
+ },
+ {
+  "request": "POST /api/alerts/conditions/test",
+  "route": "POST /api/alerts/conditions/test",
+  "status": 200,
+  "body": {
+   "count": 1,
+   "breached": true,
+   "threshold": "gt 0",
+   "windowMins": 60,
+   "evaluatedAt": "2026-03-10T12:30:00.000Z"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/alerts/conditions/<id4>",
+  "route": "PUT /api/alerts/conditions/:id",
+  "status": 200,
+  "body": {
+   "condition": {
+    "threshold": {
+     "operator": "gt",
+     "value": 0,
+     "windowMins": 60
+    },
+    "_id": "<id4>",
+    "ownerId": "alice-alerts",
+    "policyId": "<id3>",
+    "name": "alice errors 2",
+    "description": "",
+    "target": "apm",
+    "query": {
+     "status": {
+      "$gte": 500
+     }
+    },
+    "severity": "high",
+    "frequency": "once",
+    "labels": [
+     "shop"
+    ],
+    "muteUntil": null,
+    "isActive": true,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Condition not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/alerts/conditions/<id4>/mute",
+  "route": "POST /api/alerts/conditions/:id/mute",
+  "status": 200,
+  "body": {
+   "condition": {
+    "threshold": {
+     "operator": "gt",
+     "value": 0,
+     "windowMins": 60
+    },
+    "_id": "<id4>",
+    "ownerId": "alice-alerts",
+    "policyId": "<id3>",
+    "name": "alice errors 2",
+    "description": "",
+    "target": "apm",
+    "query": {
+     "status": {
+      "$gte": 500
+     }
+    },
+    "severity": "high",
+    "frequency": "once",
+    "labels": [
+     "shop"
+    ],
+    "muteUntil": "2026-03-10T13:00:00.000Z",
+    "isActive": true,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "muteUntil": "2026-03-10T13:00:00.000Z"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Condition not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/alerts/conditions/<id4>/unmute",
+  "route": "POST /api/alerts/conditions/:id/unmute",
+  "status": 200,
+  "body": {
+   "condition": {
+    "threshold": {
+     "operator": "gt",
+     "value": 0,
+     "windowMins": 60
+    },
+    "_id": "<id4>",
+    "ownerId": "alice-alerts",
+    "policyId": "<id3>",
+    "name": "alice errors 2",
+    "description": "",
+    "target": "apm",
+    "query": {
+     "status": {
+      "$gte": 500
+     }
+    },
+    "severity": "high",
+    "frequency": "once",
+    "labels": [
+     "shop"
+    ],
+    "muteUntil": null,
+    "isActive": true,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Condition not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/alerts/policies",
+  "route": "GET /api/alerts/policies",
+  "status": 200,
+  "body": {
+   "policies": [
+    {
+     "_id": "<id3>",
+     "ownerId": "alice-alerts",
+     "name": "alice policy 2",
+     "description": "Orders",
+     "destinations": [
+      {
+       "_id": "<id2>",
+       "name": "alice hook 2",
+       "type": "webhook"
+      }
+     ],
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0,
+     "conditionCount": 1,
+     "openIncidents": 0,
+     "criticalIncidents": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "policies": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/alerts/policies/<id3>",
+  "route": "GET /api/alerts/policies/:id",
+  "status": 200,
+  "body": {
+   "policy": {
+    "_id": "<id3>",
+    "ownerId": "alice-alerts",
+    "name": "alice policy 2",
+    "description": "Orders",
+    "destinations": [
+     {
+      "_id": "<id2>",
+      "ownerId": "alice-alerts",
+      "name": "alice hook 2",
+      "type": "webhook",
+      "config": {
+       "webhookUrl": "https://hooks.example.com/1"
+      },
+      "createdAt": "2026-03-10T12:30:00.000Z",
+      "updatedAt": "2026-03-10T12:30:00.000Z",
+      "__v": 0
+     }
+    ],
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "conditions": [
+    {
+     "_id": "<id4>",
+     "ownerId": "alice-alerts",
+     "policyId": "<id3>",
+     "name": "alice errors 2",
+     "description": "",
+     "target": "apm",
+     "query": {
+      "status": {
+       "$gte": 500
+      }
+     },
+     "threshold": {
+      "operator": "gt",
+      "value": 0,
+      "windowMins": 60
+     },
+     "severity": "high",
+     "frequency": "once",
+     "labels": [
+      "shop"
+     ],
+     "muteUntil": null,
+     "isActive": true,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    }
+   ],
+   "incidents": []
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Policy not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/alerts/incidents",
+  "route": "GET /api/alerts/incidents",
+  "status": 200,
+  "body": {
+   "incidents": [
+    {
+     "_id": "<id5>",
+     "ownerId": "alice-alerts",
+     "policyId": {
+      "_id": "<id3>",
+      "name": "alice policy 2"
+     },
+     "conditionId": {
+      "_id": "<id4>",
+      "name": "alice errors 2",
+      "target": "apm",
+      "severity": "high"
+     },
+     "incidentNumber": 1,
+     "title": "alice incident 1",
+     "severity": "high",
+     "status": "open",
+     "triggerValue": 12,
+     "labels": [
+      "shop"
+     ],
+     "aiAnalysis": {
+      "status": "completed",
+      "summary": "Out of memory",
+      "findings": {
+       "rootCause": "A leak",
+       "affectedServices": [
+        "alice api"
+       ],
+       "correlatedEvents": [],
+       "recommendedActions": [
+        "Restart"
+       ]
+      },
+      "confidence": "high",
+      "toolCallsUsed": 2,
+      "tokensUsed": {
+       "input": 100,
+       "output": 20
+      },
+      "model": "test",
+      "analyzedAt": "2026-03-10T12:10:00.000Z",
+      "durationMs": 900
+     },
+     "timeline": [
+      {
+       "type": "fired",
+       "message": "Threshold crossed",
+       "timestamp": "2026-03-10T11:59:00.000Z",
+       "_id": "<id6>"
+      }
+     ],
+     "openedAt": "2026-03-10T11:59:00.000Z",
+     "__v": 0
+    },
+    {
+     "_id": "<id7>",
+     "ownerId": "alice-alerts",
+     "policyId": {
+      "_id": "<id3>",
+      "name": "alice policy 2"
+     },
+     "conditionId": {
+      "_id": "<id4>",
+      "name": "alice errors 2",
+      "target": "apm",
+      "severity": "high"
+     },
+     "incidentNumber": 2,
+     "title": "alice incident 2",
+     "severity": "high",
+     "status": "open",
+     "triggerValue": 12,
+     "labels": [
+      "shop"
+     ],
+     "timeline": [
+      {
+       "type": "fired",
+       "message": "Threshold crossed",
+       "timestamp": "2026-03-10T11:58:00.000Z",
+       "_id": "<id8>"
+      }
+     ],
+     "openedAt": "2026-03-10T11:58:00.000Z",
+     "__v": 0
+    }
+   ],
+   "total": 2,
+   "counts": {
+    "open": 2,
+    "acknowledged": 0,
+    "resolved": 0
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "incidents": [],
+    "total": 0,
+    "counts": {
+     "open": 0,
+     "acknowledged": 0,
+     "resolved": 0
+    }
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/alerts/incidents?status=open&severity=high&limit=1&offset=1",
+  "route": "GET /api/alerts/incidents",
+  "status": 200,
+  "body": {
+   "incidents": [
+    {
+     "_id": "<id7>",
+     "ownerId": "alice-alerts",
+     "policyId": {
+      "_id": "<id3>",
+      "name": "alice policy 2"
+     },
+     "conditionId": {
+      "_id": "<id4>",
+      "name": "alice errors 2",
+      "target": "apm",
+      "severity": "high"
+     },
+     "incidentNumber": 2,
+     "title": "alice incident 2",
+     "severity": "high",
+     "status": "open",
+     "triggerValue": 12,
+     "labels": [
+      "shop"
+     ],
+     "timeline": [
+      {
+       "type": "fired",
+       "message": "Threshold crossed",
+       "timestamp": "2026-03-10T11:58:00.000Z",
+       "_id": "<id8>"
+      }
+     ],
+     "openedAt": "2026-03-10T11:58:00.000Z",
+     "__v": 0
+    }
+   ],
+   "total": 2,
+   "counts": {
+    "open": 2,
+    "acknowledged": 0,
+    "resolved": 0
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "incidents": [],
+    "total": 0,
+    "counts": {
+     "open": 0,
+     "acknowledged": 0,
+     "resolved": 0
+    }
+   }
+  }
+ },
+ {
+  "request": "GET /api/alerts/incidents/<id5>",
+  "route": "GET /api/alerts/incidents/:id",
+  "status": 200,
+  "body": {
+   "incident": {
+    "_id": "<id5>",
+    "ownerId": "alice-alerts",
+    "policyId": {
+     "_id": "<id3>",
+     "name": "alice policy 2",
+     "description": "Orders",
+     "destinations": [
+      {
+       "_id": "<id2>",
+       "name": "alice hook 2",
+       "type": "webhook"
+      }
+     ]
+    },
+    "conditionId": {
+     "_id": "<id4>",
+     "name": "alice errors 2",
+     "description": "",
+     "target": "apm",
+     "query": {
+      "status": {
+       "$gte": 500
+      }
+     },
+     "threshold": {
+      "operator": "gt",
+      "value": 0,
+      "windowMins": 60
+     },
+     "severity": "high",
+     "labels": [
+      "shop"
+     ]
+    },
+    "incidentNumber": 1,
+    "title": "alice incident 1",
+    "severity": "high",
+    "status": "open",
+    "triggerValue": 12,
+    "labels": [
+     "shop"
+    ],
+    "aiAnalysis": {
+     "status": "completed",
+     "summary": "Out of memory",
+     "findings": {
+      "rootCause": "A leak",
+      "affectedServices": [
+       "alice api"
+      ],
+      "correlatedEvents": [],
+      "recommendedActions": [
+       "Restart"
+      ]
+     },
+     "confidence": "high",
+     "toolCallsUsed": 2,
+     "tokensUsed": {
+      "input": 100,
+      "output": 20
+     },
+     "model": "test",
+     "analyzedAt": "2026-03-10T12:10:00.000Z",
+     "durationMs": 900
+    },
+    "timeline": [
+     {
+      "type": "fired",
+      "message": "Threshold crossed",
+      "timestamp": "2026-03-10T11:59:00.000Z",
+      "_id": "<id6>"
+     }
+    ],
+    "openedAt": "2026-03-10T11:59:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Incident not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/alerts/incidents/<id5>/analysis",
+  "route": "GET /api/alerts/incidents/:id/analysis",
+  "status": 200,
+  "body": {
+   "incidentId": "<id5>",
+   "analysis": {
+    "status": "completed",
+    "summary": "Out of memory",
+    "findings": {
+     "rootCause": "A leak",
+     "affectedServices": [
+      "alice api"
+     ],
+     "correlatedEvents": [],
+     "recommendedActions": [
+      "Restart"
+     ]
+    },
+    "confidence": "high",
+    "toolCallsUsed": 2,
+    "tokensUsed": {
+     "input": 100,
+     "output": 20
+    },
+    "model": "test",
+    "analyzedAt": "2026-03-10T12:10:00.000Z",
+    "durationMs": 900
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Incident not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PATCH /api/alerts/incidents/<id5>/severity",
+  "route": "PATCH /api/alerts/incidents/:id/severity",
+  "status": 200,
+  "body": {
+   "incident": {
+    "_id": "<id5>",
+    "ownerId": "alice-alerts",
+    "policyId": "<id3>",
+    "conditionId": "<id4>",
+    "incidentNumber": 1,
+    "title": "alice incident 1",
+    "severity": "critical",
+    "status": "open",
+    "triggerValue": 12,
+    "labels": [
+     "shop"
+    ],
+    "aiAnalysis": {
+     "findings": {
+      "rootCause": "A leak",
+      "affectedServices": [
+       "alice api"
+      ],
+      "correlatedEvents": [],
+      "recommendedActions": [
+       "Restart"
+      ]
+     },
+     "tokensUsed": {
+      "input": 100,
+      "output": 20
+     },
+     "status": "completed",
+     "summary": "Out of memory",
+     "confidence": "high",
+     "toolCallsUsed": 2,
+     "model": "test",
+     "analyzedAt": "2026-03-10T12:10:00.000Z",
+     "durationMs": 900
+    },
+    "timeline": [
+     {
+      "type": "fired",
+      "message": "Threshold crossed",
+      "timestamp": "2026-03-10T11:59:00.000Z",
+      "_id": "<id6>"
+     },
+     {
+      "type": "severity_changed",
+      "message": "Severity changed from high to critical",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id9>"
+     }
+    ],
+    "openedAt": "2026-03-10T11:59:00.000Z",
+    "__v": 1
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Incident not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PATCH /api/alerts/incidents/<id5>/assign",
+  "route": "PATCH /api/alerts/incidents/:id/assign",
+  "status": 200,
+  "body": {
+   "incident": {
+    "_id": "<id5>",
+    "ownerId": "alice-alerts",
+    "policyId": "<id3>",
+    "conditionId": "<id4>",
+    "incidentNumber": 1,
+    "title": "alice incident 1",
+    "severity": "critical",
+    "status": "open",
+    "triggerValue": 12,
+    "labels": [
+     "shop"
+    ],
+    "aiAnalysis": {
+     "findings": {
+      "rootCause": "A leak",
+      "affectedServices": [
+       "alice api"
+      ],
+      "correlatedEvents": [],
+      "recommendedActions": [
+       "Restart"
+      ]
+     },
+     "tokensUsed": {
+      "input": 100,
+      "output": 20
+     },
+     "status": "completed",
+     "summary": "Out of memory",
+     "confidence": "high",
+     "toolCallsUsed": 2,
+     "model": "test",
+     "analyzedAt": "2026-03-10T12:10:00.000Z",
+     "durationMs": 900
+    },
+    "timeline": [
+     {
+      "type": "fired",
+      "message": "Threshold crossed",
+      "timestamp": "2026-03-10T11:59:00.000Z",
+      "_id": "<id6>"
+     },
+     {
+      "type": "severity_changed",
+      "message": "Severity changed from high to critical",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id9>"
+     },
+     {
+      "type": "assigned",
+      "message": "Incident assigned to alice-alerts",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id10>"
+     }
+    ],
+    "openedAt": "2026-03-10T11:59:00.000Z",
+    "__v": 2,
+    "assigneeId": "alice-alerts"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Incident not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/alerts/incidents/<id5>/notes",
+  "route": "POST /api/alerts/incidents/:id/notes",
+  "status": 200,
+  "body": {
+   "incident": {
+    "_id": "<id5>",
+    "ownerId": "alice-alerts",
+    "policyId": "<id3>",
+    "conditionId": "<id4>",
+    "incidentNumber": 1,
+    "title": "alice incident 1",
+    "severity": "critical",
+    "status": "open",
+    "triggerValue": 12,
+    "labels": [
+     "shop"
+    ],
+    "aiAnalysis": {
+     "findings": {
+      "rootCause": "A leak",
+      "affectedServices": [
+       "alice api"
+      ],
+      "correlatedEvents": [],
+      "recommendedActions": [
+       "Restart"
+      ]
+     },
+     "tokensUsed": {
+      "input": 100,
+      "output": 20
+     },
+     "status": "completed",
+     "summary": "Out of memory",
+     "confidence": "high",
+     "toolCallsUsed": 2,
+     "model": "test",
+     "analyzedAt": "2026-03-10T12:10:00.000Z",
+     "durationMs": 900
+    },
+    "timeline": [
+     {
+      "type": "fired",
+      "message": "Threshold crossed",
+      "timestamp": "2026-03-10T11:59:00.000Z",
+      "_id": "<id6>"
+     },
+     {
+      "type": "severity_changed",
+      "message": "Severity changed from high to critical",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id9>"
+     },
+     {
+      "type": "assigned",
+      "message": "Incident assigned to alice-alerts",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id10>"
+     },
+     {
+      "type": "note",
+      "message": "alice is looking",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id11>"
+     }
+    ],
+    "openedAt": "2026-03-10T11:59:00.000Z",
+    "__v": 3,
+    "assigneeId": "alice-alerts"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Incident not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PATCH /api/alerts/incidents/<id5>/status",
+  "route": "PATCH /api/alerts/incidents/:id/status",
+  "status": 200,
+  "body": {
+   "incident": {
+    "_id": "<id5>",
+    "ownerId": "alice-alerts",
+    "policyId": "<id3>",
+    "conditionId": "<id4>",
+    "incidentNumber": 1,
+    "title": "alice incident 1",
+    "severity": "critical",
+    "status": "acknowledged",
+    "triggerValue": 12,
+    "labels": [
+     "shop"
+    ],
+    "aiAnalysis": {
+     "findings": {
+      "rootCause": "A leak",
+      "affectedServices": [
+       "alice api"
+      ],
+      "correlatedEvents": [],
+      "recommendedActions": [
+       "Restart"
+      ]
+     },
+     "tokensUsed": {
+      "input": 100,
+      "output": 20
+     },
+     "status": "completed",
+     "summary": "Out of memory",
+     "confidence": "high",
+     "toolCallsUsed": 2,
+     "model": "test",
+     "analyzedAt": "2026-03-10T12:10:00.000Z",
+     "durationMs": 900
+    },
+    "timeline": [
+     {
+      "type": "fired",
+      "message": "Threshold crossed",
+      "timestamp": "2026-03-10T11:59:00.000Z",
+      "_id": "<id6>"
+     },
+     {
+      "type": "severity_changed",
+      "message": "Severity changed from high to critical",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id9>"
+     },
+     {
+      "type": "assigned",
+      "message": "Incident assigned to alice-alerts",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id10>"
+     },
+     {
+      "type": "note",
+      "message": "alice is looking",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id11>"
+     },
+     {
+      "type": "acknowledged",
+      "message": "Incident acknowledged by operator",
+      "userId": "alice-alerts",
+      "timestamp": "2026-03-10T12:30:00.000Z",
+      "_id": "<id12>"
+     }
+    ],
+    "openedAt": "2026-03-10T11:59:00.000Z",
+    "__v": 4,
+    "assigneeId": "alice-alerts",
+    "acknowledgedAt": "2026-03-10T12:30:00.000Z"
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Incident not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PATCH /api/alerts/incidents/<id5>/status",
+  "route": "PATCH /api/alerts/incidents/:id/status",
+  "status": 400,
+  "body": {
+   "error": "Status must be acknowledged or resolved"
+  },
+  "outsider": {
+   "status": 400,
+   "body": {
+    "error": "Status must be acknowledged or resolved"
+   }
+  }
+ },
+ {
+  "request": "POST /api/alerts/incidents/<id5>/analysis",
+  "route": "POST /api/alerts/incidents/:id/analysis",
+  "status": 200,
+  "body": {
+   "success": true,
+   "message": "AI analysis enqueued",
+   "status": "pending"
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Plan upgrade required",
+    "requiredPlan": "business",
+    "currentPlan": "starter",
+    "message": "This feature requires the Business plan or higher."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/alerts/incidents/bulk",
+  "route": "POST /api/alerts/incidents/bulk",
+  "status": 200,
+  "body": {
+   "success": true,
+   "modifiedCount": 2
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/alerts/incidents",
+  "route": "GET /api/alerts/incidents",
+  "status": 200,
+  "body": {
+   "incidents": [
+    {
+     "_id": "<id5>",
+     "ownerId": "alice-alerts",
+     "policyId": {
+      "_id": "<id3>",
+      "name": "alice policy 2"
+     },
+     "conditionId": {
+      "_id": "<id4>",
+      "name": "alice errors 2",
+      "target": "apm",
+      "severity": "high"
+     },
+     "incidentNumber": 1,
+     "title": "alice incident 1",
+     "severity": "critical",
+     "status": "resolved",
+     "triggerValue": 12,
+     "labels": [
+      "shop"
+     ],
+     "aiAnalysis": {
+      "status": "pending",
+      "summary": "",
+      "findings": {
+       "rootCause": "",
+       "affectedServices": [],
+       "correlatedEvents": [],
+       "recommendedActions": []
+      },
+      "confidence": "low",
+      "toolCallsUsed": 0,
+      "tokensUsed": {
+       "input": 0,
+       "output": 0
+      },
+      "model": "",
+      "analyzedAt": null,
+      "durationMs": 0
+     },
+     "timeline": [
+      {
+       "type": "fired",
+       "message": "Threshold crossed",
+       "timestamp": "2026-03-10T11:59:00.000Z",
+       "_id": "<id6>"
+      },
+      {
+       "type": "severity_changed",
+       "message": "Severity changed from high to critical",
+       "userId": "alice-alerts",
+       "timestamp": "2026-03-10T12:30:00.000Z",
+       "_id": "<id9>"
+      },
+      {
+       "type": "assigned",
+       "message": "Incident assigned to alice-alerts",
+       "userId": "alice-alerts",
+       "timestamp": "2026-03-10T12:30:00.000Z",
+       "_id": "<id10>"
+      },
+      {
+       "type": "note",
+       "message": "alice is looking",
+       "userId": "alice-alerts",
+       "timestamp": "2026-03-10T12:30:00.000Z",
+       "_id": "<id11>"
+      },
+      {
+       "type": "acknowledged",
+       "message": "Incident acknowledged by operator",
+       "userId": "alice-alerts",
+       "timestamp": "2026-03-10T12:30:00.000Z",
+       "_id": "<id12>"
+      },
+      {
+       "type": "resolved",
+       "message": "Incident bulk resolved by operator",
+       "userId": "alice-alerts",
+       "timestamp": "2026-03-10T12:30:00.000Z",
+       "_id": "<id13>"
+      }
+     ],
+     "openedAt": "2026-03-10T11:59:00.000Z",
+     "__v": 4,
+     "assigneeId": "alice-alerts",
+     "acknowledgedAt": "2026-03-10T12:30:00.000Z",
+     "resolvedAt": "2026-03-10T12:30:00.000Z"
+    },
+    {
+     "_id": "<id7>",
+     "ownerId": "alice-alerts",
+     "policyId": {
+      "_id": "<id3>",
+      "name": "alice policy 2"
+     },
+     "conditionId": {
+      "_id": "<id4>",
+      "name": "alice errors 2",
+      "target": "apm",
+      "severity": "high"
+     },
+     "incidentNumber": 2,
+     "title": "alice incident 2",
+     "severity": "high",
+     "status": "resolved",
+     "triggerValue": 12,
+     "labels": [
+      "shop"
+     ],
+     "timeline": [
+      {
+       "type": "fired",
+       "message": "Threshold crossed",
+       "timestamp": "2026-03-10T11:58:00.000Z",
+       "_id": "<id8>"
+      },
+      {
+       "type": "resolved",
+       "message": "Incident bulk resolved by operator",
+       "userId": "alice-alerts",
+       "timestamp": "2026-03-10T12:30:00.000Z",
+       "_id": "<id13>"
+      }
+     ],
+     "openedAt": "2026-03-10T11:58:00.000Z",
+     "__v": 0,
+     "resolvedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ],
+   "total": 2,
+   "counts": {
+    "open": 0,
+    "acknowledged": 0,
+    "resolved": 2
+   }
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "incidents": [],
+    "total": 0,
+    "counts": {
+     "open": 0,
+     "acknowledged": 0,
+     "resolved": 0
+    }
+   }
+  }
+ },
+ {
+  "request": "POST /api/alerts/silences",
+  "route": "POST /api/alerts/silences",
+  "status": 201,
+  "body": {
+   "silence": {
+    "ownerId": "alice-alerts",
+    "name": "alice deploy",
+    "reason": "Release",
+    "startsAt": "2026-03-10T12:20:00.000Z",
+    "endsAt": "2026-03-10T13:30:00.000Z",
+    "scope": {
+     "policyIds": [
+      "<id3>"
+     ],
+     "conditionIds": [],
+     "targets": [],
+     "labels": []
+    },
+    "createdBy": "alice-alerts",
+    "_id": "<id14>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/alerts/silences?active=true",
+  "route": "GET /api/alerts/silences",
+  "status": 200,
+  "body": {
+   "silences": [
+    {
+     "_id": "<id14>",
+     "ownerId": "alice-alerts",
+     "name": "alice deploy",
+     "reason": "Release",
+     "startsAt": "2026-03-10T12:20:00.000Z",
+     "endsAt": "2026-03-10T13:30:00.000Z",
+     "scope": {
+      "policyIds": [
+       "<id3>"
+      ],
+      "conditionIds": [],
+      "targets": [],
+      "labels": []
+     },
+     "createdBy": "alice-alerts",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "silences": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/alerts/silences/<id14>",
+  "route": "DELETE /api/alerts/silences/:id",
+  "status": 200,
+  "body": {
+   "success": true,
+   "message": "Silence window cancelled."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Silence window not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/alerts/conditions/<id4>",
+  "route": "DELETE /api/alerts/conditions/:id",
+  "status": 200,
+  "body": {
+   "success": true,
+   "message": "Condition and associated incidents cleared."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Condition not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/alerts/policies/<id3>",
+  "route": "DELETE /api/alerts/policies/:id",
+  "status": 200,
+  "body": {
+   "success": true,
+   "message": "Policy and all associated rules/incidents deleted."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Policy not found or access denied"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/alerts/destinations/<id2>",
+  "route": "DELETE /api/alerts/destinations/:id",
+  "status": 200,
+  "body": {
+   "success": true,
+   "message": "Destination deleted and references cleared."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Destination not found or access denied"
+   }
+  },
+  "anonymous": 401
+ }
+]

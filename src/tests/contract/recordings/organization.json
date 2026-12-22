@@ -1,0 +1,519 @@
+[
+ {
+  "request": "POST /api/org",
+  "route": "POST /api/org",
+  "status": 201,
+  "body": {
+   "organization": {
+    "slug": "alice-team",
+    "name": "alice team",
+    "createdBy": "alice-organization",
+    "ownerId": "org_<id1>",
+    "_id": "<id1>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "role": "owner"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/org",
+  "route": "POST /api/org",
+  "status": 409,
+  "body": {
+   "error": "This slug is already taken. Please choose another."
+  }
+ },
+ {
+  "request": "PUT /api/org/<id1>",
+  "route": "PUT /api/org/:orgId",
+  "status": 200,
+  "body": {
+   "organization": {
+    "_id": "<id1>",
+    "slug": "alice-team",
+    "name": "alice team 2",
+    "createdBy": "alice-organization",
+    "ownerId": "org_<id1>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Only owners and admins can update the organization."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/org",
+  "route": "GET /api/org",
+  "status": 200,
+  "body": {
+   "organizations": [
+    {
+     "_id": "<id1>",
+     "slug": "alice-team",
+     "name": "alice team 2",
+     "createdBy": "alice-organization",
+     "ownerId": "org_<id1>",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0,
+     "role": "owner"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "organizations": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/org/<id1>",
+  "route": "GET /api/org/:orgId",
+  "status": 200,
+  "body": {
+   "organization": {
+    "_id": "<id1>",
+    "slug": "alice-team",
+    "name": "alice team 2",
+    "createdBy": "alice-organization",
+    "ownerId": "org_<id1>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "role": "owner",
+   "memberCount": 1,
+   "subscription": {
+    "_id": "<id2>",
+    "ownerId": "org_<id1>",
+    "planId": "starter",
+    "status": "active",
+    "provider": "none",
+    "billingInterval": "monthly",
+    "startedAt": "2026-03-10T12:30:00.000Z",
+    "currentMonthBytes": 0,
+    "quotaResetAt": "2026-04-10T12:30:00.000Z",
+    "billingCycleReset": "2026-04-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Access denied."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/org/<id1>/invitations",
+  "route": "POST /api/org/:orgId/invitations",
+  "status": 201,
+  "body": {
+   "message": "Invitation sent successfully."
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Only owners and admins can send invitations."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/org/<id1>/invitations",
+  "route": "GET /api/org/:orgId/invitations",
+  "status": 200,
+  "body": {
+   "invitations": [
+    {
+     "_id": "<id3>",
+     "orgId": "<id1>",
+     "email": "carol-organization@example.com",
+     "role": "admin",
+     "status": "pending",
+     "invitedBy": "alice-organization",
+     "expiresAt": "2026-03-12T12:30:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Insufficient permissions."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/org/invitations/details?token=<token1>",
+  "route": "GET /api/org/invitations/details",
+  "status": 200,
+  "body": {
+   "invitation": {
+    "email": "carol-organization@example.com",
+    "role": "admin",
+    "expiresAt": "2026-03-12T12:30:00.000Z"
+   },
+   "organization": {
+    "_id": "<id1>",
+    "slug": "alice-team",
+    "name": "alice team 2"
+   }
+  }
+ },
+ {
+  "request": "GET /api/org/invitations/details?token=wrong",
+  "route": "GET /api/org/invitations/details",
+  "status": 404,
+  "body": {
+   "error": "Invalid or expired invitation."
+  }
+ },
+ {
+  "request": "POST /api/org/invitations/accept",
+  "route": "POST /api/org/invitations/accept",
+  "status": 403,
+  "body": {
+   "error": "This invitation was sent to a different email address."
+  }
+ },
+ {
+  "request": "POST /api/org/invitations/accept",
+  "route": "POST /api/org/invitations/accept",
+  "status": 200,
+  "body": {
+   "message": "Invitation accepted successfully.",
+   "organization": {
+    "_id": "<id1>",
+    "slug": "alice-team",
+    "name": "alice team 2",
+    "createdBy": "alice-organization",
+    "ownerId": "org_<id1>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "role": "admin"
+   }
+  }
+ },
+ {
+  "request": "POST /api/org/<id1>/invitations",
+  "route": "POST /api/org/:orgId/invitations",
+  "status": 201,
+  "body": {
+   "message": "Invitation sent successfully."
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Only owners and admins can send invitations."
+   }
+  }
+ },
+ {
+  "request": "POST /api/org/invitations/accept",
+  "route": "POST /api/org/invitations/accept",
+  "status": 200,
+  "body": {
+   "message": "Invitation accepted successfully.",
+   "organization": {
+    "_id": "<id1>",
+    "slug": "alice-team",
+    "name": "alice team 2",
+    "createdBy": "alice-organization",
+    "ownerId": "org_<id1>",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0,
+    "role": "viewer"
+   }
+  }
+ },
+ {
+  "request": "POST /api/org/<id1>/invitations",
+  "route": "POST /api/org/:orgId/invitations",
+  "status": 201,
+  "body": {
+   "message": "Invitation sent successfully."
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Only owners and admins can send invitations."
+   }
+  }
+ },
+ {
+  "request": "GET /api/org/<id1>/invitations",
+  "route": "GET /api/org/:orgId/invitations",
+  "status": 200,
+  "body": {
+   "invitations": [
+    {
+     "_id": "<id4>",
+     "orgId": "<id1>",
+     "email": "erin-organization@example.com",
+     "role": "member",
+     "status": "pending",
+     "invitedBy": "alice-organization",
+     "expiresAt": "2026-03-12T12:30:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    },
+    {
+     "_id": "<id5>",
+     "orgId": "<id1>",
+     "email": "dave-organization@example.com",
+     "role": "viewer",
+     "status": "accepted",
+     "invitedBy": "alice-organization",
+     "expiresAt": "2026-03-12T12:30:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    },
+    {
+     "_id": "<id3>",
+     "orgId": "<id1>",
+     "email": "carol-organization@example.com",
+     "role": "admin",
+     "status": "accepted",
+     "invitedBy": "alice-organization",
+     "expiresAt": "2026-03-12T12:30:00.000Z",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Insufficient permissions."
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/org/<id1>/invitations/<id4>",
+  "route": "DELETE /api/org/:orgId/invitations/:invitationId",
+  "status": 200,
+  "body": {
+   "message": "Invitation revoked."
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Insufficient permissions."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/vps/register",
+  "route": "POST /api/vps/register",
+  "status": 201,
+  "body": {
+   "message": "VPS Registered",
+   "vpsId": "<id6>",
+   "apiKey": "<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/vps/list",
+  "route": "GET /api/vps/list",
+  "status": 200,
+  "body": [
+   {
+    "activeIntegrations": {
+     "nginx": false,
+     "traefik": false,
+     "terminal": false
+    },
+    "_id": "<id6>",
+    "ownerId": "org_<id1>",
+    "name": "alice shared server",
+    "status": "offline",
+    "lastSeen": null,
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ]
+ },
+ {
+  "request": "GET /api/vps/list",
+  "route": "",
+  "status": 403,
+  "body": {
+   "error": "Access denied: You are not a member of this organization."
+  }
+ },
+ {
+  "request": "PUT /api/vps/<id6>",
+  "route": "",
+  "status": 403,
+  "body": {
+   "error": "Permission denied.",
+   "details": "Your role 'viewer' does not have 'write' permission on 'servers'.",
+   "code": "PERMISSION_DENIED"
+  }
+ },
+ {
+  "request": "GET /api/org/<id1>/members",
+  "route": "GET /api/org/:orgId/members",
+  "status": 200,
+  "body": {
+   "members": [
+    {
+     "_id": "<id7>",
+     "orgId": "<id1>",
+     "userId": "alice-organization",
+     "email": "alice-organization@example.com",
+     "role": "owner",
+     "joinedAt": "2026-03-10T12:30:00.000Z",
+     "invitedBy": "alice-organization",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    },
+    {
+     "_id": "<id8>",
+     "orgId": "<id1>",
+     "userId": "carol-organization",
+     "email": "carol-organization@example.com",
+     "role": "admin",
+     "joinedAt": "2026-03-10T12:30:00.000Z",
+     "invitedBy": "alice-organization",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    },
+    {
+     "_id": "<id9>",
+     "orgId": "<id1>",
+     "userId": "dave-organization",
+     "email": "dave-organization@example.com",
+     "role": "viewer",
+     "joinedAt": "2026-03-10T12:30:00.000Z",
+     "invitedBy": "alice-organization",
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z",
+     "__v": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Access denied."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/org/<id1>/members/<id9>",
+  "route": "PUT /api/org/:orgId/members/:memberId",
+  "status": 200,
+  "body": {
+   "member": {
+    "_id": "<id9>",
+    "orgId": "<id1>",
+    "userId": "dave-organization",
+    "email": "dave-organization@example.com",
+    "role": "member",
+    "joinedAt": "2026-03-10T12:30:00.000Z",
+    "invitedBy": "alice-organization",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Insufficient permissions to manage members."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/org/<id1>/members/<id8>",
+  "route": "PUT /api/org/:orgId/members/:memberId",
+  "status": 403,
+  "body": {
+   "error": "Insufficient permissions to manage members."
+  }
+ },
+ {
+  "request": "DELETE /api/org/<id1>/members/<id9>",
+  "route": "DELETE /api/org/:orgId/members/:memberId",
+  "status": 200,
+  "body": {
+   "message": "Member removed successfully."
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Insufficient permissions to remove members."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/org/<id1>",
+  "route": "DELETE /api/org/:orgId",
+  "status": 400,
+  "body": {
+   "error": "Confirmation slug does not match."
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Only the organization owner can delete it."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/org/<id1>/members/<id8>/transfer",
+  "route": "POST /api/org/:orgId/members/:memberId/transfer",
+  "status": 200,
+  "body": {
+   "message": "Ownership transferred successfully."
+  },
+  "outsider": {
+   "status": 403,
+   "body": {
+    "error": "Only the current owner can transfer ownership."
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "DELETE /api/org/<id1>",
+  "route": "DELETE /api/org/:orgId",
+  "status": 200,
+  "body": {
+   "message": "Organization deleted successfully."
+  }
+ }
+]

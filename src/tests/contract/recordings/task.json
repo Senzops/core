@@ -1,0 +1,1317 @@
+[
+ {
+  "request": "POST /api/task/register",
+  "route": "POST /api/task/register",
+  "status": 201,
+  "body": {
+   "message": "Task Service Registered",
+   "serviceId": "<id1>",
+   "apiKey": "<key1>"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/ingest/task",
+  "route": "POST /api/ingest/task",
+  "status": 202,
+  "body": {
+   "status": "accepted",
+   "queuedRuns": 2,
+   "queuedLogs": 1
+  }
+ },
+ {
+  "request": "POST /api/task/register",
+  "route": "POST /api/task/register",
+  "status": 400,
+  "body": {
+   "error": "Service name is required"
+  }
+ },
+ {
+  "request": "GET /api/task/<id1>/dashboard?range=1h",
+  "route": "GET /api/task/:id/dashboard",
+  "status": 200,
+  "body": {
+   "service": {
+    "_id": "<id1>",
+    "ownerId": "alice-task",
+    "name": "alice jobs",
+    "status": "online",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "stats": {
+    "_id": null,
+    "totalRuns": 2,
+    "totalFailures": 1,
+    "uniqueTasks": [
+     "send-invoices"
+    ],
+    "queueDelaySum": 30
+   },
+   "trend": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "_id": "2026-03-10T11:40:00.000Z",
+     "runs": 1,
+     "failures": 0,
+     "durationSum": 900,
+     "queueDelaySum": 15,
+     "time": "2026-03-10T11:40:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:55:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "_id": "2026-03-10T12:05:00.000Z",
+     "runs": 1,
+     "failures": 1,
+     "durationSum": 100,
+     "queueDelaySum": 15,
+     "time": "2026-03-10T12:05:00.000Z"
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "queueDelaySum": 0,
+     "durationAvg": 0
+    }
+   ],
+   "tasksTable": [
+    {
+     "_id": "send-invoices",
+     "totalRuns": 2,
+     "failures": 1,
+     "durationSum": 1000,
+     "lastRun": "2026-03-10T12:05:00.000Z",
+     "healthState": "healthy",
+     "consecutiveMisses": 0,
+     "consecutiveFailures": 0,
+     "lastHealthTransition": null,
+     "scheduleExpression": null,
+     "taskType": "queue"
+    }
+   ],
+   "watchdogSummary": {
+    "total": 1,
+    "healthy": 0,
+    "missing": 0,
+    "failing": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/task/<id1>/entity/send-invoices?range=1h",
+  "route": "GET /api/task/:id/entity/:taskName",
+  "status": 200,
+  "body": {
+   "taskName": "send-invoices",
+   "signature": {
+    "_id": "<id2>",
+    "taskType": "queue",
+    "lastRunAt": "2026-03-10T12:05:00.000Z",
+    "lastStatus": "failed",
+    "avgDuration": 500
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "stats": {
+    "_id": null,
+    "totalRuns": 2,
+    "totalFailures": 1,
+    "durationSum": 1000,
+    "maxAttempts": 3
+   },
+   "trend": [
+    {
+     "time": "2026-03-10T11:30:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:31:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:32:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:33:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:34:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:35:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:36:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:37:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:38:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:39:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "_id": "2026-03-10T11:40:00.000Z",
+     "runs": 1,
+     "failures": 0,
+     "durationSum": 900,
+     "time": "2026-03-10T11:40:00.000Z"
+    },
+    {
+     "time": "2026-03-10T11:41:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:42:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:43:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:44:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:45:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:46:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:47:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:48:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:49:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:50:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:51:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:52:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:53:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:54:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:55:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:56:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:57:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:58:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T11:59:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:00:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:01:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:02:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:03:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:04:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "_id": "2026-03-10T12:05:00.000Z",
+     "runs": 1,
+     "failures": 1,
+     "durationSum": 100,
+     "time": "2026-03-10T12:05:00.000Z"
+    },
+    {
+     "time": "2026-03-10T12:06:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:07:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:08:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:09:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:10:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:11:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:12:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:13:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:14:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:15:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:16:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:17:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:18:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:19:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:20:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:21:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:22:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:23:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:24:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:25:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:26:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:27:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:28:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:29:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    },
+    {
+     "time": "2026-03-10T12:30:00.000Z",
+     "runs": 0,
+     "failures": 0,
+     "durationSum": 0,
+     "durationAvg": 0
+    }
+   ],
+   "recentRuns": [
+    {
+     "_id": "<id3>",
+     "serviceId": "<id1>",
+     "runId": "run-2",
+     "taskName": "send-invoices",
+     "taskType": "queue",
+     "status": "failed",
+     "duration": 100,
+     "queueDelay": 15,
+     "attempts": 3,
+     "triggerTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "metadata": {
+      "queueName": "alice-emails"
+     },
+     "resourceMetrics": {
+      "memoryDeltaBytes": 1000,
+      "cpuUserUs": 200,
+      "cpuSystemUs": 100
+     },
+     "isDeadLetter": true,
+     "timestamp": "2026-03-10T12:05:00.000Z",
+     "expiresAt": "2026-04-09T12:05:00.000Z",
+     "__v": 0
+    },
+    {
+     "_id": "<id4>",
+     "serviceId": "<id1>",
+     "runId": "run-1",
+     "taskName": "send-invoices",
+     "taskType": "queue",
+     "status": "success",
+     "duration": 900,
+     "queueDelay": 15,
+     "attempts": 1,
+     "triggerTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "metadata": {
+      "queueName": "alice-emails"
+     },
+     "resourceMetrics": {
+      "memoryDeltaBytes": 1000,
+      "cpuUserUs": 200,
+      "cpuSystemUs": 100
+     },
+     "isDeadLetter": false,
+     "timestamp": "2026-03-10T11:40:00.000Z",
+     "expiresAt": "2026-04-09T11:40:00.000Z",
+     "__v": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/task/<id1>/run/run-1",
+  "route": "GET /api/task/:id/run/:runId",
+  "status": 200,
+  "body": {
+   "run": {
+    "_id": "<id4>",
+    "serviceId": "<id1>",
+    "runId": "run-1",
+    "taskName": "send-invoices",
+    "taskType": "queue",
+    "status": "success",
+    "duration": 900,
+    "queueDelay": 15,
+    "attempts": 1,
+    "triggerTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "metadata": {
+     "queueName": "alice-emails"
+    },
+    "resourceMetrics": {
+     "memoryDeltaBytes": 1000,
+     "cpuUserUs": 200,
+     "cpuSystemUs": 100
+    },
+    "isDeadLetter": false,
+    "spans": [
+     {
+      "spanId": "3333333333333333",
+      "name": "render",
+      "type": "function",
+      "startTime": 0,
+      "duration": 400
+     }
+    ],
+    "timestamp": "2026-03-10T11:40:00.000Z",
+    "expiresAt": "2026-04-09T11:40:00.000Z",
+    "__v": 0
+   },
+   "errors": []
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Task Run not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/task/<id1>/run/run-2",
+  "route": "GET /api/task/:id/run/:runId",
+  "status": 200,
+  "body": {
+   "run": {
+    "_id": "<id3>",
+    "serviceId": "<id1>",
+    "runId": "run-2",
+    "taskName": "send-invoices",
+    "taskType": "queue",
+    "status": "failed",
+    "duration": 100,
+    "queueDelay": 15,
+    "attempts": 3,
+    "triggerTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "metadata": {
+     "queueName": "alice-emails"
+    },
+    "resourceMetrics": {
+     "memoryDeltaBytes": 1000,
+     "cpuUserUs": 200,
+     "cpuSystemUs": 100
+    },
+    "isDeadLetter": true,
+    "spans": [],
+    "timestamp": "2026-03-10T12:05:00.000Z",
+    "expiresAt": "2026-04-09T12:05:00.000Z",
+    "__v": 0
+   },
+   "errors": [
+    {
+     "_id": "<id5>",
+     "groupId": "<id6>",
+     "serviceId": "<id1>",
+     "serviceModel": "TaskService",
+     "traceId": "run-2",
+     "stackTrace": "MailError: alice mailbox full\n    at send (/app/mail.js:9:1)",
+     "timestamp": "2026-03-10T12:05:00.000Z",
+     "expiresAt": "2026-04-09T12:05:00.000Z",
+     "__v": 0
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Task Run not found"
+   }
+  }
+ },
+ {
+  "request": "GET /api/task/<id1>/run/run-2/logs",
+  "route": "GET /api/task/:id/run/:traceId/logs",
+  "status": 200,
+  "body": {
+   "logs": [
+    {
+     "_id": "<id7>",
+     "ownerId": "alice-task",
+     "serviceId": "<id1>",
+     "serviceModel": "TaskService",
+     "traceId": "run-2",
+     "severityText": "warn",
+     "severityNumber": 13,
+     "level": "warn",
+     "source": "alice jobs",
+     "message": "alice retried",
+     "attributes": {
+      "region": "eu",
+      "attempt": 2
+     },
+     "timestamp": "2026-03-10T12:05:00.000Z",
+     "expiresAt": "2026-04-09T12:05:00.000Z",
+     "__v": 0,
+     "createdAt": "2026-03-10T12:30:00.000Z",
+     "updatedAt": "2026-03-10T12:30:00.000Z"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 200,
+   "body": {
+    "logs": []
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/task/list",
+  "route": "GET /api/task/list",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id1>",
+    "ownerId": "alice-task",
+    "name": "alice jobs",
+    "status": "online",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/task/<id1>",
+  "route": "PUT /api/task/:id",
+  "status": 200,
+  "body": {
+   "message": "Task Service Updated",
+   "service": {
+    "_id": "<id1>",
+    "ownerId": "alice-task",
+    "name": "alice jobs 2",
+    "status": "online",
+    "lastSeen": "2026-03-10T12:30:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/task/<id8>",
+  "route": "PUT /api/task/:id",
+  "status": 404,
+  "body": {
+   "error": "Service not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/task/<id1>",
+  "route": "DELETE /api/task/:id",
+  "status": 200,
+  "body": {
+   "message": "Task service and all associated telemetry successfully purged."
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/task/list",
+  "route": "GET /api/task/list",
+  "status": 200,
+  "body": [],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ }
+]

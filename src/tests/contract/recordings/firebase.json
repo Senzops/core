@@ -1,0 +1,262 @@
+[
+ {
+  "request": "POST /api/firebase/register",
+  "route": "POST /api/firebase/register",
+  "status": 201,
+  "body": {
+   "message": "Firebase Project Connected",
+   "serviceId": "<id1>",
+   "name": "alice firebase",
+   "projectId": "alice-app"
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "POST /api/firebase/register",
+  "route": "POST /api/firebase/register",
+  "status": 400,
+  "body": {
+   "error": "Invalid Service Account",
+   "details": "Invalid credential: \"type\" must be \"service_account\""
+  }
+ },
+ {
+  "request": "GET /api/firebase/<id1>/stats?range=1h",
+  "route": "GET /api/firebase/:id/stats",
+  "status": 200,
+  "body": {
+   "service": {
+    "_id": "<id1>",
+    "ownerId": "alice-firebase",
+    "name": "alice firebase",
+    "projectId": "alice-app",
+    "interval": 15,
+    "status": "online",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   },
+   "timeRange": {
+    "effectiveStart": "2026-03-10T11:30:00.000Z",
+    "effectiveEnd": "2026-03-10T12:30:00.000Z",
+    "maxRetentionDays": 30,
+    "granularity": "1m"
+   },
+   "latest": {
+    "_id": "<id2>",
+    "serviceId": "<id1>",
+    "timestamp": "2026-03-10T12:00:00.000Z",
+    "auth": {
+     "totalUsers": 102,
+     "activeUsersDaily": 20,
+     "activeUsersMonthly": 60,
+     "newSignups24h": 3,
+     "emailVerifiedCount": 80,
+     "disabledUsers": 0,
+     "mfaEnrolledCount": 0,
+     "anonymousUsers": 0,
+     "recentSignIns1h": 0
+    },
+    "providers": {
+     "password": 70,
+     "google": 32,
+     "apple": 0,
+     "phone": 0,
+     "github": 0,
+     "microsoft": 0,
+     "facebook": 0,
+     "twitter": 0,
+     "anonymous": 0,
+     "other": 0
+    },
+    "expiresAt": "2026-04-09T12:30:00.000Z",
+    "__v": 0
+   },
+   "history": [
+    {
+     "_id": "2026-03-10T11:40:00.000Z",
+     "totalUsers": 100,
+     "activeUsersDaily": 20,
+     "activeUsersMonthly": 60,
+     "newSignups24h": 3,
+     "disabledUsers": 0,
+     "emailVerifiedCount": 80,
+     "mfaEnrolledCount": 0,
+     "anonymousUsers": 0,
+     "recentSignIns1h": 0,
+     "provPassword": 70,
+     "provGoogle": 30,
+     "provApple": 0,
+     "provPhone": 0,
+     "provGithub": 0,
+     "provMicrosoft": 0,
+     "provFacebook": 0,
+     "provTwitter": 0,
+     "provAnonymous": 0,
+     "provOther": 0,
+     "time": "2026-03-10T11:40:00.000Z"
+    },
+    {
+     "_id": "2026-03-10T11:50:00.000Z",
+     "totalUsers": 101,
+     "activeUsersDaily": 20,
+     "activeUsersMonthly": 60,
+     "newSignups24h": 3,
+     "disabledUsers": 0,
+     "emailVerifiedCount": 80,
+     "mfaEnrolledCount": 0,
+     "anonymousUsers": 0,
+     "recentSignIns1h": 0,
+     "provPassword": 70,
+     "provGoogle": 31,
+     "provApple": 0,
+     "provPhone": 0,
+     "provGithub": 0,
+     "provMicrosoft": 0,
+     "provFacebook": 0,
+     "provTwitter": 0,
+     "provAnonymous": 0,
+     "provOther": 0,
+     "time": "2026-03-10T11:50:00.000Z"
+    },
+    {
+     "_id": "2026-03-10T12:00:00.000Z",
+     "totalUsers": 102,
+     "activeUsersDaily": 20,
+     "activeUsersMonthly": 60,
+     "newSignups24h": 3,
+     "disabledUsers": 0,
+     "emailVerifiedCount": 80,
+     "mfaEnrolledCount": 0,
+     "anonymousUsers": 0,
+     "recentSignIns1h": 0,
+     "provPassword": 70,
+     "provGoogle": 32,
+     "provApple": 0,
+     "provPhone": 0,
+     "provGithub": 0,
+     "provMicrosoft": 0,
+     "provFacebook": 0,
+     "provTwitter": 0,
+     "provAnonymous": 0,
+     "provOther": 0,
+     "time": "2026-03-10T12:00:00.000Z"
+    }
+   ],
+   "recentUsers": [
+    {
+     "uid": "user-1",
+     "email": "customer@alice.example.com",
+     "displayName": "Customer",
+     "createdAt": "2026-03-07T01:10:00.000Z",
+     "lastSignIn": "2026-03-10T11:50:00.000Z",
+     "providers": [
+      "password"
+     ],
+     "mfaEnabled": false,
+     "disabled": false,
+     "emailVerified": true,
+     "_id": "<id3>"
+    }
+   ]
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Firebase service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/firebase/list",
+  "route": "GET /api/firebase/list",
+  "status": 200,
+  "body": [
+   {
+    "_id": "<id1>",
+    "ownerId": "alice-firebase",
+    "name": "alice firebase",
+    "projectId": "alice-app",
+    "interval": 15,
+    "status": "online",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  ],
+  "outsider": {
+   "status": 200,
+   "body": []
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/firebase/<id1>",
+  "route": "PUT /api/firebase/:id",
+  "status": 200,
+  "body": {
+   "message": "Firebase Service Updated",
+   "service": {
+    "_id": "<id1>",
+    "ownerId": "alice-firebase",
+    "name": "alice firebase 2",
+    "projectId": "alice-app",
+    "interval": 15,
+    "status": "online",
+    "lastCheck": "2026-03-10T12:00:00.000Z",
+    "createdAt": "2026-03-10T12:30:00.000Z",
+    "updatedAt": "2026-03-10T12:30:00.000Z",
+    "__v": 0
+   }
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Firebase service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "PUT /api/firebase/<id4>",
+  "route": "PUT /api/firebase/:id",
+  "status": 404,
+  "body": {
+   "error": "Firebase service not found"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Firebase service not found"
+   }
+  }
+ },
+ {
+  "request": "DELETE /api/firebase/<id1>",
+  "route": "DELETE /api/firebase/:id",
+  "status": 200,
+  "body": {
+   "message": "Firebase service and all metric history deleted"
+  },
+  "outsider": {
+   "status": 404,
+   "body": {
+    "error": "Firebase service not found"
+   }
+  },
+  "anonymous": 401
+ },
+ {
+  "request": "GET /api/firebase/list",
+  "route": "GET /api/firebase/list",
+  "status": 200,
+  "body": [],
+  "outsider": {
+   "status": 200,
+   "body": []
+  }
+ }
+]
