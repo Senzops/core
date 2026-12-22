@@ -20,7 +20,7 @@ import { canReadTarget } from '../../middlewares/orgPermissions';
 import { resolveTimeRange, getEffectiveRetention, TimeRangeError } from '../../utils/timeRange';
 
 // --- Helpers ---
-const getTargetModel = (target: string) => {
+export const getTargetModel = (target: string) => {
   switch (target) {
     case 'apm': return { model: ApmTrace, parentModel: ApmService, foreignKey: 'serviceId', timeField: 'timestamp' };
     case 'rum': return { model: RumTrace, parentModel: RumService, foreignKey: 'serviceId', timeField: 'timestamp' };
