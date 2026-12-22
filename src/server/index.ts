@@ -277,6 +277,7 @@ app.use((req, res, next) => {
     }
   })(req, res, next);
 });
+morgan.token('url', (req: any) => (req.originalUrl || req.url).replace(/([?&]token=)[^&]+/g, '$1***')); // Keeps invitation tokens out of the log
 app.use(morgan('tiny')); // Logging
 
 // --- Rate Limiters ---
@@ -848,7 +849,8 @@ app.use('/api/v1/web', webApiLimiter, webApiKeyAuth, webQueryRouter);
 
 // The invitation page loads this before the visitor signs in, so it must stay above
 // dataImportRouter, which asks for a login on every /api path.
-app.get('/api/org/invitations/details', shareViewLimiter, getInvitationDetails);
+const invitationLimiter = rateLimit({ windowMs: 60 * 1000, max: 60, standardHeaders: true, legacyHeaders: false });
+app.get('/api/org/invitations/details', invitationLimiter, getInvitationDetails);
 
 // Telemetry Import Router (separate from apiRouter for higher body limit)
 // Mounted before the apiRouter so it's matched first. Uses its own body parser
