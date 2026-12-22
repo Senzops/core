@@ -20,8 +20,8 @@
     "harness:sync": "node harness/sync.mjs",
     "contract": "node --require ts-node/register/transpile-only src/tests/contract/run.ts",
     "verify": "npm run -s verify:no-docker && npm run -s contract",
-    "verify:no-docker": "npm run -s harness:check && npm run -s typecheck && npm test",
-    "lint": "eslint src/**/*.ts",
+    "verify:no-docker": "npm run -s harness:check && npm run -s typecheck && npm run -s lint && npm test",
+    "lint": "eslint src",
     "start:server": "node --import ./dist/utils/otlp.js dist/server/index.js",
     "start:worker": "node dist/worker/index.js",
     "collector:queue": "node dist/collector/queue.js",
@@ -73,6 +73,7 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
@@ -81,8 +82,10 @@
     "@types/node": "^20.10.4",
     "@types/pg": "^8.20.0",
     "concurrently": "^9.2.1",
+    "eslint": "^10.17.0",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.3.3",
+    "typescript-eslint": "^8.77.0",
     "zod-to-json-schema": "3.25.2"
   }
 }

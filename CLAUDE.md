@@ -6,9 +6,10 @@ API, telemetry ingest and background workers. Express 4, Mongoose, BullMQ on Red
 
 | | |
 |---|---|
-| `npm run verify` | Harness check, types, tests and contract tests. Must pass before work is called done. Needs Docker. |
+| `npm run verify` | Harness check, types, lint, tests and contract tests. Must pass before work is called done. Needs Docker. |
 | `npm run contract` | Runs the real server and queue consumers on MongoDB and Redis in Docker and compares every route's answers with `src/tests/contract/recordings/`. `-- vps web` runs single suites. |
 | `npm test` | Tests only. No database or network needed. |
+| `npm run lint` | Finds bugs, not style. Old problems are counted in `eslint-suppressions.json`; do not add new ones there. |
 | `npm run openapi` | Rewrites the API specs. Needed after changing a route or a request schema. |
 | `npm run dev` | API and worker. Needs `src/config/.env` (see README). |
 
